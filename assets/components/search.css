@@ -1,0 +1,126 @@
+/* =========================================================
+   SIR KONG RIDES — SEARCH COMPONENTS
+   ========================================================= */
+
+.search-box {
+ position: relative;
+ display: flex;
+ align-items: center;
+ width: 100%;
+ min-width: 0;
+}
+
+.search-icon {
+ position: absolute;
+ left: 14px;
+ z-index: 1;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ color: #94a3b8;
+ pointer-events: none;
+}
+
+.search-input {
+ width: 100%;
+ min-height: 46px;
+ padding: 11px 42px 11px 42px;
+ border: 1px solid #dbe3ed;
+ border-radius: 11px;
+ outline: none;
+ background: #fff;
+ color: #0f172a;
+ font: inherit;
+ font-size: 0.88rem;
+ transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input:focus {
+ border-color: #3b82f6;
+ box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.search-clear {
+ position: absolute;
+ right: 9px;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ width: 29px;
+ height: 29px;
+ padding: 0;
+ border: 0;
+ border-radius: 7px;
+ background: transparent;
+ color: #94a3b8;
+ cursor: pointer;
+}
+
+.search-clear:hover {
+ background: #f1f5f9;
+ color: #334155;
+}
+
+.search-suggestions {
+ position: absolute;
+ z-index: 60;
+ top: calc(100% + 7px);
+ right: 0;
+ left: 0;
+ display: none;
+ overflow: hidden;
+ border: 1px solid #e8edf4;
+ border-radius: 12px;
+ background: #fff;
+ box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+}
+
+.search-suggestions.show,
+.search-suggestions.is-open {
+ display: block;
+}
+
+.search-suggestion {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ width: 100%;
+ padding: 12px 14px;
+ border: 0;
+ border-bottom: 1px solid #f1f5f9;
+ background: #fff;
+ color: #334155;
+ font: inherit;
+ font-size: 0.84rem;
+ text-align: left;
+ cursor: pointer;
+}
+
+.search-suggestion:last-child {
+ border-bottom: 0;
+}
+
+.search-suggestion:hover,
+.search-suggestion:focus-visible {
+ background: #f5f9ff;
+ color: #1d4ed8;
+ outline: none;
+}
+
+.search-toolbar {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ width: 100%;
+}
+
+.search-toolbar .search-box {
+ flex: 1;
+}
+
+@media (max-width: 600px) {
+ .search-toolbar {
+  flex-direction: column;
+  align-items: stretch;
+ }
+}

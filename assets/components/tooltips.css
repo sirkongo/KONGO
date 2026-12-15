@@ -1,0 +1,222 @@
+
+/* =========================================================
+   SIR KONG RIDES — GLOBAL TOOLTIPS
+   File: assets/css/components/tooltips.css
+   ========================================================= */
+
+/* =========================================================
+   1. TOOLTIP FOUNDATION
+   ========================================================= */
+
+[data-tooltip],
+.tooltip {
+    position: relative;
+}
+
+/* =========================================================
+   2. TOOLTIP DISPLAY
+   ========================================================= */
+
+[data-tooltip]::after,
+.tooltip::after {
+    position: absolute;
+    z-index: 1000;
+    bottom: calc(100% + 9px);
+    left: 50%;
+
+    width: max-content;
+    max-width: min(240px, calc(100vw - 32px));
+
+    padding: .5rem .7rem;
+
+    color: #ffffff;
+    background: #101b2d;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 7px;
+
+    box-shadow: 0 5px 18px rgba(15, 23, 42, .2);
+
+    content: attr(data-tooltip);
+
+    font-family: var(--font-body, inherit);
+    font-size: .73rem;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-50%, 5px);
+
+    transition:
+        opacity .18s ease,
+        transform .18s ease,
+        visibility .18s ease;
+}
+
+/* =========================================================
+   3. TOOLTIP ARROW
+   ========================================================= */
+
+[data-tooltip]::before,
+.tooltip::before {
+    position: absolute;
+    z-index: 1001;
+    bottom: calc(100% + 3px);
+    left: 50%;
+
+    width: 8px;
+    height: 8px;
+
+    content: "";
+
+    background: #101b2d;
+
+    transform: translateX(-50%) rotate(45deg);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity .18s ease,
+        visibility .18s ease;
+}
+
+/* =========================================================
+   4. SHOW TOOLTIP
+   ========================================================= */
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after,
+.tooltip:hover::after,
+.tooltip:focus-within::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+[data-tooltip]:hover::before,
+[data-tooltip]:focus-visible::before,
+.tooltip:hover::before,
+.tooltip:focus-within::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* =========================================================
+   5. BOTTOM POSITION
+   ========================================================= */
+
+.tooltip-bottom::after {
+    top: calc(100% + 9px);
+    bottom: auto;
+    transform: translate(-50%, -5px);
+}
+
+.tooltip-bottom:hover::after,
+.tooltip-bottom:focus-visible::after {
+    transform: translate(-50%, 0);
+}
+
+.tooltip-bottom::before {
+    top: calc(100% + 3px);
+    bottom: auto;
+}
+
+/* =========================================================
+   6. LEFT POSITION
+   ========================================================= */
+
+.tooltip-left::after {
+    top: 50%;
+    right: calc(100% + 9px);
+    bottom: auto;
+    left: auto;
+    transform: translate(5px, -50%);
+}
+
+.tooltip-left:hover::after,
+.tooltip-left:focus-visible::after {
+    transform: translate(0, -50%);
+}
+
+.tooltip-left::before {
+    top: 50%;
+    right: calc(100% + 5px);
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+/* =========================================================
+   7. RIGHT POSITION
+   ========================================================= */
+
+.tooltip-right::after {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: calc(100% + 9px);
+    transform: translate(-5px, -50%);
+}
+
+.tooltip-right:hover::after,
+.tooltip-right:focus-visible::after {
+    transform: translate(0, -50%);
+}
+
+.tooltip-right::before {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: calc(100% + 5px);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+/* =========================================================
+   8. DISABLED / EMPTY TOOLTIP
+   ========================================================= */
+
+[data-tooltip=""]::after,
+[data-tooltip=" "]::after,
+.tooltip[data-tooltip=""]::after {
+    display: none;
+}
+
+/* =========================================================
+   9. MOBILE AND TOUCH DEVICES
+   ========================================================= */
+
+@media (hover: none), (pointer: coarse) {
+    [data-tooltip]::after,
+    [data-tooltip]::before,
+    .tooltip::after,
+    .tooltip::before {
+        display: none;
+    }
+}
+
+/* =========================================================
+   10. ACCESSIBILITY
+   ========================================================= */
+
+[data-tooltip]:focus-visible,
+.tooltip:focus-within {
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-tooltip]::after,
+    [data-tooltip]::before,
+    .tooltip::after,
+    .tooltip::before {
+        transition: none;
+    }
+}
