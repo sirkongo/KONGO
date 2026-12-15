@@ -1,83 +1,49 @@
+const PREFERENCES_ENDPOINT = "/settings";
 
-const PREFERENCES_ENDPOINT = "/customer/preferences";
-
-const DEFAULT_PREFERENCES = Object.freeze({
+export const DEFAULT_PREFERENCES = Object.freeze({
     language: "",
     currency: "",
     timezone: "",
-    dateFormat: "",
-    emailNotifications: true,
-    smsNotifications: false,
-    bookingReminders: true,
-    promotionalMessages: false
+    appearance: "system",
+    notifications: Object.freeze({})
 });
 
-function normalizePreferences(value = {}) {
+export function normalizePreferences(value = {}) {
     return {
         ...DEFAULT_PREFERENCES,
-        ...value
+        ...value,
+        notifications: {
+            ...(DEFAULT_PREFERENCES.notifications || {}),
+            ...(value.notifications || {})
+        }
     };
 }
 
 export async function getAccountPreferences(api, options = {}) {
     if (!api?.get) throw new Error("API client is unavailable.");
-
-    const response = await api.get(PREFERENCES_ENDPOINT, options);
-    return normalizePreferences(response?.data ?? response);
+    return normalizePreferences(await api.get(PREFERENCES_ENDPOINT, options));
 }
 
 export async function updateAccountPreferences(api, changes, options = {}) {
-    if (!api?.put) throw new Error("API client is unavailable.");
-    if (!changes || typeof changes !== "object" || Array.isArray(changes)) {
-        throw new TypeError("Valid preference changes are required.");
-    }
-
-    const allowed = Object.keys(DEFAULT_PREFERENCES);
+    if (!api?.patch) throw new Error("API client does not support PATCH.");
+    if (!changes || typeof changes !== "object" || Array.isArray(changes)) throw new TypeError("Valid preference changes are required.");
+    const allowed = ["language", "currency", "timezone", "appearance", "notifications"];
     const payload = {};
-
-    for (const key of allowed) {
-        if (Object.prototype.hasOwnProperty.call(changes, key)) {
-            payload[key] = changes[key];
-        }
-    }
-
-    if (!Object.keys(payload).length) {
-        throw new Error("No supported preference changes were provided.");
-    }
-
-    const response = await api.put(PREFERENCES_ENDPOINT, payload, options);
-    return normalizePreferences(response?.data ?? response);
+    for (const key of allowed) if (Object.hasOwn(changes, key)) payload[key] = changes[key];
+    if (!Object.keys(payload).length) throw new Error("No supported preference changes were provided.");
+    return normalizePreferences(await api.patch(PREFERENCES_ENDPOINT, payload, options));
 }
 
 export function validatePreferences(preferences = {}) {
     const errors = {};
-
-    if (
-        preferences.language !== undefined &&
-        typeof preferences.language !== "string"
-    ) errors.language = "Invalid language preference.";
-
-    if (
-        preferences.currency !== undefined &&
-        typeof preferences.currency !== "string"
-    ) errors.currency = "Invalid currency preference.";
-
-    for (const key of [
-        "emailNotifications",
-        "smsNotifications",
-        "bookingReminders",
-        "promotionalMessages"
-    ]) {
-        if (
-            preferences[key] !== undefined &&
-            typeof preferences[key] !== "boolean"
-        ) errors[key] = "This preference must be enabled or disabled.";
+    for (const key of ["language", "currency", "timezone", "appearance"]) {
+        if (preferences[key] !== undefined && typeof preferences[key] !== "string") errors[key] = `Invalid ${key} preference.`;
     }
-
-    return {
-        valid: Object.keys(errors).length === 0,
-        errors
-    };
+    if (preferences.currency && !/^[A-Za-z]{3}$/.test(preferences.currency)) errors.currency = "Currency must be a three-letter code.";
+    if (preferences.notifications !== undefined && (!preferences.notifications || typeof preferences.notifications !== "object" || Array.isArray(preferences.notifications) || Object.values(preferences.notifications).some(value => typeof value !== "boolean"))) {
+        errors.notifications = "Notification preferences must contain boolean values.";
+    }
+    return { valid: Object.keys(errors).length === 0, errors };
 }
 
-export { DEFAULT_PREFERENCES, normalizePreferences };
+export { PREFERENCES_ENDPOINT };
