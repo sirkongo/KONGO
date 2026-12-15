@@ -36,15 +36,14 @@ export function initFleetPage({ api } = {}) {
     function unwrap(response) {
         if (Array.isArray(response)) return response;
         if (Array.isArray(response?.data)) return response.data;
-        if (Array.isArray(response?.data?.vehicles)) {
-            return response.data.vehicles;
-        }
+        if (Array.isArray(response?.vehicles)) return response.vehicles;
+        if (Array.isArray(response?.data?.vehicles)) return response.data.vehicles;
         return [];
     }
 
     function price(vehicle) {
         const amount = Number(
-            vehicle.dailyPrice ?? vehicle.dailyRate ?? vehicle.pricePerDay
+            vehicle.dailyPrice ?? vehicle.dailyRate ?? vehicle.pricePerDay ?? (vehicle.rates?.dailyRateMinor != null ? Number(vehicle.rates.dailyRateMinor) / (10 ** (new Intl.NumberFormat('en', { style: 'currency', currency: vehicle.currency || 'UGX' }).resolvedOptions().maximumFractionDigits)) : NaN)
         );
 
         if (!Number.isFinite(amount)) return "Price on request";
@@ -64,7 +63,7 @@ export function initFleetPage({ api } = {}) {
 
     function imageUrl(vehicle) {
         const candidate =
-            vehicle.imageUrl ||
+            vehicle.images?.[0] || vehicle.imageUrl ||
             vehicle.image ||
             vehicle.coverImage ||
             vehicle.images?.[0];
@@ -83,8 +82,8 @@ export function initFleetPage({ api } = {}) {
         const sort = $("#fleet-sort")?.value || "";
 
         const searchable = [
-            vehicle.name,
-            vehicle.brand,
+            vehicle.name || vehicle.displayName,
+            vehicle.brand || vehicle.make,
             vehicle.model,
             vehicle.category,
             vehicle.type
@@ -93,7 +92,7 @@ export function initFleetPage({ api } = {}) {
         if (query && !searchable.includes(query)) return false;
 
         const amount = Number(
-            vehicle.dailyPrice ?? vehicle.dailyRate ?? vehicle.pricePerDay
+            vehicle.dailyPrice ?? vehicle.dailyRate ?? vehicle.pricePerDay ?? (vehicle.rates?.dailyRateMinor != null ? Number(vehicle.rates.dailyRateMinor) / (10 ** (new Intl.NumberFormat('en', { style: 'currency', currency: vehicle.currency || 'UGX' }).resolvedOptions().maximumFractionDigits)) : NaN)
         );
 
         if (min !== null && Number.isFinite(amount) && amount < min) {
@@ -105,7 +104,7 @@ export function initFleetPage({ api } = {}) {
         }
 
         const category = $("#fleet-category-filters input:checked")?.value;
-        if (category && String(vehicle.category || vehicle.type || "")
+        if (category && String(vehicle.category || vehicle.categoryId || vehicle.type || "")
             .toLowerCase() !== category.toLowerCase()) {
             return false;
         }
@@ -124,12 +123,19 @@ export function initFleetPage({ api } = {}) {
         state.filtered = state.vehicles.filter(matches);
 
         const sort = $("#fleet-sort")?.value || "";
+        const getPrice = (vehicle) => {
+            if (vehicle.rates?.dailyRateMinor != null) {
+                const digits = new Intl.NumberFormat('en', { style: 'currency', currency: vehicle.currency || 'UGX' }).resolvedOptions().maximumFractionDigits;
+                return Number(vehicle.rates.dailyRateMinor) / (10 ** digits);
+            }
+            return Number(vehicle.dailyPrice ?? vehicle.dailyRate ?? vehicle.pricePerDay);
+        };
         state.filtered.sort((a, b) => {
-            const aPrice = Number(a.dailyPrice ?? a.dailyRate ?? a.pricePerDay);
-            const bPrice = Number(b.dailyPrice ?? b.dailyRate ?? b.pricePerDay);
+            const aPrice = getPrice(a);
+            const bPrice = getPrice(b);
 
-            if (sort === "price-low-high") return aPrice - bPrice;
-            if (sort === "price-high-low") return bPrice - aPrice;
+            if (sort === "price-low-high" || sort === "price_asc") return aPrice - bPrice;
+            if (sort === "price-high-low" || sort === "price_desc") return bPrice - aPrice;
 
             if (sort === "newest") {
                 return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
@@ -149,20 +155,20 @@ export function initFleetPage({ api } = {}) {
         const link = document.createElement("a");
         link.className = "fleet-vehicle-card__link";
         link.href = `vehicle.html?id=${encodeURIComponent(
-            vehicle.id || vehicle.vehicleId || ""
+            vehicle.vehicleId || vehicle.id || ""
         )}`;
 
         const image = document.createElement("img");
         image.className = "fleet-vehicle-card__image";
         image.loading = "lazy";
-        image.alt = vehicle.name || "Rental vehicle";
+        image.alt = vehicle.displayName || vehicle.name || "Rental vehicle";
 
         const src = imageUrl(vehicle);
         if (src) image.src = src;
 
         const title = document.createElement("h3");
-        title.textContent = vehicle.name ||
-            [vehicle.brand, vehicle.model].filter(Boolean).join(" ") ||
+        title.textContent = vehicle.displayName || vehicle.name ||
+            [vehicle.brand || vehicle.make, vehicle.model].filter(Boolean).join(" ") ||
             "Vehicle";
 
         const details = document.createElement("p");
@@ -170,8 +176,8 @@ export function initFleetPage({ api } = {}) {
             vehicle.category || vehicle.type,
             vehicle.transmission,
             vehicle.fuelType || vehicle.fuel,
-            vehicle.passengerCapacity
-                ? `${vehicle.passengerCapacity} seats`
+            (vehicle.passengerCapacity || vehicle.capacity?.passengers)
+                ? `${vehicle.passengerCapacity || vehicle.capacity?.passengers} seats`
                 : ""
         ].filter(Boolean).join(" · ");
 

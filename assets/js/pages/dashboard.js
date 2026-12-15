@@ -67,19 +67,19 @@ export default async function initDashboard(context = {}) {
             card.className = 'dashboard-booking-item';
 
             const heading = document.createElement('h3');
-            heading.textContent = booking.vehicleName || booking.vehicle?.name ||
+            heading.textContent = booking.vehicleSnapshot?.displayName || booking.vehicleName || booking.vehicle?.name ||
                 booking.reference || 'Vehicle booking';
 
             const details = document.createElement('p');
             details.textContent = [
-                booking.reference ? `Reference: ${booking.reference}` : '',
-                date(booking.pickupDate || booking.startDate),
+                (booking.bookingReference || booking.reference) ? `Reference: ${booking.bookingReference || booking.reference}` : '',
+                date(booking.pickupAt || booking.pickupDate || booking.startDate),
                 booking.status || 'Status unavailable'
             ].filter(Boolean).join(' · ');
 
             const link = document.createElement('a');
             link.href = `booking-details.html?id=${encodeURIComponent(
-                booking.id || booking.bookingId || booking.reference || ''
+                booking.bookingId || booking.id || booking.bookingReference || booking.reference || ''
             )}`;
             link.textContent = 'View booking';
 
@@ -94,11 +94,11 @@ export default async function initDashboard(context = {}) {
 
         try {
             const [bookingData, profileData] = await Promise.all([
-                request('/customer/bookings'),
-                request('/customer/profile').catch(() => ({}))
+                request('/bookings'),
+                request('/profile').catch(() => ({}))
             ]);
 
-            const bookings = getItems(bookingData);
+            const bookings = getItems(bookingData?.bookings || bookingData);
             const active = bookings.filter((item) =>
                 ['active', 'in_progress', 'ongoing'].includes(
                     String(item.status || '').toLowerCase()
@@ -114,9 +114,8 @@ export default async function initDashboard(context = {}) {
             text('[data-dashboard-active-rentals]', active.length);
             text('[data-dashboard-pending-bookings]', pending.length);
 
-            const firstName = profileData?.personal?.firstName ||
-                profileData?.firstName ||
-                auth?.getCurrentUser?.()?.displayName?.split(' ')[0];
+            const firstName = profileData?.profile?.firstName || profileData?.firstName || profileData?.personal?.firstName ||
+                auth?.user?.firstName || auth?.user?.displayName?.split(' ')[0];
 
             if (firstName) text('[data-profile-first-name]', firstName);
 

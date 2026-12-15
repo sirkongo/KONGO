@@ -4,7 +4,7 @@
    messages.js
    ========================================================= */
 
-export default async function initMessages({ api } = {}) {
+export default async function initMessages({ api, auth } = {}) {
     const $ = (selector) => document.querySelector(selector);
 
     const conversationList = $('[data-conversation-list]');
@@ -65,7 +65,7 @@ export default async function initMessages({ api } = {}) {
         if (empty) empty.hidden = filtered.length > 0;
 
         filtered.forEach((conversation) => {
-            const id = conversation.id || conversation.conversationId;
+            const id = conversation.conversationId || conversation.id;
             if (!id) return;
 
             const button = document.createElement('button');
@@ -118,15 +118,14 @@ export default async function initMessages({ api } = {}) {
             item.dataset.generatedMessage = 'true';
 
             const sender = document.createElement('strong');
-            sender.textContent =
-                message.senderName ||
-                message.sender ||
-                'Support';
+            const currentUid = auth?.user?.uid || auth?.user?.id || '';
+            sender.textContent = message.senderName ||
+                (message.senderUid && currentUid && message.senderUid === currentUid ? 'You' : 'Support');
 
             const body = document.createElement('p');
             body.textContent =
-                message.message ||
                 message.body ||
+                message.message ||
                 '';
 
             const timestamp = document.createElement('small');
@@ -158,7 +157,7 @@ export default async function initMessages({ api } = {}) {
         try {
             const result = await request(
                 'get',
-                '/customer/conversations'
+                '/messages?limit=50'
             );
 
             conversations = Array.isArray(result)
@@ -190,15 +189,15 @@ export default async function initMessages({ api } = {}) {
         try {
             const result = await request(
                 'get',
-                `/customer/conversations/${encodeURIComponent(id)}/messages`
+                `/messages/${encodeURIComponent(id)}/messages`
             );
 
             activeMessages = Array.isArray(result)
                 ? result
-                : result.items || result.messages || [];
+                : result.messages || result.items || [];
 
             const conversation = conversations.find((item) =>
-                String(item.id || item.conversationId) === String(id)
+                String(item.conversationId || item.id) === String(id)
             );
 
             const title = $('[data-active-conversation-title]');
@@ -258,7 +257,7 @@ export default async function initMessages({ api } = {}) {
 
             await request(
                 'post',
-                `/customer/conversations/${encodeURIComponent(activeConversationId)}/messages`,
+                `/messages/${encodeURIComponent(activeConversationId)}/messages`,
                 { message }
             );
 

@@ -44,7 +44,7 @@ export default async function initWishlist({ api } = {}) {
             card.className = 'wishlist-card';
             card.dataset.generatedWishlistItem = 'true';
 
-            const imageUrl = vehicle.imageUrl || vehicle.image || vehicle.images?.[0];
+            const imageUrl = vehicle.images?.[0] || vehicle.imageUrl || vehicle.image;
             if (imageUrl) {
                 const image = document.createElement('img');
                 image.src = imageUrl;
@@ -54,12 +54,12 @@ export default async function initWishlist({ api } = {}) {
             }
 
             const heading = document.createElement('h3');
-            heading.textContent = vehicle.name ||
-                [vehicle.brand, vehicle.model].filter(Boolean).join(' ') || 'Saved vehicle';
+            heading.textContent = vehicle.displayName || vehicle.name ||
+                [vehicle.brand || vehicle.make, vehicle.model].filter(Boolean).join(' ') || 'Saved vehicle';
 
             const price = document.createElement('p');
-            price.textContent = vehicle.dailyPrice || vehicle.dailyRate
-                ? `${vehicle.currency || 'UGX'} ${vehicle.dailyPrice || vehicle.dailyRate} per day`
+            price.textContent = vehicle.rates?.dailyRateMinor != null
+                ? `${new Intl.NumberFormat(undefined, { style: 'currency', currency: vehicle.currency || 'UGX' }).format(Number(vehicle.rates.dailyRateMinor) / (10 ** new Intl.NumberFormat('en', { style: 'currency', currency: vehicle.currency || 'UGX' }).resolvedOptions().maximumFractionDigits))} per day`
                 : 'Price available on request';
 
             const view = document.createElement('a');
@@ -96,8 +96,18 @@ export default async function initWishlist({ api } = {}) {
         if (errorBox) errorBox.hidden = true;
 
         try {
-            const result = await request('get', '/customer/wishlist');
-            items = Array.isArray(result) ? result : result.items || result.wishlist || [];
+            const result = await request('get', '/wishlist');
+            const savedItems = Array.isArray(result) ? result : result.items || result.wishlist || [];
+            items = await Promise.all(savedItems.map(async (item) => {
+                const vehicleId = item.vehicleId || item.id;
+                if (!vehicleId) return item;
+                try {
+                    const vehicle = await request('get', `/vehicles/${encodeURIComponent(vehicleId)}`);
+                    return { ...item, vehicle: vehicle?.vehicle || vehicle };
+                } catch {
+                    return item;
+                }
+            }));
             render();
         } catch (error) {
             if (loading) loading.hidden = true;
@@ -112,9 +122,9 @@ export default async function initWishlist({ api } = {}) {
     $('[data-confirm-wishlist-remove]')?.addEventListener('click', async () => {
         if (!pendingRemoval) return;
         try {
-            await request('delete', `/customer/wishlist/${encodeURIComponent(pendingRemoval)}`);
+            await request('delete', `/wishlist/${encodeURIComponent(pendingRemoval)}`);
             items = items.filter((item) =>
-                String(item.vehicleId || item.vehicle?.id || item.id) !== String(pendingRemoval)
+                String(item.vehicleId || item.id) !== String(pendingRemoval)
             );
             closeDialog();
             render();

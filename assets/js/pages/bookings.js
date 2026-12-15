@@ -22,10 +22,10 @@ export default async function initBookings({ api } = {}) {
 
     const request = async () => {
         if (!api?.get) throw new Error('The API client is unavailable.');
-        const result = await api.get('/customer/bookings');
+        const result = await api.get('/bookings?limit=50');
         if (result?.success === false) throw new Error(result.message || 'Unable to load bookings.');
         const data = result?.data ?? result;
-        return Array.isArray(data) ? data : data.items || data.bookings || [];
+        return Array.isArray(data) ? data : data.bookings || data.items || [];
     };
 
     function render() {
@@ -37,8 +37,8 @@ export default async function initBookings({ api } = {}) {
         const selectedStatus = (status?.value || '').toLowerCase();
 
         const filtered = allBookings.filter((item) => {
-            const reference = String(item.reference || item.bookingReference || '').toLowerCase();
-            const vehicle = String(item.vehicleName || item.vehicle?.name || '').toLowerCase();
+            const reference = String(item.bookingReference || item.reference || '').toLowerCase();
+            const vehicle = String(item.vehicleSnapshot?.displayName || item.vehicleName || item.vehicle?.name || '').toLowerCase();
             const matchesSearch = !query || reference.includes(query) || vehicle.includes(query);
             const matchesStatus = !selectedStatus ||
                 String(item.status || '').toLowerCase() === selectedStatus;
@@ -62,18 +62,18 @@ export default async function initBookings({ api } = {}) {
             card.dataset.generatedBooking = 'true';
 
             const title = document.createElement('h3');
-            title.textContent = booking.vehicleName || booking.vehicle?.name || 'Vehicle booking';
+            title.textContent = booking.vehicleSnapshot?.displayName || booking.vehicleName || booking.vehicle?.name || 'Vehicle booking';
 
             const details = document.createElement('p');
             details.textContent = [
                 booking.reference || booking.bookingReference || booking.id || '',
-                booking.pickupDate || booking.startDate || '',
+                booking.pickupAt || booking.pickupDate || booking.startDate || '',
                 booking.status || 'Status unavailable'
             ].filter(Boolean).join(' · ');
 
             const link = document.createElement('a');
             link.href = `booking-details.html?id=${encodeURIComponent(
-                booking.id || booking.bookingId || booking.reference || ''
+                booking.bookingId || booking.id || booking.bookingReference || booking.reference || ''
             )}`;
             link.textContent = 'View details';
 

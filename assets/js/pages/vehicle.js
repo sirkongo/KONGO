@@ -45,13 +45,13 @@ export function initVehiclePage({ api, wishlist } = {}) {
         const image = $("#vehicle-main-image");
         if (image) {
             image.src = safeImage(gallery[galleryIndex]);
-            image.alt = vehicle?.name || "Vehicle image";
+            image.alt = vehicle?.displayName || vehicle?.name || "Vehicle image";
         }
 
         const dialogImage = $("#vehicle-gallery-dialog-image");
         if (dialogImage) {
             dialogImage.src = safeImage(gallery[galleryIndex]);
-            dialogImage.alt = vehicle?.name || "Vehicle image";
+            dialogImage.alt = vehicle?.displayName || vehicle?.name || "Vehicle image";
         }
 
         $("#vehicle-gallery-thumbnails")
@@ -94,24 +94,26 @@ export function initVehiclePage({ api, wishlist } = {}) {
     function renderVehicle(data) {
         vehicle = data;
 
-        text("[data-vehicle-name]", data.name ||
-            [data.brand, data.model].filter(Boolean).join(" "));
-        text("[data-vehicle-brand]", data.brand);
+        text("[data-vehicle-name]", data.displayName || data.name ||
+            [data.brand || data.make, data.model].filter(Boolean).join(" "));
+        text("[data-vehicle-brand]", data.brand || data.make);
         text("[data-vehicle-model]", data.model);
         text("[data-vehicle-year]", data.year);
         text("[data-vehicle-description]", data.description);
         text("[data-vehicle-category]", data.category || data.type);
-        text("[data-vehicle-price]", data.dailyPrice
-            ? `${data.dailyPrice} ${data.currency || ""} / day`
+        const digits = new Intl.NumberFormat('en', { style: 'currency', currency: data.currency || 'UGX' }).resolvedOptions().maximumFractionDigits;
+        const dailyRate = data.rates?.dailyRateMinor != null ? Number(data.rates.dailyRateMinor) / (10 ** digits) : data.dailyPrice;
+        text("[data-vehicle-price]", Number.isFinite(Number(dailyRate))
+            ? `${new Intl.NumberFormat(undefined, { style: 'currency', currency: data.currency || 'UGX' }).format(Number(dailyRate))} / day`
             : "Price on request");
 
         const specifications = {
             transmission: data.transmission,
             fuel: data.fuelType || data.fuel,
-            seats: data.passengerCapacity,
-            doors: data.doors,
-            luggage: data.luggageCapacity,
-            airConditioning: data.airConditioning
+            seats: data.passengerCapacity || data.capacity?.passengers,
+            doors: data.doors || data.capacity?.doors,
+            luggage: data.luggageCapacity || data.capacity?.luggage,
+            airConditioning: data.airConditioning ?? data.features?.includes?.("air_conditioning")
         };
 
         Object.entries(specifications).forEach(([key, value]) => {
@@ -140,7 +142,19 @@ export function initVehiclePage({ api, wishlist } = {}) {
 
         renderGallery();
 
-        const availability = String(data.availability || data.status || "")
+        const rentalTypeSelect = document.querySelector('#vehicle-rental-type');
+        if (rentalTypeSelect && Array.isArray(data.rentalTypes)) {
+            const selected = rentalTypeSelect.value;
+            rentalTypeSelect.replaceChildren(new Option('Select rental type', ''));
+            data.rentalTypes.forEach((type) => {
+                rentalTypeSelect.add(new Option(String(type).replace(/[_-]/g, ' '), type));
+            });
+            if (selected) rentalTypeSelect.value = selected;
+        }
+        const vehicleIdField = document.querySelector('[data-field="vehicle-id"]');
+        if (vehicleIdField) vehicleIdField.value = data.vehicleId || data.id || '';
+
+        const availability = String(data.availabilityStatus || data.availability || data.status || "")
             .toLowerCase();
 
         show(unavailable, [
@@ -234,10 +248,18 @@ export function initVehiclePage({ api, wishlist } = {}) {
                 break;
 
             case "toggle-wishlist":
-                if (!wishlist?.toggle || !vehicle) break;
-
+                if (!vehicle) break;
                 try {
-                    await wishlist.toggle(vehicle.id || vehicle.vehicleId);
+                    const id = vehicle.vehicleId || vehicle.id;
+                    if (wishlist?.toggle) {
+                        await wishlist.toggle(id);
+                    } else if (api?.get && api?.post && api?.delete) {
+                        const items = await api.get('/wishlist');
+                        const saved = Array.isArray(items) ? items : items?.items || items?.wishlist || [];
+                        const existing = saved.find(item => String(item.vehicleId || item.id) === String(id));
+                        if (existing) await api.delete(`/wishlist/${encodeURIComponent(id)}`);
+                        else await api.post('/wishlist', { vehicleId: id });
+                    }
                 } catch (err) {
                     console.error("Wishlist action failed:", err?.message);
                 }
@@ -246,7 +268,7 @@ export function initVehiclePage({ api, wishlist } = {}) {
             case "share-vehicle":
                 if (navigator.share) {
                     await navigator.share({
-                        title: vehicle?.name || "SIR KONG RIDES",
+                        title: vehicle?.displayName || vehicle?.name || "SIR KONG RIDES",
                         url: window.location.href
                     });
                 } else if (navigator.clipboard) {
@@ -258,7 +280,7 @@ export function initVehiclePage({ api, wishlist } = {}) {
                 if (!vehicle) break;
                 window.location.href =
                     `booking.html?vehicleId=${encodeURIComponent(
-                        vehicle.id || vehicle.vehicleId
+                        vehicle.vehicleId || vehicle.id
                     )}`;
                 break;
 
@@ -273,24 +295,33 @@ export function initVehiclePage({ api, wishlist } = {}) {
                     const form = $("#vehicle-booking-form");
                     const formData = new FormData(form);
 
-                    const query = new URLSearchParams();
-                    for (const [key, value] of formData.entries()) {
-                        if (String(value).trim()) query.set(key, value);
+                    const pickupDate = formData.get("pickupDate");
+                    const pickupTime = formData.get("pickupTime");
+                    const returnDate = formData.get("returnDate");
+                    const returnTime = formData.get("returnTime");
+                    const rentalType = formData.get("rentalType");
+                    if (!pickupDate || !pickupTime || !returnDate || !returnTime) {
+                        throw new Error("Enter pickup and return dates and times.");
                     }
-
-                    query.set("vehicleId", vehicle.id || vehicle.vehicleId);
-
+                    if (!rentalType) throw new Error("Select a rental type.");
+                    const query = new URLSearchParams({
+                        pickupAt: new Date(`${pickupDate}T${pickupTime}`).toISOString(),
+                        returnAt: new Date(`${returnDate}T${returnTime}`).toISOString(),
+                        rentalType: String(rentalType)
+                    });
                     const result = await api.get(
-                        `/vehicles/availability?${query.toString()}`
+                        `/vehicles/${encodeURIComponent(vehicle.vehicleId || vehicle.id)}/availability?${query}`
                     );
 
-                    const status = $("#vehicle-availability-status");
+                    const status = $("#vehicle-availability-status") || $("[data-vehicle-availability-status]");
                     if (status) {
-                        status.textContent = result?.data?.available === true
+                        status.textContent = result?.available === true || result?.data?.available === true
                             ? "This vehicle is available for the selected dates."
                             : "Availability could not be confirmed for these dates.";
                     }
                 } catch (err) {
+                    const status = $("#vehicle-availability-status") || $("[data-vehicle-availability-status]");
+                    if (status) status.textContent = err.message || "Availability could not be checked.";
                     console.error("Availability check failed:", err?.message);
                 } finally {
                     control.disabled = false;

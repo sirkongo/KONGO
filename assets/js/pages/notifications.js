@@ -32,8 +32,8 @@ export default async function initNotifications({ api } = {}) {
         const selectedRead = readFilter?.value || '';
 
         const filtered = notifications.filter((item) => {
-            const categoryMatch = !selectedCategory || item.category === selectedCategory;
-            const isRead = Boolean(item.readAt || item.isRead || item.read);
+            const categoryMatch = !selectedCategory || (item.type || item.category) === selectedCategory;
+            const isRead = Boolean(item.read === true);
             const readMatch = !selectedRead ||
                 (selectedRead === 'read' && isRead) ||
                 (selectedRead === 'unread' && !isRead);
@@ -61,21 +61,21 @@ export default async function initNotifications({ api } = {}) {
 
             const meta = document.createElement('small');
             meta.textContent = [
-                item.category || 'General',
+                item.type || item.category || 'General',
                 item.createdAt ? new Date(item.createdAt).toLocaleString() : '',
-                item.readAt || item.isRead || item.read ? 'Read' : 'Unread'
+                item.read === true ? 'Read' : 'Unread'
             ].filter(Boolean).join(' · ');
 
             card.append(heading, message, meta);
 
-            if (!(item.readAt || item.isRead || item.read)) {
+            if (!(item.read === true)) {
                 const mark = document.createElement('button');
                 mark.type = 'button';
                 mark.textContent = 'Mark as read';
                 mark.addEventListener('click', async () => {
                     try {
-                        await request('put', `/customer/notifications/${encodeURIComponent(item.id)}/read`, {});
-                        item.isRead = true;
+                        await request('patch', `/notifications/${encodeURIComponent(item.notificationId || item.id)}/read`, {});
+                        item.read = true;
                         render();
                         updateUnreadCount();
                     } catch (err) {
@@ -103,7 +103,7 @@ export default async function initNotifications({ api } = {}) {
 
     function updateUnreadCount() {
         const unread = notifications.filter((item) =>
-            !(item.readAt || item.isRead || item.read)
+            !(item.read === true)
         ).length;
         const badge = $('[data-unread-count]');
         if (badge) badge.textContent = String(unread);
@@ -122,7 +122,7 @@ export default async function initNotifications({ api } = {}) {
         if (errorBox) errorBox.hidden = true;
 
         try {
-            const result = await request('get', '/customer/notifications');
+            const result = await request('get', '/notifications?limit=100');
             notifications = Array.isArray(result) ? result : result.items || result.notifications || [];
             page = 1;
             updateUnreadCount();
@@ -135,8 +135,8 @@ export default async function initNotifications({ api } = {}) {
 
     $('[data-mark-all-notifications-read]')?.addEventListener('click', async () => {
         try {
-            await request('put', '/customer/notifications/read-all', {});
-            notifications.forEach((item) => { item.isRead = true; });
+            await request('post', '/notifications/read-all', {});
+            notifications.forEach((item) => { item.read = true; });
             updateUnreadCount();
             render();
         } catch (error) {

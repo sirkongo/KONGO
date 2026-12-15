@@ -52,7 +52,7 @@ export default async function initSupport({ api } = {}) {
 
     async function loadContactOptions() {
         try {
-            const data = await request('get', '/public/support-contact');
+            const data = {}; // No public support-contact route exists in the backend API.
             const show = (selector, visible) => {
                 const el = $(selector);
                 if (el) el.hidden = !visible;
@@ -92,7 +92,7 @@ export default async function initSupport({ api } = {}) {
         if (error) error.hidden = true;
 
         try {
-            const result = await request('get', '/customer/support/tickets');
+            const result = await request('get', '/support');
             const tickets = Array.isArray(result) ? result : result.items || result.tickets || [];
 
             if (loading) loading.hidden = true;
@@ -111,7 +111,7 @@ export default async function initSupport({ api } = {}) {
 
                 const details = document.createElement('p');
                 details.textContent = [
-                    ticket.reference || ticket.id || '',
+                    ticket.ticketId || ticket.id || '',
                     ticket.status || 'Status unavailable',
                     ticket.createdAt ? new Date(ticket.createdAt).toLocaleDateString() : ''
                 ].filter(Boolean).join(' · ');
@@ -136,7 +136,6 @@ export default async function initSupport({ api } = {}) {
         const payload = {
             subject: $('[data-support-subject]').value.trim(),
             category: $('[data-support-category]').value,
-            bookingReference: $('[data-support-booking-reference]')?.value.trim() || '',
             message: $('[data-support-message]').value.trim()
         };
 
@@ -148,13 +147,13 @@ export default async function initSupport({ api } = {}) {
 
         try {
             if (submit) submit.disabled = true;
-            const result = await request('post', '/customer/support/tickets', payload);
+            const result = await request('post', '/support', payload);
 
             if (successBox) successBox.hidden = false;
             const message = $('[data-support-ticket-success-message]');
-            if (message) message.textContent = result.message || 'Your support request was submitted.';
+            if (message) message.textContent = 'Your support request was submitted.';
             const reference = $('[data-support-ticket-reference]');
-            if (reference) reference.textContent = result.reference || result.ticketId || '';
+            if (reference) reference.textContent = result.ticketId || result.id || '';
 
             form.reset();
             await loadTickets();
