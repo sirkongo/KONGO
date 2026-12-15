@@ -1,0 +1,1502 @@
+
+/* =========================================================
+   SIR KONG RIDES — FLEET PAGE
+   File: assets/css/pages/fleet.css
+   ========================================================= */
+
+
+/* =========================================================
+   1. PAGE FOUNDATION
+   ========================================================= */
+
+body[data-page="fleet"],
+#main-content,
+#main-content > section {
+    min-width: 0;
+}
+
+#main-content .container {
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+}
+
+
+/* =========================================================
+   2. FLEET HERO
+   ========================================================= */
+
+.fleet-page-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 440px;
+    padding: 4rem 0;
+    overflow: hidden;
+    isolation: isolate;
+    color: #ffffff;
+    background: #0b1830;
+}
+
+.fleet-hero-background {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background-image: url("../../images/backgrounds/fleet-hero.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transform: scale(1.01);
+}
+
+.fleet-hero-overlay {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(7, 17, 35, .94) 0%,
+        rgba(7, 17, 35, .82) 48%,
+        rgba(7, 17, 35, .42) 100%
+    );
+}
+
+.fleet-hero-container {
+    position: relative;
+    z-index: 1;
+}
+
+.fleet-page-hero .breadcrumbs {
+    margin-bottom: 2.2rem;
+}
+
+.fleet-page-hero .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    color: rgba(255, 255, 255, .7);
+    font-size: .82rem;
+}
+
+.fleet-page-hero .breadcrumbs li + li::before {
+    content: "/";
+    margin-right: .6rem;
+    color: rgba(255, 255, 255, .45);
+}
+
+.fleet-page-hero .breadcrumbs a {
+    color: rgba(255, 255, 255, .82);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.fleet-page-hero .breadcrumbs a:hover {
+    color: #ffffff;
+}
+
+.fleet-hero-content {
+    max-width: 720px;
+}
+
+.fleet-hero-content .section-eyebrow {
+    margin-bottom: .9rem;
+    color: #78b7ff;
+    font-size: .76rem;
+    font-weight: 750;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.fleet-hero-content h1 {
+    max-width: 680px;
+    margin: 0 0 1.1rem;
+    color: #ffffff;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.045em;
+}
+
+.fleet-hero-content > p:not(.section-eyebrow) {
+    max-width: 600px;
+    margin: 0;
+    color: rgba(255, 255, 255, .82);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.fleet-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .85rem;
+    margin-top: 1.8rem;
+}
+
+.fleet-hero-actions .button {
+    min-height: 48px;
+}
+
+.fleet-hero-actions .button-outline {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, .65);
+}
+
+.fleet-hero-actions .button-outline:hover {
+    color: #0b1830;
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+
+/* =========================================================
+   3. VEHICLE BRANDS
+   Circular cards in one horizontal row
+   ========================================================= */
+
+.fleet-brands-section {
+    padding: 3rem 0;
+    overflow: hidden;
+    background: #ffffff;
+    border-bottom: 1px solid #e9edf3;
+}
+
+.fleet-brands-heading {
+    max-width: 650px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.fleet-brands-heading .section-eyebrow {
+    margin-bottom: .6rem;
+    color: #2878df;
+    font-size: .73rem;
+    font-weight: 750;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.fleet-brands-heading h2 {
+    margin: 0 0 .65rem;
+    color: #10213c;
+    font-size: clamp(1.55rem, 3vw, 2rem);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -.03em;
+}
+
+.fleet-brands-heading > p:last-child {
+    margin: 0;
+    color: #69778b;
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+/* All brand cards stay on one line */
+.fleet-brands-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+/* Brand item */
+.fleet-brand-item {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: .8rem;
+    min-width: 110px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    transition: transform .2s ease;
+}
+
+.fleet-brand-item:hover {
+    transform: translateY(-4px);
+}
+
+/* Circular logo container */
+.fleet-brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    height: 105px;
+    padding: 1.2rem;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 50%;
+    box-shadow: 0 5px 18px rgba(11, 24, 48, .07);
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        transform .2s ease;
+}
+
+.fleet-brand-item:hover .fleet-brand-logo {
+    border-color: #2878df;
+    box-shadow: 0 8px 24px rgba(40, 120, 223, .14);
+}
+
+.fleet-brand-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.fleet-brand-item h3 {
+    margin: 0;
+    color: #25364d;
+    font-size: .82rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+}
+
+
+/* =========================================================
+   4. FLEET MAIN SECTION
+   ========================================================= */
+
+.fleet-section {
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+    background: #f6f8fb;
+}
+
+
+/* =========================================================
+   5. SEARCH PANEL
+   ========================================================= */
+
+.fleet-search-panel {
+    margin-bottom: 1.5rem;
+    padding: 1.2rem;
+    background: #ffffff;
+    border: 1px solid #e4eaf2;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(11, 24, 48, .035);
+}
+
+.fleet-search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1rem;
+}
+
+.fleet-search-form .form-field {
+    min-width: 0;
+    margin: 0;
+}
+
+.fleet-search-form label,
+.fleet-toolbar .form-field label,
+.fleet-filter-panel .form-field label {
+    display: block;
+    margin-bottom: .5rem;
+    color: #293b54;
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+.fleet-search-form input,
+.fleet-filter-panel input,
+.fleet-toolbar select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: .7rem .85rem;
+    color: #172942;
+    background: #ffffff;
+    border: 1px solid #dce4ee;
+    border-radius: 8px;
+    outline: none;
+    font: inherit;
+    font-size: .88rem;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.fleet-search-form input:focus,
+.fleet-filter-panel input:focus,
+.fleet-toolbar select:focus {
+    border-color: #2878df;
+    box-shadow: 0 0 0 3px rgba(40, 120, 223, .12);
+}
+
+.fleet-search-form input::placeholder {
+    color: #9aa6b5;
+}
+
+.fleet-search-form > .button {
+    min-width: 110px;
+    min-height: 46px;
+}
+
+
+/* =========================================================
+   6. CATEGORY CHIPS
+   ========================================================= */
+
+.fleet-category-section {
+    margin-bottom: 1.5rem;
+}
+
+.category-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+}
+
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px;
+    padding: .55rem .95rem;
+    color: #536278;
+    background: #ffffff;
+    border: 1px solid #dfe6ef;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+        color .2s ease,
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.category-chip:hover {
+    color: #1767c4;
+    background: #edf5ff;
+    border-color: #b9d4f5;
+}
+
+.category-chip.is-active,
+.category-chip[aria-pressed="true"] {
+    color: #ffffff;
+    background: #1767c4;
+    border-color: #1767c4;
+}
+
+
+/* =========================================================
+   7. FLEET TOOLBAR
+   ========================================================= */
+
+.fleet-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding: .9rem 1rem;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 10px;
+}
+
+.fleet-toolbar-left,
+.fleet-toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .85rem;
+    min-width: 0;
+}
+
+.fleet-toolbar .filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 42px;
+}
+
+.fleet-result-count {
+    margin: 0;
+    color: #68778c;
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+.fleet-toolbar .sort-field {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin: 0;
+}
+
+.fleet-toolbar .sort-field label {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.fleet-toolbar select {
+    width: auto;
+    min-width: 175px;
+    min-height: 42px;
+    padding: .55rem 2rem .55rem .75rem;
+}
+
+.fleet-view-toggle {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .25rem;
+    background: #f1f4f8;
+    border-radius: 7px;
+}
+
+.fleet-view-toggle button {
+    min-height: 34px;
+    padding: .4rem .7rem;
+    color: #536278;
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    font: inherit;
+    font-size: .77rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.fleet-view-toggle button[aria-pressed="true"] {
+    color: #1767c4;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(11, 24, 48, .1);
+}
+
+
+/* =========================================================
+   8. FLEET CONTENT LAYOUT
+   ========================================================= */
+
+.fleet-content-layout {
+    display: grid;
+    grid-template-columns: 255px minmax(0, 1fr);
+    align-items: start;
+    gap: 1.4rem;
+}
+
+.fleet-results-area {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   9. FILTER SIDEBAR
+   ========================================================= */
+
+.fleet-filter-panel {
+    position: relative;
+    min-width: 0;
+    padding: 1.2rem;
+    background: #ffffff;
+    border: 1px solid #e4eaf2;
+    border-radius: 11px;
+    box-shadow: 0 4px 16px rgba(11, 24, 48, .035);
+}
+
+.filter-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #e9edf3;
+}
+
+.filter-panel-header h2 {
+    margin: 0;
+    color: #172942;
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.filter-close-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    color: #526178;
+    background: #f1f4f8;
+    border: 0;
+    border-radius: 7px;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.filter-group {
+    min-width: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    border: 0;
+}
+
+.filter-group legend {
+    display: block;
+    width: 100%;
+    margin-bottom: .75rem;
+    color: #25364d;
+    font-size: .86rem;
+    font-weight: 750;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    min-width: 0;
+}
+
+.filter-options label {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    min-width: 0;
+    margin: 0;
+    color: #637187;
+    font-size: .81rem;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.filter-options input[type="checkbox"],
+.filter-options input[type="radio"] {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    min-height: auto;
+    margin: 0;
+    accent-color: #1767c4;
+}
+
+.price-range-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+}
+
+.price-range-fields .form-field {
+    min-width: 0;
+    margin: 0;
+}
+
+.price-range-fields input {
+    min-height: 41px;
+    padding: .55rem;
+    font-size: .8rem;
+}
+
+.price-range-fields label {
+    font-size: .73rem;
+}
+
+.filter-actions {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9edf3;
+}
+
+.filter-actions .button {
+    width: 100%;
+    min-height: 43px;
+}
+
+
+/* =========================================================
+   10. VEHICLE RESULTS GRID
+   ========================================================= */
+
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.1rem;
+    min-width: 0;
+}
+
+.vehicle-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(11, 24, 48, .045);
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+.vehicle-card:hover {
+    transform: translateY(-4px);
+    border-color: #cbd9ea;
+    box-shadow: 0 10px 25px rgba(11, 24, 48, .09);
+}
+
+.vehicle-card img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.vehicle-card__image {
+    position: relative;
+    aspect-ratio: 1.45 / 1;
+    overflow: hidden;
+    background: #edf1f6;
+}
+
+.vehicle-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.vehicle-card:hover .vehicle-card__image img {
+    transform: scale(1.035);
+}
+
+.vehicle-card__body {
+    min-width: 0;
+    padding: 1rem;
+}
+
+.vehicle-card__title {
+    margin: 0;
+    color: #152741;
+    font-size: .95rem;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.vehicle-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem .7rem;
+    margin-top: .65rem;
+    color: #69778b;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+.vehicle-card__price {
+    margin-top: .8rem;
+    color: #10213c;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.vehicle-card__price small {
+    color: #8995a6;
+    font-size: .7rem;
+    font-weight: 500;
+}
+
+.vehicle-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .9rem;
+}
+
+.vehicle-card__actions .button,
+.vehicle-card__actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   11. GRID / LIST VIEW SUPPORT
+   ========================================================= */
+
+.vehicle-grid.is-list-view {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.vehicle-grid.is-list-view .vehicle-card {
+    display: grid;
+    grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+}
+
+.vehicle-grid.is-list-view .vehicle-card__image {
+    height: 100%;
+    min-height: 190px;
+    aspect-ratio: auto;
+}
+
+
+/* =========================================================
+   12. VEHICLE LOADING SKELETONS
+   ========================================================= */
+
+.vehicle-skeleton {
+    min-width: 0;
+    min-height: 280px;
+    overflow: hidden;
+    background: linear-gradient(
+        100deg,
+        #edf1f6 20%,
+        #f7f9fc 40%,
+        #edf1f6 60%
+    );
+    background-size: 200% 100%;
+    border: 1px solid #e5eaf1;
+    border-radius: 11px;
+    animation: fleet-skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes fleet-skeleton-loading {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+
+/* =========================================================
+   13. EMPTY AND ERROR STATES
+   ========================================================= */
+
+#fleet-empty-state,
+#fleet-error-state {
+    margin-top: 1.2rem;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e3e9f1;
+    border-radius: 12px;
+}
+
+#fleet-empty-state .empty-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    color: #2878df;
+    background: #edf5ff;
+    border-radius: 50%;
+    font-size: 2rem;
+}
+
+#fleet-empty-state h2,
+#fleet-error-state h2 {
+    margin: 0 0 .65rem;
+    color: #172942;
+    font-size: 1.2rem;
+    font-weight: 750;
+}
+
+#fleet-empty-state p,
+#fleet-error-state p {
+    max-width: 480px;
+    margin: 0 auto 1.2rem;
+    color: #68778c;
+    font-size: .88rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   14. PAGINATION
+   ========================================================= */
+
+.fleet-results-area .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: 2rem;
+}
+
+.pagination-button,
+.pagination-pages button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: .5rem .75rem;
+    color: #536278;
+    background: #ffffff;
+    border: 1px solid #dfe6ef;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+        color .2s ease,
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.pagination-button:hover:not(:disabled),
+.pagination-pages button:hover {
+    color: #1767c4;
+    background: #edf5ff;
+    border-color: #b9d4f5;
+}
+
+.pagination-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.pagination-pages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .4rem;
+}
+
+.pagination-pages button[aria-current="page"],
+.pagination-pages button.is-active {
+    color: #ffffff;
+    background: #1767c4;
+    border-color: #1767c4;
+}
+
+
+/* =========================================================
+   15. INTERACTION AND ACCESSIBILITY
+   ========================================================= */
+
+.fleet-page-hero a:focus-visible,
+.fleet-search-form button:focus-visible,
+.category-chip:focus-visible,
+.fleet-toolbar button:focus-visible,
+.fleet-filter-panel button:focus-visible,
+.fleet-results-area button:focus-visible,
+.fleet-filter-panel input:focus-visible {
+    outline: 3px solid rgba(40, 120, 223, .3);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fleet-brand-item,
+    .vehicle-card,
+    .vehicle-card__image img,
+    .category-chip,
+    .pagination-button,
+    .pagination-pages button {
+        transition: none;
+    }
+
+    .vehicle-skeleton {
+        animation: none;
+    }
+}
+
+
+/* =========================================================
+   16. LARGE TABLETS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .fleet-content-layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   17. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 800px) {
+    .fleet-page-hero {
+        min-height: 390px;
+    }
+
+    .fleet-brands-section {
+        padding: 2.8rem 0;
+    }
+
+    .fleet-brands-grid {
+        justify-content: flex-start;
+        gap: 1.5rem;
+        padding: .5rem .2rem 1rem;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .fleet-brand-item {
+        min-width: 100px;
+    }
+
+    .fleet-brand-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .fleet-content-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fleet-filter-panel {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: auto;
+        width: min(370px, 90vw);
+        max-height: 100dvh;
+        padding: 1.2rem;
+        overflow-y: auto;
+        border-radius: 0;
+        box-shadow: -12px 0 35px rgba(11, 24, 48, .2);
+    }
+
+    .fleet-filter-panel.is-open {
+        display: block;
+    }
+
+    .filter-close-button {
+        display: inline-flex;
+    }
+
+    .fleet-toolbar {
+        align-items: flex-start;
+    }
+
+    .fleet-toolbar-left,
+    .fleet-toolbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+
+/* =========================================================
+   18. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 600px) {
+    #main-content .container {
+        width: min(100% - 2rem, 1200px);
+    }
+
+    .fleet-page-hero {
+        min-height: 350px;
+        padding: 2.5rem 0;
+    }
+
+    .fleet-hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(7, 17, 35, .93),
+            rgba(7, 17, 35, .72)
+        );
+    }
+
+    .fleet-page-hero .breadcrumbs {
+        margin-bottom: 1.7rem;
+    }
+
+    .fleet-hero-content h1 {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+    }
+
+    .fleet-hero-content > p:not(.section-eyebrow) {
+        font-size: .9rem;
+    }
+
+    .fleet-hero-actions {
+        gap: .65rem;
+    }
+
+    .fleet-hero-actions .button {
+        min-height: 44px;
+    }
+
+    .fleet-brands-section {
+        padding: 2.2rem 0;
+    }
+
+    .fleet-brands-heading {
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .fleet-brands-grid {
+        justify-content: flex-start;
+        gap: 1.2rem;
+        padding: .5rem .2rem 1rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .fleet-brands-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .fleet-brand-item {
+        flex: 0 0 82px;
+        min-width: 82px;
+        gap: .65rem;
+    }
+
+    .fleet-brand-logo {
+        width: 76px;
+        height: 76px;
+        padding: .9rem;
+    }
+
+    .fleet-brand-item h3 {
+        font-size: .74rem;
+    }
+
+    .fleet-section {
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    .fleet-search-panel {
+        padding: .9rem;
+    }
+
+    .fleet-search-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .75rem;
+    }
+
+    .fleet-search-form > .button {
+        width: 100%;
+    }
+
+    .fleet-category-section {
+        margin-bottom: 1rem;
+    }
+
+    .category-chips {
+        flex-wrap: nowrap;
+        padding-bottom: .4rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .category-chips::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-chip {
+        flex: 0 0 auto;
+        min-height: 37px;
+        padding: .5rem .8rem;
+        font-size: .75rem;
+    }
+
+    .fleet-toolbar {
+        gap: .8rem;
+        padding: .8rem;
+    }
+
+    .fleet-toolbar-left,
+    .fleet-toolbar-right {
+        align-items: center;
+        gap: .65rem;
+    }
+
+    .fleet-result-count {
+        font-size: .74rem;
+    }
+
+    .fleet-toolbar .sort-field {
+        flex: 1;
+        min-width: 0;
+        justify-content: space-between;
+    }
+
+    .fleet-toolbar select {
+        flex: 1;
+        min-width: 0;
+        max-width: 190px;
+        font-size: .77rem;
+    }
+
+    .fleet-filter-panel {
+        width: min(350px, 92vw);
+    }
+
+    .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .vehicle-card__body {
+        padding: .75rem;
+    }
+
+    .vehicle-card__title {
+        font-size: .84rem;
+    }
+
+    .vehicle-card__meta {
+        gap: .35rem .5rem;
+        font-size: .68rem;
+    }
+
+    .vehicle-card__price {
+        font-size: .98rem;
+    }
+
+    .vehicle-card__actions {
+        flex-direction: column;
+    }
+
+    .vehicle-card__actions .button,
+    .vehicle-card__actions .btn {
+        width: 100%;
+    }
+
+    .vehicle-grid.is-list-view .vehicle-card {
+        grid-template-columns: 115px minmax(0, 1fr);
+    }
+
+    .vehicle-grid.is-list-view .vehicle-card__image {
+        min-height: 150px;
+    }
+
+    .vehicle-skeleton {
+        min-height: 230px;
+    }
+}
+
+
+/* =========================================================
+   19. SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .fleet-brands-grid {
+        gap: 1rem;
+    }
+
+    .fleet-brand-item {
+        flex-basis: 72px;
+        min-width: 72px;
+    }
+
+    .fleet-brand-logo {
+        width: 68px;
+        height: 68px;
+        padding: .75rem;
+    }
+
+    .vehicle-grid {
+        gap: .55rem;
+    }
+
+    .vehicle-card__body {
+        padding: .6rem;
+    }
+
+    .vehicle-card__title {
+        font-size: .78rem;
+    }
+
+    .vehicle-card__meta {
+        font-size: .64rem;
+    }
+
+    .vehicle-card__actions .button,
+    .vehicle-card__actions .btn {
+        padding-inline: .4rem;
+        font-size: .7rem;
+    }
+}
+
+/* =========================================================
+   20. SIR KONG RIDES — FLEET PAGE FOOTER
+   ========================================================= */
+
+.site-footer {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    color: #cbd5e1;
+    background: #0b1830;
+}
+
+.main-footer {
+    padding: 3.5rem 0 2.5rem;
+    background: #0b1830;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+}
+
+/* BRAND */
+
+.footer-brand {
+    min-width: 0;
+}
+
+.footer-brand img,
+.footer-logo img,
+.footer-logo,
+.brand__logo {
+    display: block;
+    width: auto;
+    max-width: 42px;
+    max-height: 38px;
+    object-fit: contain;
+}
+
+.footer-description {
+    max-width: 320px;
+    margin: 1rem 0 0;
+    color: #a9b6c9;
+    font-size: .86rem;
+    line-height: 1.8;
+}
+
+/* FOOTER COLUMNS */
+
+.footer-column {
+    min-width: 0;
+}
+
+.footer-column h3,
+.footer-column h4 {
+    margin: 0 0 1.1rem;
+    color: #ffffff;
+    font-size: .95rem;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.footer-links li {
+    margin: 0;
+    padding: 0;
+}
+
+.footer-links a {
+    display: inline-block;
+    color: #a9b6c9;
+    font-size: .84rem;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.footer-links a:hover {
+    color: #78b7ff;
+}
+
+/* SOCIAL LINKS */
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .7rem;
+    margin-top: 1.2rem;
+}
+
+.footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    color: #dbeafe;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 50%;
+    text-decoration: none;
+    transition:
+        color .2s ease,
+        background-color .2s ease,
+        border-color .2s ease;
+}
+
+.footer-socials a:hover {
+    color: #ffffff;
+    background: #1769ed;
+    border-color: #1769ed;
+}
+
+/* FOOTER BOTTOM */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+    padding: 1.3rem 0;
+
+    border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: .79rem;
+    line-height: 1.6;
+}
+
+.footer-bottom a {
+    color: #a9b6c9;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.footer-bottom a:hover {
+    color: #78b7ff;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .main-footer {
+        padding: 2.5rem 0 1.8rem;
+    }
+
+    .footer-inner,
+    .footer-bottom {
+        width: min(100% - 2rem, 1200px);
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.8rem 1.2rem;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand img,
+    .footer-logo img,
+    .footer-logo,
+    .brand__logo {
+        max-width: 38px;
+        max-height: 35px;
+    }
+
+    .footer-description {
+        max-width: 100%;
+        font-size: .82rem;
+    }
+
+    .footer-column h3,
+    .footer-column h4 {
+        margin-bottom: .85rem;
+        font-size: .88rem;
+    }
+
+    .footer-links {
+        gap: .65rem;
+    }
+
+    .footer-links a {
+        font-size: .8rem;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .5rem;
+        padding: 1.1rem 0;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+    .footer-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-links a,
+    .footer-socials a,
+    .footer-bottom a {
+        transition: none;
+    }
+}

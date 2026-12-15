@@ -1,0 +1,986 @@
+
+/* =========================================================
+   SIR KONG RIDES — SERVICES PAGE
+   File: assets/css/pages/services.css
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. PAGE FOUNDATION
+   --------------------------------------------------------- */
+
+body[data-page="services"] {
+    min-width: 320px;
+    background: #ffffff;
+}
+
+#main-content {
+    width: 100%;
+    min-width: 0;
+}
+
+#main-content .container {
+    width: min(100% - 3rem, 1200px);
+    margin-inline: auto;
+}
+
+/* ---------------------------------------------------------
+   2. SERVICES HERO
+   --------------------------------------------------------- */
+
+.services-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 330px;
+    padding: 3.5rem 0;
+    overflow: hidden;
+    color: #ffffff;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(11, 24, 48, .98),
+            rgba(16, 39, 73, .94)
+        );
+}
+
+.services-hero::after {
+    position: absolute;
+    top: -130px;
+    right: -90px;
+    width: 390px;
+    height: 390px;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 45px rgba(255, 255, 255, .025),
+        0 0 0 90px rgba(255, 255, 255, .018);
+    pointer-events: none;
+}
+
+.services-hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================================
+   SIR KONG RIDES — SERVICES HERO
+   ========================================================= */
+
+.services-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 480px;
+    overflow: hidden;
+    padding: 0;
+    color: #ffffff;
+    background-color: #0b1830;
+}
+
+/* Background image */
+
+.services-hero__background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.services-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Dark overlay for text readability */
+
+.services-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 15, 34, 0.90) 0%,
+        rgba(5, 15, 34, 0.72) 50%,
+        rgba(5, 15, 34, 0.30) 100%
+    );
+}
+
+/* Hero content */
+
+.services-hero > .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+/* Breadcrumbs */
+
+.services-hero .breadcrumbs {
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.services-hero .breadcrumbs a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.services-hero .breadcrumbs a:hover {
+    color: #ffffff;
+}
+
+.services-hero .breadcrumbs li[aria-current="page"] {
+    color: #ffffff;
+}
+
+/* Heading */
+
+.services-hero .page-heading {
+    max-width: 680px;
+    margin-top: 3rem;
+}
+
+.services-hero .section-eyebrow {
+    color: #93c5fd;
+}
+
+.services-hero .page-heading h1 {
+    color: #ffffff;
+}
+
+.services-hero .page-heading > p:last-child {
+    max-width: 600px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+    .services-hero {
+        min-height: 440px;
+    }
+
+    .services-hero > .container {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .services-hero {
+        min-height: 400px;
+    }
+
+    .services-hero > .container {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .services-hero .page-heading {
+        margin-top: 2.5rem;
+    }
+
+    .services-hero__image {
+        object-position: center;
+    }
+
+    .services-hero__overlay {
+        background: rgba(5, 15, 34, 0.76);
+    }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+    .services-hero {
+        min-height: 360px;
+    }
+
+    .services-hero > .container {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .services-hero .page-heading {
+        margin-top: 2rem;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .services-hero .breadcrumbs a {
+        transition: none;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   3. BREADCRUMBS
+   --------------------------------------------------------- */
+
+.services-hero .breadcrumbs {
+    margin-bottom: 2.2rem;
+}
+
+.services-hero .breadcrumbs ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.services-hero .breadcrumbs li {
+    color: rgba(255, 255, 255, .7);
+    font-size: .78rem;
+}
+
+.services-hero .breadcrumbs li + li::before {
+    content: "/";
+    margin-right: .65rem;
+    color: rgba(255, 255, 255, .4);
+}
+
+.services-hero .breadcrumbs a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.services-hero .breadcrumbs a:hover {
+    color: #93c5fd;
+}
+
+/* ---------------------------------------------------------
+   4. HERO HEADING
+   --------------------------------------------------------- */
+
+.services-hero .page-heading {
+    max-width: 720px;
+}
+
+.services-hero .section-eyebrow {
+    margin-bottom: .8rem;
+    color: #93c5fd;
+    font-size: .72rem;
+    font-weight: var(--font-bold);
+    letter-spacing: .14em;
+}
+
+.services-hero .page-heading h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-weight: var(--font-bold);
+    line-height: 1.15;
+}
+
+.services-hero .page-heading > p:last-child {
+    max-width: 600px;
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, .78);
+    font-size: .95rem;
+    line-height: 1.8;
+}
+
+/* ---------------------------------------------------------
+   5. SECTION SPACING
+   --------------------------------------------------------- */
+
+.services-introduction-section,
+.services-list-section,
+.service-conditions-section,
+.service-enquiry-section {
+    padding-block: 4rem;
+}
+
+.services-introduction-section {
+    padding-bottom: 2rem;
+}
+
+.services-list-section {
+    padding-top: 2rem;
+}
+
+.services-introduction-section .section-heading {
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.services-list-section > .container > .section-heading {
+    margin-bottom: 1.7rem;
+}
+
+/* ---------------------------------------------------------
+   6. SHARED SECTION HEADINGS
+   --------------------------------------------------------- */
+
+#main-content .section-heading .section-eyebrow {
+    margin-bottom: .65rem;
+    color: var(--color-primary);
+    font-size: .7rem;
+    font-weight: var(--font-bold);
+    letter-spacing: .13em;
+}
+
+#main-content .section-heading h2 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: var(--font-bold);
+    line-height: 1.3;
+}
+
+#main-content .section-heading > p:last-child {
+    margin-top: .8rem;
+    color: var(--color-text-secondary);
+    font-size: .88rem;
+    line-height: 1.8;
+}
+
+#main-content .section-heading-centered {
+    text-align: center;
+}
+
+/* ---------------------------------------------------------
+   7. SERVICES GRID
+   --------------------------------------------------------- */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.4rem;
+    width: 100%;
+    margin-top: 1.2rem;
+}
+
+/* ---------------------------------------------------------
+   8. SERVICE CARD
+   --------------------------------------------------------- */
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, .045);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(37, 99, 235, .25);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .09);
+}
+
+/* ---------------------------------------------------------
+   9. SERVICE IMAGE
+   --------------------------------------------------------- */
+
+.service-card-image {
+    position: relative;
+    width: 100%;
+    height: 215px;
+    overflow: hidden;
+    background: #eef2f7;
+}
+
+.service-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.service-card:hover .service-card-image img {
+    transform: scale(1.045);
+}
+
+/* ---------------------------------------------------------
+   10. SERVICE CARD CONTENT
+   --------------------------------------------------------- */
+
+.service-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 1.35rem;
+}
+
+.service-card-content h3,
+.service-card-content [data-field="service-name"] {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: 1.08rem;
+    font-weight: var(--font-bold);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.service-card-content > p,
+.service-card-content [data-field="service-description"] {
+    margin-top: .65rem;
+    color: var(--color-text-secondary);
+    font-size: .84rem;
+    line-height: 1.75;
+}
+
+/* ---------------------------------------------------------
+   11. SERVICE BENEFITS
+   --------------------------------------------------------- */
+
+.service-benefits {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.service-benefits ul {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service-benefits li {
+    position: relative;
+    padding-left: 1.35rem;
+    color: var(--color-text-secondary);
+    font-size: .8rem;
+    line-height: 1.6;
+}
+
+.service-benefits li::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "✓";
+    color: var(--color-primary);
+    font-weight: var(--font-bold);
+}
+
+/* ---------------------------------------------------------
+   12. SERVICE CONDITIONS
+   --------------------------------------------------------- */
+
+.service-conditions {
+    width: 100%;
+    margin-top: 1rem;
+    padding: .9rem;
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-radius: 8px;
+}
+
+.service-conditions p {
+    color: var(--color-text-secondary);
+    font-size: .78rem;
+    line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   13. SERVICE CARD ACTIONS
+   --------------------------------------------------------- */
+
+.service-card-actions {
+    display: flex;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 1.25rem;
+}
+
+.service-card-actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    text-align: center;
+    font-size: .82rem;
+}
+
+/* ---------------------------------------------------------
+   14. LOADING STATE
+   --------------------------------------------------------- */
+
+.services-loading-state {
+    width: 100%;
+    margin-top: 1rem;
+    color: var(--color-text-secondary);
+    font-size: .85rem;
+    text-align: center;
+}
+
+.services-loading-state > p {
+    margin-bottom: 1.2rem;
+}
+
+.services-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+.service-skeleton {
+    min-height: 310px;
+    overflow: hidden;
+    background: linear-gradient(
+        100deg,
+        #f1f4f8 25%,
+        #e8edf3 45%,
+        #f1f4f8 65%
+    );
+    background-size: 200% 100%;
+    border: 1px solid #e8edf4;
+    border-radius: var(--radius-lg);
+    animation: service-skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes service-skeleton-loading {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* ---------------------------------------------------------
+   15. EMPTY STATE
+   --------------------------------------------------------- */
+
+#services-empty-state {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 3rem 1.5rem;
+    background: #ffffff;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+#services-empty-state h3 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: 1.1rem;
+    font-weight: var(--font-bold);
+}
+
+#services-empty-state p {
+    max-width: 430px;
+    margin: .65rem auto 1.2rem;
+    color: var(--color-text-secondary);
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   16. ERROR STATE
+   --------------------------------------------------------- */
+
+#services-error-state {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+#services-error-state h3 {
+    margin: 0;
+    color: #991b1b;
+    font-size: 1.05rem;
+    font-weight: var(--font-bold);
+}
+
+#services-error-state p {
+    margin: .6rem auto 1rem;
+    color: #7f1d1d;
+    font-size: .83rem;
+    line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   17. SERVICE CONDITIONS SECTION
+   --------------------------------------------------------- */
+
+.service-conditions-section {
+    background: #f8fafc;
+}
+
+.service-conditions-section [data-content="service-conditions"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.service-conditions-section [data-content="service-conditions"] > * {
+    min-width: 0;
+    padding: 1.2rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   18. ENQUIRY SECTION
+   --------------------------------------------------------- */
+
+.service-enquiry-section {
+    padding-block: 4rem;
+}
+
+.service-enquiry-card {
+    position: relative;
+    overflow: hidden;
+    padding: 3rem;
+    background:
+        linear-gradient(
+            115deg,
+            #0b1830,
+            #17365e
+        );
+    border-radius: var(--radius-xl);
+}
+
+.service-enquiry-card::after {
+    position: absolute;
+    top: -100px;
+    right: -70px;
+    width: 270px;
+    height: 270px;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255, 255, 255, .035),
+        0 0 0 70px rgba(255, 255, 255, .025);
+    pointer-events: none;
+}
+
+.service-enquiry-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+.service-enquiry-content .section-eyebrow {
+    margin-bottom: .8rem;
+    color: #93c5fd;
+    font-size: .7rem;
+    font-weight: var(--font-bold);
+    letter-spacing: .13em;
+}
+
+.service-enquiry-content h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: var(--font-bold);
+    line-height: 1.35;
+}
+
+.service-enquiry-content > p:not(.section-eyebrow) {
+    max-width: 550px;
+    margin-top: .8rem;
+    color: rgba(255, 255, 255, .76);
+    font-size: .88rem;
+    line-height: 1.8;
+}
+
+.service-enquiry-content .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-top: 1.5rem;
+}
+
+.service-enquiry-content .button-outline {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, .65);
+}
+
+.service-enquiry-content .button-outline:hover {
+    color: var(--color-navy);
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+/* ---------------------------------------------------------
+   19. PUBLIC FOOTER
+   --------------------------------------------------------- */
+
+.site-footer {
+    width: 100%;
+    padding-top: 3.5rem;
+    color: #ffffff;
+    background: #081426;
+}
+
+.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2.5rem;
+}
+
+.site-footer .footer-brand {
+    max-width: 300px;
+}
+
+.site-footer .footer-brand .brand {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-footer .footer-logo {
+    display: block;
+    width: auto;
+    max-width: 145px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.site-footer .footer-brand .brand-name {
+    color: #ffffff;
+    font-size: .82rem;
+}
+
+.site-footer .footer-brand > p {
+    margin-top: 1rem;
+    color: rgba(255, 255, 255, .65);
+    font-size: .82rem;
+    line-height: 1.8;
+}
+
+.site-footer .footer-column h2 {
+    margin-bottom: 1rem;
+    color: #ffffff;
+    font-size: .9rem;
+    font-weight: var(--font-bold);
+}
+
+.site-footer .footer-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer .footer-column a {
+    color: rgba(255, 255, 255, .65);
+    font-size: .8rem;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.site-footer .footer-column a:hover {
+    color: #93c5fd;
+}
+
+.site-footer .footer-bottom {
+    padding: 1.3rem 0;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.site-footer .footer-bottom p {
+    color: rgba(255, 255, 255, .55);
+    font-size: .75rem;
+    text-align: center;
+}
+
+/* ---------------------------------------------------------
+   20. HIDDEN ELEMENTS
+   --------------------------------------------------------- */
+
+body[data-page="services"] [hidden] {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------
+   21. TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+    .services-grid,
+    .services-skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-card-image {
+        height: 195px;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
+}
+
+/* ---------------------------------------------------------
+   22. MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 650px) {
+    #main-content .container {
+        width: min(100% - 2rem, 1200px);
+    }
+
+    .services-hero {
+        min-height: 280px;
+        padding: 2.5rem 0;
+    }
+
+    .services-hero .breadcrumbs {
+        margin-bottom: 1.7rem;
+    }
+
+    .services-hero .page-heading h1 {
+        font-size: 2rem;
+    }
+
+    .services-hero .page-heading > p:last-child {
+        font-size: .85rem;
+    }
+
+    .services-introduction-section,
+    .services-list-section,
+    .service-conditions-section,
+    .service-enquiry-section {
+        padding-block: 2.5rem;
+    }
+
+    .services-introduction-section {
+        padding-bottom: 1.5rem;
+    }
+
+    .services-list-section {
+        padding-top: 1.5rem;
+    }
+
+    .services-grid,
+    .services-skeleton-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .service-card-image {
+        height: 220px;
+    }
+
+    .service-card-content {
+        padding: 1.15rem;
+    }
+
+    .service-conditions-section [data-content="service-conditions"] {
+        grid-template-columns: 1fr;
+    }
+
+    .service-enquiry-card {
+        padding: 2rem 1.3rem;
+        border-radius: 14px;
+    }
+
+    .site-footer {
+        padding-top: 2.5rem;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.8rem 1rem;
+    }
+
+    .site-footer .footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+    }
+}
+
+/* ---------------------------------------------------------
+   23. SMALL MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 380px) {
+    #main-content .container {
+        width: calc(100% - 1.5rem);
+    }
+
+    .services-hero .page-heading h1 {
+        font-size: 1.75rem;
+    }
+
+    .service-card-image {
+        height: 190px;
+    }
+
+    .service-enquiry-content .cta-actions {
+        flex-direction: column;
+    }
+
+    .service-enquiry-content .cta-actions .button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------------------------------------------------------
+   24. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+body[data-page="services"] a:focus-visible,
+body[data-page="services"] button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .35);
+    outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   25. REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="services"] *,
+    body[data-page="services"] *::before,
+    body[data-page="services"] *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

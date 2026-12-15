@@ -1,0 +1,138 @@
+
+/* =========================================================
+   SIR KONG RIDES — BOOKING CALENDAR
+   ========================================================= */
+
+.booking-calendar {
+    width: 100%;
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.booking-calendar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.booking-calendar__month {
+    color: var(--color-navy);
+    font-size: .95rem;
+    font-weight: var(--font-bold);
+}
+
+.booking-calendar__controls {
+    display: flex;
+    gap: .4rem;
+}
+
+.booking-calendar__controls button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    color: var(--color-navy);
+    background: var(--color-surface-soft);
+    border-radius: 50%;
+}
+
+.booking-calendar__weekdays,
+.booking-calendar__days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: .3rem;
+}
+
+.booking-calendar__weekday {
+    padding: .45rem 0;
+    color: var(--color-text-muted);
+    text-align: center;
+    font-size: .68rem;
+    font-weight: var(--font-semibold);
+}
+
+.booking-calendar__day {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    color: var(--color-navy);
+    background: white;
+    border-radius: 50%;
+    font-size: .78rem;
+    transition: background var(--transition-fast),
+                color var(--transition-fast);
+}
+
+.booking-calendar__day:not(:disabled):hover {
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+.booking-calendar__day.is-selected,
+.booking-calendar__day[aria-pressed="true"] {
+    color: white;
+    background: var(--color-primary);
+    font-weight: var(--font-bold);
+}
+
+.booking-calendar__day.is-in-range {
+    color: var(--color-primary-dark);
+    background: var(--color-primary-light);
+    border-radius: var(--radius-sm);
+}
+
+.booking-calendar__day.is-disabled,
+.booking-calendar__day:disabled {
+    color: #c3ccda;
+    background: transparent;
+    cursor: not-allowed;
+}
+
+.booking-calendar__day.is-today {
+    outline: 1px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+.booking-calendar__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-top: 1rem;
+    color: var(--color-text-secondary);
+    font-size: .68rem;
+}
+
+.booking-calendar__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.booking-calendar__legend-dot {
+    width: 9px;
+    height: 9px;
+    background: var(--color-primary);
+    border-radius: 50%;
+}
+
+@media (min-width: 600px) {
+    .booking-calendar {
+        max-width: 460px;
+        padding: 1.25rem;
+    }
+
+    .booking-calendar__weekdays,
+    .booking-calendar__days {
+        gap: .5rem;
+    }
+
+    .booking-calendar__day {
+        font-size: .88rem;
+    }
+}

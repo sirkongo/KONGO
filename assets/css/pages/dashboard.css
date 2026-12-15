@@ -1,0 +1,810 @@
+
+/* ==========================================================
+   SIR KONG RIDES
+   CUSTOMER DASHBOARD
+   File: assets/css/pages/dashboard.css
+
+   Designed for the actual dashboard.html markup.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. DASHBOARD FOUNDATION
+   ========================================================== */
+
+body[data-page="dashboard"] {
+    background: #f4f7fc;
+    color: #14213d;
+}
+
+body[data-page="dashboard"] .customer-app {
+    min-height: 100vh;
+}
+
+.dashboard-page {
+    --dash-primary: var(--color-primary, #1769ed);
+    --dash-navy: var(--color-navy, #0b1830);
+    --dash-text: var(--color-text, #14213d);
+    --dash-muted: var(--color-text-secondary, #647089);
+    --dash-border: var(--color-border, #e5eaf2);
+    --dash-surface: #ffffff;
+    --dash-radius: 17px;
+    --dash-shadow: 0 5px 22px rgba(15, 35, 70, 0.055);
+
+    min-width: 0;
+    width: 100%;
+    padding: 30px;
+}
+
+.dashboard-page,
+.dashboard-page * {
+    box-sizing: border-box;
+}
+
+.dashboard-page h1,
+.dashboard-page h2,
+.dashboard-page h3,
+.dashboard-page p {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page a {
+    text-decoration: none;
+}
+
+
+/* ==========================================================
+   2. PAGE HEADING
+   ========================================================== */
+
+.dashboard-page .page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    padding: 27px 29px;
+    margin-bottom: 25px;
+
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    box-shadow: var(--dash-shadow);
+}
+
+.dashboard-page .page-heading > div {
+    min-width: 0;
+}
+
+.dashboard-page .page-eyebrow {
+    margin: 0 0 8px;
+    color: var(--dash-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.dashboard-page .page-heading h1 {
+    margin: 0;
+    color: var(--dash-navy);
+    font-size: clamp(1.7rem, 3vw, 2.15rem);
+    font-weight: 850;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+}
+
+.dashboard-page .page-subtitle {
+    margin: 9px 0 0;
+    color: var(--dash-muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+.dashboard-page .page-heading > .button {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   3. SUMMARY STATISTICS
+   ========================================================== */
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 27px;
+}
+
+.summary-card {
+    min-width: 0;
+    min-height: 155px;
+    padding: 22px;
+
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    box-shadow: var(--dash-shadow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 35, 70, 0.09);
+}
+
+.summary-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.summary-card__label {
+    color: var(--dash-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.summary-card__icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--dash-primary);
+    background: #edf4ff;
+    border-radius: 12px;
+    font-size: 1.2rem;
+}
+
+.summary-card__value {
+    min-height: 34px;
+    margin: 0;
+
+    color: var(--dash-navy);
+    font-size: 1.8rem;
+    font-weight: 850;
+    line-height: 1.2;
+}
+
+.summary-card__note {
+    margin: 7px 0 0;
+    color: var(--dash-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   4. DASHBOARD CONTENT SECTIONS
+   ========================================================== */
+
+.dashboard-section {
+    min-width: 0;
+    padding: 25px;
+    margin-bottom: 23px;
+
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    border-radius: var(--dash-radius);
+    box-shadow: var(--dash-shadow);
+}
+
+.dashboard-section > .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid var(--dash-border);
+}
+
+.dashboard-section > .section-heading > div {
+    min-width: 0;
+}
+
+.dashboard-section .section-heading h2 {
+    margin: 0;
+    color: var(--dash-navy);
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.dashboard-section .section-heading p {
+    margin: 6px 0 0;
+    color: var(--dash-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.dashboard-section .text-link {
+    flex-shrink: 0;
+    color: var(--dash-primary);
+    font-size: 0.86rem;
+    font-weight: 750;
+}
+
+.dashboard-section .text-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================
+   5. BOOKING LIST CONTAINER
+   ========================================================== */
+
+.dashboard-booking-list {
+    width: 100%;
+    min-width: 0;
+}
+
+/*
+   Booking records should be rendered as individual
+   booking cards by the dashboard controller.
+*/
+
+.dashboard-booking-list > .booking-card,
+.dashboard-booking-list > .dashboard-booking-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    padding: 17px;
+    margin-bottom: 12px;
+
+    background: #ffffff;
+    border: 1px solid var(--dash-border);
+    border-radius: 13px;
+
+    transition: border-color 0.2s ease;
+}
+
+.dashboard-booking-list > .booking-card:last-child,
+.dashboard-booking-list > .dashboard-booking-card:last-child {
+    margin-bottom: 0;
+}
+
+.dashboard-booking-list > .booking-card:hover,
+.dashboard-booking-list > .dashboard-booking-card:hover {
+    border-color: #b9d1f8;
+}
+
+.dashboard-booking-list .booking-card__content,
+.dashboard-booking-list .dashboard-booking-card__content {
+    min-width: 0;
+    flex: 1;
+}
+
+.dashboard-booking-list .booking-card h3,
+.dashboard-booking-list .dashboard-booking-card h3 {
+    margin: 0;
+    color: var(--dash-navy);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.dashboard-booking-list .booking-card p,
+.dashboard-booking-list .dashboard-booking-card p {
+    margin: 6px 0 0;
+    color: var(--dash-muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+
+/* ==========================================================
+   6. ACTIVITY LIST
+   ========================================================== */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.activity-list > * {
+    min-width: 0;
+}
+
+.activity-list .activity-item,
+.activity-list .activity-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 17px 0;
+    border-bottom: 1px solid var(--dash-border);
+}
+
+.activity-list .activity-item:first-child,
+.activity-list .activity-card:first-child {
+    padding-top: 0;
+}
+
+.activity-list .activity-item:last-child,
+.activity-list .activity-card:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.activity-list .activity-item__icon,
+.activity-list .activity-card__icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--dash-primary);
+    background: #edf4ff;
+    border-radius: 11px;
+}
+
+.activity-list .activity-item__content,
+.activity-list .activity-card__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-list .activity-item h3,
+.activity-list .activity-card h3 {
+    margin: 0;
+    color: var(--dash-navy);
+    font-size: 0.9rem;
+    font-weight: 750;
+}
+
+.activity-list .activity-item p,
+.activity-list .activity-card p {
+    margin: 5px 0 0;
+    color: var(--dash-muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   7. QUICK LINKS
+   ========================================================== */
+
+.dashboard-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.shortcut-card {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 19px;
+
+    color: var(--dash-text);
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    border-radius: 15px;
+    box-shadow: var(--dash-shadow);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.shortcut-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--dash-primary);
+}
+
+.shortcut-card__icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+
+    display: grid;
+    place-items: center;
+
+    color: var(--dash-primary);
+    background: #edf4ff;
+    border-radius: 12px;
+    font-size: 1.15rem;
+}
+
+.shortcut-card > span:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.shortcut-card strong {
+    display: block;
+    color: var(--dash-navy);
+    font-size: 0.88rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.shortcut-card small {
+    display: block;
+    margin-top: 5px;
+    color: var(--dash-muted);
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.shortcut-card > span:last-child {
+    flex-shrink: 0;
+    color: var(--dash-primary);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+
+/* ==========================================================
+   8. LOADING STATES
+   ========================================================== */
+
+.dashboard-page .content-loading {
+    min-height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 20px;
+    color: var(--dash-muted);
+    text-align: center;
+}
+
+.dashboard-page .content-loading p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.dashboard-page .loading-spinner {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+
+    border: 2px solid #dce7f8;
+    border-top-color: var(--dash-primary);
+    border-radius: 50%;
+
+    animation: dashboard-loading-spin 0.8s linear infinite;
+}
+
+.dashboard-page .loading-placeholder {
+    display: inline-block;
+    width: 48px;
+    height: 23px;
+    background: linear-gradient(
+        90deg,
+        #edf1f7 25%,
+        #f8faff 50%,
+        #edf1f7 75%
+    );
+    background-size: 200% 100%;
+    border-radius: 6px;
+    animation: dashboard-placeholder 1.4s ease infinite;
+}
+
+@keyframes dashboard-loading-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes dashboard-placeholder {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+
+/* ==========================================================
+   9. EMPTY STATES
+   ========================================================== */
+
+.dashboard-page .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.dashboard-page .empty-state__icon {
+    width: 54px;
+    height: 54px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 14px;
+
+    color: var(--dash-primary);
+    background: #edf4ff;
+    border-radius: 16px;
+    font-size: 1.35rem;
+}
+
+.dashboard-page .empty-state h3 {
+    margin: 0;
+    color: var(--dash-navy);
+    font-size: 1.02rem;
+    font-weight: 800;
+}
+
+.dashboard-page .empty-state p {
+    max-width: 400px;
+    margin: 8px 0 17px;
+    color: var(--dash-muted);
+    font-size: 0.84rem;
+    line-height: 1.7;
+}
+
+.dashboard-page .empty-state--compact {
+    padding: 24px 15px;
+}
+
+
+/* ==========================================================
+   10. ALERTS
+   ========================================================== */
+
+.dashboard-page .alert {
+    padding: 15px 17px;
+    border-radius: 11px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.dashboard-page .alert p {
+    margin: 0;
+}
+
+.dashboard-page .alert--error {
+    color: #a52c36;
+    background: #fff0f1;
+    border: 1px solid #f4c9cd;
+}
+
+.dashboard-page .alert [hidden],
+.dashboard-page [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================================
+   11. DASHBOARD BUTTONS
+   ========================================================== */
+
+.dashboard-page .button {
+    min-height: 43px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 17px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 0.86rem;
+    font-weight: 750;
+    text-align: center;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.dashboard-page .button--primary {
+    color: #ffffff;
+    background: var(--dash-primary);
+    border-color: var(--dash-primary);
+}
+
+.dashboard-page .button--primary:hover {
+    color: #ffffff;
+    background: #1054c7;
+    border-color: #1054c7;
+}
+
+.dashboard-page .button--secondary {
+    color: var(--dash-text);
+    background: #ffffff;
+    border-color: var(--dash-border);
+}
+
+.dashboard-page .button--secondary:hover {
+    color: var(--dash-primary);
+    border-color: var(--dash-primary);
+}
+
+
+/* ==========================================================
+   12. TABLET
+   ========================================================== */
+
+@media (max-width: 1000px) {
+    .dashboard-page {
+        padding: 24px;
+    }
+
+    .dashboard-shortcuts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ==========================================================
+   13. MOBILE
+   ========================================================== */
+
+@media (max-width: 650px) {
+    .dashboard-page {
+        padding: 18px 15px 35px;
+    }
+
+    .dashboard-page .page-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+
+        padding: 21px;
+        margin-bottom: 19px;
+        border-radius: 15px;
+    }
+
+    .dashboard-page .page-heading h1 {
+        font-size: 1.65rem;
+    }
+
+    .dashboard-page .page-heading > .button {
+        width: 100%;
+    }
+
+    .dashboard-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .summary-card {
+        min-height: 140px;
+        padding: 15px;
+        border-radius: 14px;
+    }
+
+    .summary-card__top {
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .summary-card__label {
+        font-size: 0.77rem;
+    }
+
+    .summary-card__icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .summary-card__value {
+        font-size: 1.5rem;
+    }
+
+    .summary-card__note {
+        font-size: 0.73rem;
+    }
+
+    .dashboard-section {
+        padding: 19px 16px;
+        margin-bottom: 17px;
+        border-radius: 15px;
+    }
+
+    .dashboard-section > .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .dashboard-section .section-heading h2 {
+        font-size: 1.08rem;
+    }
+
+    .dashboard-section .section-heading p {
+        font-size: 0.8rem;
+    }
+
+    .dashboard-booking-list > .booking-card,
+    .dashboard-booking-list > .dashboard-booking-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    .dashboard-shortcuts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+        margin-top: 19px;
+    }
+
+    .shortcut-card {
+        padding: 16px;
+    }
+}
+
+
+/* ==========================================================
+   14. SMALL MOBILE
+   ========================================================== */
+
+@media (max-width: 360px) {
+    .dashboard-page {
+        padding-inline: 11px;
+    }
+
+    .dashboard-summary {
+        gap: 9px;
+    }
+
+    .summary-card {
+        padding: 12px;
+    }
+
+    .summary-card__value {
+        font-size: 1.35rem;
+    }
+
+    .dashboard-section {
+        padding: 15px 12px;
+    }
+}
+
+
+/* ==========================================================
+   15. ACCESSIBILITY
+   ========================================================== */
+
+.dashboard-page a:focus-visible,
+.dashboard-page button:focus-visible {
+    outline: 3px solid rgba(23, 105, 237, 0.35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-page *,
+    .dashboard-page *::before,
+    .dashboard-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

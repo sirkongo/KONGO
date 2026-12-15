@@ -1,0 +1,677 @@
+
+/* =========================================================
+   SIR KONG RIDES — ACCOUNT SETTINGS
+   ========================================================= */
+
+/* =========================================================
+   1. SETTINGS PAGE
+   ========================================================= */
+
+.settings-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding-bottom: 2rem;
+}
+
+/* =========================================================
+   2. PAGE HEADING
+   ========================================================= */
+
+.settings-page .page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.settings-page .page-eyebrow {
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+    font-size: 0.7rem;
+    font-weight: var(--font-bold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.settings-page .page-heading h1 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: var(--font-bold);
+    line-height: 1.2;
+}
+
+.settings-page .page-subtitle {
+    max-width: 650px;
+    margin-top: 0.65rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   3. LOADING STATE
+   ========================================================= */
+
+.settings-page .content-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    min-height: 120px;
+    margin-bottom: 1.25rem;
+    padding: 1.5rem;
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.settings-page .content-loading[hidden],
+.settings-page [hidden] {
+    display: none !important;
+}
+
+.settings-page .loading-spinner {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border: 2px solid #dbe3ed;
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: settings-spin 0.75s linear infinite;
+}
+
+@keyframes settings-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   4. SETTINGS PANELS
+   ========================================================= */
+
+.settings-page .settings-panel {
+    margin-top: 1.25rem;
+    overflow: hidden;
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+}
+
+.settings-panel__heading {
+    padding: 1.35rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.settings-panel__heading h2 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: 1rem;
+    font-weight: var(--font-bold);
+    line-height: 1.4;
+}
+
+.settings-panel__heading p {
+    margin-top: 0.4rem;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   5. GENERAL PREFERENCES
+   ========================================================= */
+
+.settings-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    padding: 1.5rem;
+}
+
+.settings-page .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.settings-page .form-field label {
+    color: var(--color-navy);
+    font-size: 0.8rem;
+    font-weight: var(--font-semibold);
+}
+
+.settings-page .form-field input,
+.settings-page .form-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 0.7rem 0.85rem;
+    color: var(--color-text, #334155);
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+    font: inherit;
+    font-size: 0.85rem;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.settings-page .form-field input:focus,
+.settings-page .form-field select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.settings-page .form-field select {
+    cursor: pointer;
+}
+
+/* =========================================================
+   6. COMMUNICATION PREFERENCES
+   ========================================================= */
+
+.settings-toggle-list {
+    padding: 0 1.5rem;
+}
+
+.settings-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-height: 82px;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.settings-toggle-row:last-child {
+    border-bottom: 0;
+}
+
+.settings-toggle-row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-toggle-row strong {
+    display: block;
+    color: var(--color-navy);
+    font-size: 0.85rem;
+    font-weight: var(--font-semibold);
+    line-height: 1.5;
+}
+
+.settings-toggle-row p {
+    margin-top: 0.3rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   7. TOGGLE SWITCHES
+   ========================================================= */
+
+.switch-control {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 26px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.switch-control input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.switch-control__visual {
+    position: relative;
+    display: block;
+    width: 46px;
+    height: 26px;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+}
+
+.switch-control__visual::before {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    content: "";
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.switch-control input:checked + .switch-control__visual {
+    background: var(--color-primary);
+}
+
+.switch-control input:checked + .switch-control__visual::before {
+    transform: translateX(20px);
+}
+
+.switch-control input:focus-visible + .switch-control__visual {
+    outline: 3px solid rgba(37, 99, 235, 0.2);
+    outline-offset: 3px;
+}
+
+.switch-control input:disabled + .switch-control__visual {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================================
+   8. ACCOUNT SECURITY
+   ========================================================= */
+
+.settings-navigation-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 78px;
+    margin: 0 1.5rem;
+    padding: 1rem 0;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border);
+    transition: color 0.2s ease;
+}
+
+.settings-navigation-row > span:first-child {
+    min-width: 0;
+}
+
+.settings-navigation-row strong {
+    display: block;
+    color: var(--color-navy);
+    font-size: 0.85rem;
+    font-weight: var(--font-semibold);
+}
+
+.settings-navigation-row small {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.settings-navigation-row > span:last-child {
+    color: var(--color-primary);
+    font-size: 1.25rem;
+    transition: transform 0.2s ease;
+}
+
+.settings-navigation-row:hover {
+    color: var(--color-primary);
+}
+
+.settings-navigation-row:hover > span:last-child {
+    transform: translateX(4px);
+}
+
+.settings-panel > .settings-toggle-row {
+    margin-inline: 1.5rem;
+}
+
+.settings-page .form-help {
+    padding: 1rem 1.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   9. FORM FEEDBACK
+   ========================================================= */
+
+.settings-page [data-settings-save-error],
+.settings-page [data-settings-save-success] {
+    margin-top: 1rem;
+}
+
+.settings-page .alert p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   10. SAVE BUTTON
+   ========================================================= */
+
+.settings-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+}
+
+.settings-form-actions .button {
+    min-height: 46px;
+    min-width: 170px;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: var(--font-semibold);
+}
+
+.settings-form-actions .button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* =========================================================
+   11. ACCOUNT ACTIONS
+   ========================================================= */
+
+.settings-account-actions {
+    margin-top: 2rem !important;
+}
+
+.settings-action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.settings-action-row:last-child {
+    border-bottom: 0;
+}
+
+.settings-action-row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.settings-action-row strong {
+    display: block;
+    color: var(--color-navy);
+    font-size: 0.85rem;
+    font-weight: var(--font-semibold);
+}
+
+.settings-action-row p {
+    max-width: 600px;
+    margin-top: 0.35rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.65;
+}
+
+.settings-action-row .button {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0.6rem 1rem;
+    font-size: 0.78rem;
+}
+
+/* Danger action */
+
+.settings-action-row--danger {
+    background: #fffafa;
+}
+
+.settings-action-row--danger strong {
+    color: var(--color-danger, #dc2626);
+}
+
+/* =========================================================
+   12. CONFIRMATION DIALOGS
+   ========================================================= */
+
+.settings-confirm-dialog {
+    width: min(92%, 460px);
+    max-width: 460px;
+    max-height: 85vh;
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: var(--color-text, #334155);
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.settings-confirm-dialog::backdrop {
+    background: rgba(8, 18, 35, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.settings-confirm-dialog form {
+    padding: 1.6rem;
+}
+
+.settings-confirm-dialog h2 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: 1.15rem;
+    font-weight: var(--font-bold);
+    line-height: 1.4;
+}
+
+.settings-confirm-dialog p {
+    margin-top: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.settings-confirm-dialog .form-field {
+    margin-top: 1.25rem;
+}
+
+.settings-confirm-dialog .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.settings-confirm-dialog .dialog-actions .button {
+    min-height: 42px;
+    padding: 0.65rem 1rem;
+    font-size: 0.8rem;
+}
+
+.settings-confirm-dialog .button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* =========================================================
+   13. ACCOUNT ACTION FEEDBACK
+   ========================================================= */
+
+.settings-page [data-account-action-error],
+.settings-page [data-account-action-success] {
+    margin-top: 1rem;
+}
+
+/* =========================================================
+   14. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .settings-page {
+        max-width: 100%;
+    }
+
+    .settings-page .form-grid {
+        gap: 1rem;
+    }
+}
+
+/* =========================================================
+   15. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 640px) {
+    .settings-page {
+        padding-bottom: 1.5rem;
+    }
+
+    .settings-page .page-heading {
+        margin-bottom: 1.25rem;
+    }
+
+    .settings-page .page-subtitle {
+        font-size: 0.82rem;
+    }
+
+    .settings-page .settings-panel {
+        margin-top: 1rem;
+        border-radius: var(--radius-md);
+    }
+
+    .settings-panel__heading {
+        padding: 1.1rem;
+    }
+
+    .settings-page .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.1rem;
+    }
+
+    .settings-toggle-list {
+        padding-inline: 1.1rem;
+    }
+
+    .settings-toggle-row {
+        min-height: 76px;
+        gap: 0.8rem;
+        padding: 1rem 0;
+    }
+
+    .settings-toggle-row strong {
+        font-size: 0.8rem;
+    }
+
+    .settings-toggle-row p {
+        font-size: 0.72rem;
+    }
+
+    .settings-navigation-row {
+        margin-inline: 1.1rem;
+    }
+
+    .settings-panel > .settings-toggle-row {
+        margin-inline: 1.1rem;
+    }
+
+    .settings-page .form-help {
+        padding: 1rem 1.1rem;
+    }
+
+    .settings-form-actions {
+        justify-content: stretch;
+    }
+
+    .settings-form-actions .button {
+        width: 100%;
+    }
+
+    .settings-action-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.1rem;
+    }
+
+    .settings-action-row .button {
+        width: 100%;
+    }
+
+    .settings-confirm-dialog form {
+        padding: 1.25rem;
+    }
+}
+
+/* =========================================================
+   16. SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .settings-page .page-heading h1 {
+        font-size: 1.4rem;
+    }
+
+    .settings-panel__heading h2 {
+        font-size: 0.92rem;
+    }
+
+    .settings-toggle-row {
+        gap: 0.6rem;
+    }
+
+    .switch-control {
+        width: 42px;
+    }
+
+    .switch-control__visual {
+        width: 42px;
+    }
+
+    .switch-control input:checked + .switch-control__visual::before {
+        transform: translateX(16px);
+    }
+
+    .settings-confirm-dialog .dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .settings-confirm-dialog .dialog-actions .button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   17. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-page *,
+    .settings-confirm-dialog * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

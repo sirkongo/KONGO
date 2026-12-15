@@ -1,0 +1,951 @@
+
+/* ==========================================================
+   SIR KONG RIDES
+   HOMEPAGE STYLESHEET
+   File: assets/css/pages/index.css
+
+   Updated:
+   - Removed vehicle search styling.
+   - Featured vehicles support four cards.
+   - Transparent vehicle images with contain sizing.
+   - Preserved all other homepage sections.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. HOMEPAGE DESIGN TOKENS
+   ========================================================== */
+
+:root {
+    --home-primary: var(--color-primary, #1769ed);
+    --home-primary-dark: #1054c7;
+    --home-navy: #0b1830;
+    --home-text: #14213d;
+    --home-muted: #647089;
+    --home-background: #f4f7fc;
+    --home-surface: #ffffff;
+    --home-border: #e5eaf2;
+    --home-radius: 20px;
+    --home-radius-small: 14px;
+    --home-shadow: 0 12px 35px rgba(15, 35, 70, 0.07);
+    --home-shadow-hover: 0 18px 42px rgba(15, 35, 70, 0.12);
+}
+
+
+/* ==========================================================
+   2. GENERAL HOMEPAGE STRUCTURE
+   ========================================================== */
+
+body[data-page="home"] {
+    background: var(--home-background);
+    color: var(--home-text);
+}
+
+body[data-page="home"] main {
+    width: 100%;
+    overflow: hidden;
+}
+
+body[data-page="home"] .container {
+    width: min(100% - 48px, 1200px);
+    margin-inline: auto;
+}
+
+body[data-page="home"] .section-spacing {
+    padding-block: 88px;
+}
+
+body[data-page="home"] section {
+    position: relative;
+}
+
+body[data-page="home"] .section-heading {
+    max-width: 680px;
+    margin-bottom: 34px;
+}
+
+body[data-page="home"] .section-heading h2 {
+    margin: 8px 0 12px;
+    color: var(--home-navy);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.045em;
+}
+
+body[data-page="home"] .section-heading > p:not(.section-eyebrow) {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+body[data-page="home"] .section-eyebrow {
+    margin: 0 0 10px;
+    color: var(--home-primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+body[data-page="home"] .section-heading-centered {
+    margin-inline: auto;
+    text-align: center;
+}
+
+body[data-page="home"] .section-heading-between {
+    max-width: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+
+/* ==========================================================
+   3. HERO SECTION
+   ========================================================== */
+
+body[data-page="home"] .home-hero {
+    position: relative;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    background: var(--home-navy);
+    isolation: isolate;
+    overflow: hidden;
+}
+
+body[data-page="home"] .home-hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 17, 38, 0.94) 0%,
+            rgba(5, 17, 38, 0.76) 48%,
+            rgba(5, 17, 38, 0.30) 100%
+        ),
+        url("../../images/backgrounds/hero-background.jpg")
+        center / cover no-repeat;
+}
+
+body[data-page="home"] .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(5, 17, 38, 0.42),
+        transparent 65%
+    );
+}
+
+body[data-page="home"] .hero-container {
+    padding-block: 100px;
+}
+
+body[data-page="home"] .hero-content {
+    max-width: 720px;
+}
+
+body[data-page="home"] .hero-eyebrow {
+    margin-bottom: 20px;
+    color: #a9caff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+body[data-page="home"] .hero-content h1 {
+    margin: 0 0 22px;
+    color: #ffffff;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 850;
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+}
+
+body[data-page="home"] .hero-content h1 span {
+    display: block;
+    color: #65a3ff;
+}
+
+body[data-page="home"] .hero-description {
+    max-width: 580px;
+    margin-bottom: 32px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    line-height: 1.8;
+}
+
+body[data-page="home"] .hero-actions,
+body[data-page="home"] .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+
+/* ==========================================================
+   4. TRUST INDICATORS
+   ========================================================== */
+
+body[data-page="home"] .trust-section {
+    padding-block: 45px;
+    background: var(--home-surface);
+}
+
+body[data-page="home"] .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+body[data-page="home"] .trust-grid > * {
+    padding: 22px;
+    background: var(--home-background);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius-small);
+}
+
+
+/* ==========================================================
+   5. FEATURED VEHICLES
+   ========================================================== */
+
+body[data-page="home"] .featured-vehicles-section {
+    background: var(--home-background);
+}
+
+/* Four vehicle cards on desktop */
+
+body[data-page="home"] .vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+/* Vehicle card */
+
+body[data-page="home"] .vehicle-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius);
+    box-shadow: 0 5px 20px rgba(15, 35, 70, 0.04);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+body[data-page="home"] .vehicle-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--home-shadow-hover);
+}
+
+/* Transparent vehicle image area */
+
+body[data-page="home"] .vehicle-card-image-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 205px;
+    padding: 16px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+body[data-page="home"] .vehicle-card-image-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+    transition: transform 0.4s ease;
+}
+
+body[data-page="home"] .vehicle-card:hover .vehicle-card-image-link img {
+    transform: scale(1.045);
+}
+
+/* Vehicle information */
+
+body[data-page="home"] .vehicle-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px;
+}
+
+body[data-page="home"] .vehicle-card-heading {
+    margin-bottom: 16px;
+}
+
+body[data-page="home"] .vehicle-card-heading p {
+    margin: 0 0 7px;
+    color: var(--home-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+body[data-page="home"] .vehicle-card-heading h3 {
+    margin: 0;
+    color: var(--home-navy);
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+/* Vehicle specifications */
+
+body[data-page="home"] .vehicle-card-specifications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding-block: 13px;
+    border-top: 1px solid var(--home-border);
+    border-bottom: 1px solid var(--home-border);
+}
+
+body[data-page="home"] .vehicle-card-specifications > * {
+    color: var(--home-muted);
+    font-size: 0.8rem;
+}
+
+/* Price and details button */
+
+body[data-page="home"] .vehicle-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 17px;
+}
+
+body[data-page="home"] .vehicle-card-footer p {
+    margin: 0;
+    color: var(--home-navy);
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+body[data-page="home"] .vehicle-card-footer .button {
+    padding: 10px 13px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+/* Vehicle loading skeletons */
+
+body[data-page="home"] .vehicle-skeleton {
+    min-width: 0;
+    min-height: 330px;
+    overflow: hidden;
+    background: linear-gradient(
+        100deg,
+        #e9eef6 25%,
+        #f7f9fc 45%,
+        #e9eef6 65%
+    );
+    background-size: 200% 100%;
+    border-radius: var(--home-radius);
+    animation: home-skeleton-loading 1.5s infinite linear;
+}
+
+@keyframes home-skeleton-loading {
+    to {
+        background-position-x: -200%;
+    }
+}
+
+
+/* ==========================================================
+   6. EMPTY AND ERROR STATES
+   ========================================================== */
+
+body[data-page="home"] .empty-state,
+body[data-page="home"] .error-state {
+    padding: 38px 26px;
+    text-align: center;
+    background: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius);
+    box-shadow: var(--home-shadow);
+}
+
+body[data-page="home"] .empty-state h3,
+body[data-page="home"] .error-state h3 {
+    margin: 0 0 10px;
+    color: var(--home-navy);
+    font-size: 1.25rem;
+}
+
+body[data-page="home"] .empty-state p,
+body[data-page="home"] .error-state p {
+    margin: 0 0 20px;
+    color: var(--home-muted);
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   7. WHY CHOOSE US / BENEFITS
+   ========================================================== */
+
+body[data-page="home"] .why-choose-us-section {
+    background: var(--home-surface);
+}
+
+body[data-page="home"] .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+body[data-page="home"] .benefits-grid > * {
+    min-width: 0;
+    padding: 28px;
+    background: var(--home-background);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+body[data-page="home"] .benefits-grid > *:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--home-shadow);
+}
+
+body[data-page="home"] .benefits-grid h3 {
+    margin: 0 0 12px;
+    color: var(--home-navy);
+    font-size: 1.15rem;
+}
+
+body[data-page="home"] .benefits-grid p {
+    margin: 0;
+    color: var(--home-muted);
+    line-height: 1.75;
+}
+
+
+/* ==========================================================
+   8. RENTAL SERVICES
+   ========================================================== */
+
+body[data-page="home"] .home-services-section {
+    background: var(--home-background);
+}
+
+body[data-page="home"] .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+body[data-page="home"] .services-grid > * {
+    min-width: 0;
+    padding: 28px;
+    background: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius);
+    box-shadow: 0 5px 20px rgba(15, 35, 70, 0.04);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+body[data-page="home"] .services-grid > *:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--home-shadow);
+}
+
+body[data-page="home"] .services-grid h3 {
+    margin: 0 0 12px;
+    color: var(--home-navy);
+    font-size: 1.2rem;
+}
+
+body[data-page="home"] .services-grid p {
+    color: var(--home-muted);
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   9. DESTINATIONS
+   ========================================================== */
+
+body[data-page="home"] .destinations-section {
+    background: var(--home-surface);
+}
+
+body[data-page="home"] .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+body[data-page="home"] .destinations-grid > * {
+    min-width: 0;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 26px;
+    background: var(--home-background);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+body[data-page="home"] .destinations-grid > *:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--home-shadow);
+}
+
+body[data-page="home"] .destinations-grid h3 {
+    margin: 0;
+    color: var(--home-navy);
+    font-size: 1.2rem;
+}
+
+body[data-page="home"] .destinations-grid p {
+    margin: 9px 0 0;
+    color: var(--home-muted);
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   10. HOW IT WORKS
+   ========================================================== */
+
+body[data-page="home"] .how-it-works-section {
+    background: var(--home-background);
+}
+
+body[data-page="home"] .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+body[data-page="home"] .process-step {
+    min-width: 0;
+    min-height: 230px;
+    padding: 28px 24px;
+    background: var(--home-surface);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius);
+    box-shadow: 0 5px 20px rgba(15, 35, 70, 0.04);
+}
+
+body[data-page="home"] .process-step-number {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    color: #ffffff;
+    background: var(--home-primary);
+    border-radius: 13px;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+body[data-page="home"] .process-step h3 {
+    margin: 0 0 12px;
+    color: var(--home-navy);
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+body[data-page="home"] .process-step p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   11. TESTIMONIALS
+   ========================================================== */
+
+body[data-page="home"] .testimonials-section {
+    background: var(--home-surface);
+}
+
+body[data-page="home"] .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+body[data-page="home"] .testimonials-grid > * {
+    min-width: 0;
+    padding: 28px;
+    background: var(--home-background);
+    border: 1px solid var(--home-border);
+    border-radius: var(--home-radius);
+}
+
+body[data-page="home"] .testimonials-grid p {
+    color: var(--home-muted);
+    line-height: 1.75;
+}
+
+
+/* ==========================================================
+   12. FINAL CALL TO ACTION
+   ========================================================== */
+
+body[data-page="home"] .home-cta-section {
+    padding-block: 85px;
+    color: #ffffff;
+    background: var(--home-navy);
+}
+
+body[data-page="home"] .cta-content {
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+body[data-page="home"] .cta-content .section-eyebrow {
+    color: #8dbaff;
+}
+
+body[data-page="home"] .cta-content h2 {
+    margin: 12px 0 18px;
+    color: #ffffff;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+body[data-page="home"] .cta-content > p:not(.section-eyebrow) {
+    max-width: 620px;
+    margin: 0 auto 28px;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.8;
+}
+
+body[data-page="home"] .cta-actions {
+    justify-content: center;
+}
+
+
+/* ==========================================================
+   13. LINKS AND BUTTONS
+   ========================================================== */
+
+body[data-page="home"] .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--home-primary);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+body[data-page="home"] .text-link:hover {
+    color: var(--home-primary-dark);
+}
+
+body[data-page="home"] .button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 11px;
+    font-weight: 750;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+body[data-page="home"] .button-primary {
+    color: #ffffff;
+    background: var(--home-primary);
+    border: 1px solid var(--home-primary);
+}
+
+body[data-page="home"] .button-primary:hover {
+    background: var(--home-primary-dark);
+    border-color: var(--home-primary-dark);
+}
+
+body[data-page="home"] .button-outline {
+    color: var(--home-text);
+    background: transparent;
+    border: 1px solid #d5deeb;
+}
+
+body[data-page="home"] .button-outline:hover {
+    color: var(--home-primary);
+    background: #f2f6ff;
+    border-color: var(--home-primary);
+}
+
+body[data-page="home"] .button-light {
+    color: var(--home-navy);
+    background: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+body[data-page="home"] .button-block {
+    width: 100%;
+}
+
+
+/* ==========================================================
+   14. RESPONSIVE: TABLETS
+   ========================================================== */
+
+@media (max-width: 1100px) {
+    body[data-page="home"] .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    body[data-page="home"] .section-spacing {
+        padding-block: 68px;
+    }
+
+    body[data-page="home"] .benefits-grid,
+    body[data-page="home"] .services-grid,
+    body[data-page="home"] .destinations-grid,
+    body[data-page="home"] .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-page="home"] .process-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-page="home"] .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-page="home"] .home-hero {
+        min-height: 550px;
+    }
+}
+
+
+/* ==========================================================
+   15. RESPONSIVE: MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+    body[data-page="home"] .container {
+        width: min(100% - 32px, 100%);
+    }
+
+    body[data-page="home"] .section-spacing {
+        padding-block: 52px;
+    }
+
+    body[data-page="home"] .home-hero {
+        min-height: 500px;
+    }
+
+    body[data-page="home"] .hero-container {
+        padding-block: 75px;
+    }
+
+    body[data-page="home"] .hero-content h1 {
+        font-size: clamp(2.45rem, 11vw, 3.5rem);
+    }
+
+    body[data-page="home"] .hero-description {
+        font-size: 1rem;
+    }
+
+    body[data-page="home"] .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body[data-page="home"] .hero-actions .button {
+        width: 100%;
+    }
+
+    body[data-page="home"] .section-heading-between {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    body[data-page="home"] .vehicle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    body[data-page="home"] .vehicle-card-image-link {
+        height: 145px;
+        padding: 9px;
+    }
+
+    body[data-page="home"] .vehicle-card-content {
+        padding: 13px;
+    }
+
+    body[data-page="home"] .vehicle-card-heading {
+        margin-bottom: 12px;
+    }
+
+    body[data-page="home"] .vehicle-card-heading h3 {
+        font-size: 0.95rem;
+    }
+
+    body[data-page="home"] .vehicle-card-heading p {
+        font-size: 0.67rem;
+    }
+
+    body[data-page="home"] .vehicle-card-specifications {
+        gap: 6px;
+        padding-block: 10px;
+    }
+
+    body[data-page="home"] .vehicle-card-specifications > * {
+        font-size: 0.7rem;
+    }
+
+    body[data-page="home"] .vehicle-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 13px;
+    }
+
+    body[data-page="home"] .vehicle-card-footer p {
+        font-size: 0.85rem;
+    }
+
+    body[data-page="home"] .vehicle-card-footer .button {
+        width: 100%;
+        min-height: 39px;
+        padding: 9px;
+        font-size: 0.72rem;
+    }
+
+    body[data-page="home"] .benefits-grid,
+    body[data-page="home"] .services-grid,
+    body[data-page="home"] .destinations-grid,
+    body[data-page="home"] .process-steps,
+    body[data-page="home"] .testimonials-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    body[data-page="home"] .benefits-grid > *,
+    body[data-page="home"] .services-grid > *,
+    body[data-page="home"] .destinations-grid > *,
+    body[data-page="home"] .process-step {
+        padding: 22px;
+    }
+
+    body[data-page="home"] .process-step {
+        min-height: auto;
+    }
+
+    body[data-page="home"] .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    body[data-page="home"] .trust-grid > * {
+        padding: 16px;
+    }
+
+    body[data-page="home"] .home-cta-section {
+        padding-block: 60px;
+    }
+
+    body[data-page="home"] .cta-actions {
+        flex-direction: column;
+    }
+
+    body[data-page="home"] .cta-actions .button {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================
+   16. SMALL MOBILE SCREENS
+   ========================================================== */
+
+@media (max-width: 380px) {
+    body[data-page="home"] .container {
+        width: min(100% - 24px, 100%);
+    }
+
+    body[data-page="home"] .vehicle-grid {
+        gap: 10px;
+    }
+
+    body[data-page="home"] .vehicle-card-image-link {
+        height: 125px;
+    }
+
+    body[data-page="home"] .vehicle-card-content {
+        padding: 11px;
+    }
+
+    body[data-page="home"] .trust-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* ==========================================================
+   17. HIDDEN STATES
+   ========================================================== */
+
+body[data-page="home"] [hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================================
+   18. ACCESSIBILITY
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-page="home"] *,
+    body[data-page="home"] *::before,
+    body[data-page="home"] *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

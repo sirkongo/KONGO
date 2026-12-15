@@ -1,0 +1,124 @@
+
+/* =========================================================
+   SIR KONG RIDES — PAYMENTS
+   ========================================================= */
+
+.payments-page {
+    min-width: 0;
+}
+
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    min-height: 68px;
+    padding: .85rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.payment-method:has(input:checked) {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+}
+
+.payment-method input {
+    accent-color: var(--color-primary);
+}
+
+.payment-method__logo {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-md);
+}
+
+.payment-method__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-method__title {
+    color: var(--color-navy);
+    font-size: .85rem;
+    font-weight: var(--font-semibold);
+}
+
+.payment-method__description {
+    margin-top: .2rem;
+    font-size: .7rem;
+}
+
+.payment-summary {
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.payment-summary__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .65rem 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.payment-summary__total {
+    margin-top: .5rem;
+    padding-top: .85rem;
+    color: var(--color-navy);
+    border-top: 1px solid var(--color-border);
+    font-size: 1.15rem;
+    font-weight: var(--font-bold);
+}
+
+.payment-state {
+    padding: 1.2rem;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+}
+
+.payment-state__icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    color: var(--color-info);
+    background: var(--color-info-soft);
+    border-radius: 50%;
+}
+
+.payment-state--success .payment-state__icon {
+    color: var(--color-success);
+    background: var(--color-success-soft);
+}
+
+.payment-state--failed .payment-state__icon {
+    color: var(--color-danger);
+    background: var(--color-danger-soft);
+}
+
+@media (min-width: 768px) {
+    .payment-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        align-items: start;
+        gap: 1.5rem;
+    }
+}

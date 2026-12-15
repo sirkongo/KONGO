@@ -1,0 +1,641 @@
+
+/* =========================================================
+   SIR KONG RIDES — WISHLIST / SAVED VEHICLES
+   File: assets/css/pages/wishlist.css
+   ========================================================= */
+
+/* =========================================================
+   1. PAGE FOUNDATION
+   ========================================================= */
+
+.wishlist-page {
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 2rem;
+}
+
+.wishlist-page *,
+.wishlist-page *::before,
+.wishlist-page *::after {
+    box-sizing: border-box;
+}
+
+.wishlist-page .page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.wishlist-page .page-heading > div {
+    min-width: 0;
+}
+
+.wishlist-page .page-eyebrow {
+    margin: 0 0 .45rem;
+    color: var(--color-primary, #2563eb);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.wishlist-page .page-heading h1 {
+    margin: 0;
+    color: var(--color-navy, #101b2d);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.wishlist-page .page-subtitle {
+    max-width: 600px;
+    margin: .65rem 0 0;
+    color: var(--color-text-muted, #64748b);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   2. WISHLIST TOOLBAR
+   ========================================================= */
+
+.wishlist-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 66px;
+    margin-bottom: 1.25rem;
+    padding: .85rem 1.1rem;
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 14px);
+    box-shadow: var(--shadow-xs, 0 2px 8px rgba(15, 23, 42, .04));
+}
+
+.wishlist-toolbar p {
+    margin: 0;
+    color: var(--color-text-muted, #64748b);
+    font-size: .85rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.wishlist-toolbar .button {
+    flex-shrink: 0;
+}
+
+/* =========================================================
+   3. SAVED VEHICLES GRID
+   ========================================================= */
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.wishlist-grid > .wishlist-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 14px);
+    box-shadow: var(--shadow-xs, 0 2px 8px rgba(15, 23, 42, .05));
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+.wishlist-grid > .wishlist-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(37, 99, 235, .3);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, .09);
+}
+
+/* =========================================================
+   4. VEHICLE CARD IMAGE
+   ========================================================= */
+
+.wishlist-card__image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.4 / 1;
+    overflow: hidden;
+    background: var(--color-surface-soft, #f1f5f9);
+}
+
+.wishlist-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.wishlist-card:hover .wishlist-card__image img {
+    transform: scale(1.04);
+}
+
+/* =========================================================
+   5. REMOVE BUTTON
+   ========================================================= */
+
+.wishlist-card__remove {
+    position: absolute;
+    top: .65rem;
+    right: .65rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: var(--color-danger, #dc2626);
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, .9);
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .12);
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.wishlist-card__remove:hover {
+    color: #ffffff;
+    background: var(--color-danger, #dc2626);
+    transform: scale(1.06);
+}
+
+.wishlist-card__remove:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .35);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   6. VEHICLE CARD BODY
+   ========================================================= */
+
+.wishlist-card__body {
+    min-width: 0;
+    padding: 1rem;
+}
+
+.wishlist-card__title {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--color-navy, #101b2d);
+    font-size: .95rem;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.wishlist-card__price {
+    margin: .5rem 0 0;
+    color: var(--color-primary, #2563eb);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.wishlist-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    margin-top: 1rem;
+}
+
+.wishlist-card__actions .button,
+.wishlist-card__actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
+    font-size: .78rem;
+}
+
+/* =========================================================
+   7. LOADING STATE
+   ========================================================= */
+
+.wishlist-grid > .content-loading {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 2rem 1rem;
+    color: var(--color-text-muted, #64748b);
+    text-align: center;
+    background: var(--color-surface, #ffffff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 14px);
+}
+
+.content-loading p {
+    margin: .85rem 0 0;
+    font-size: .88rem;
+}
+
+.loading-spinner {
+    width: 34px;
+    height: 34px;
+    border: 3px solid #e2e8f0;
+    border-top-color: var(--color-primary, #2563eb);
+    border-radius: 50%;
+    animation: wishlist-spin .8s linear infinite;
+}
+
+@keyframes wishlist-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   8. EMPTY STATE
+   ========================================================= */
+
+.wishlist-grid > .empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    background: var(--color-surface, #ffffff);
+    border: 1px dashed var(--color-border, #cbd5e1);
+    border-radius: var(--radius-lg, 14px);
+}
+
+.wishlist-grid > .empty-state[hidden],
+.wishlist-grid > [hidden],
+.wishlist-toolbar [hidden],
+.wishlist-page [hidden] {
+    display: none !important;
+}
+
+.empty-state__icon {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 1.1rem;
+    color: var(--color-primary, #2563eb);
+    background: #eff6ff;
+    border-radius: 50%;
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.empty-state h2 {
+    margin: 0;
+    color: var(--color-navy, #101b2d);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.empty-state p {
+    max-width: 430px;
+    margin: .7rem 0 1.25rem;
+    color: var(--color-text-muted, #64748b);
+    font-size: .88rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   9. ERROR STATE
+   ========================================================= */
+
+.wishlist-grid > .alert--error {
+    grid-column: 1 / -1;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg, 14px);
+}
+
+.wishlist-grid > .alert--error p {
+    margin: 0 0 .85rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   10. PAGINATION
+   ========================================================= */
+
+.wishlist-page .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.wishlist-page .pagination[hidden] {
+    display: none !important;
+}
+
+.pagination__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    min-height: 40px;
+    padding: .6rem 1rem;
+    color: var(--color-navy, #101b2d);
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 9px;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+.pagination__button:hover:not(:disabled) {
+    color: #ffffff;
+    background: var(--color-primary, #2563eb);
+    border-color: var(--color-primary, #2563eb);
+}
+
+.pagination__button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.pagination__status {
+    color: var(--color-text-muted, #64748b);
+    font-size: .82rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =========================================================
+   11. REMOVE CONFIRMATION DIALOG
+   ========================================================= */
+
+.wishlist-remove-dialog {
+    width: min(92vw, 440px);
+    max-width: 440px;
+    padding: 0;
+    color: var(--color-text, #334155);
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .25);
+}
+
+.wishlist-remove-dialog::backdrop {
+    background: rgba(15, 23, 42, .6);
+    backdrop-filter: blur(3px);
+}
+
+.wishlist-remove-dialog form {
+    padding: 1.6rem;
+}
+
+.wishlist-remove-dialog h2 {
+    margin: 0;
+    color: var(--color-navy, #101b2d);
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.wishlist-remove-dialog p {
+    margin: .8rem 0 1.5rem;
+    color: var(--color-text-muted, #64748b);
+    font-size: .88rem;
+    line-height: 1.65;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .7rem;
+}
+
+.dialog-actions .button {
+    min-height: 42px;
+}
+
+/* =========================================================
+   12. SUCCESS MESSAGE
+   ========================================================= */
+
+.wishlist-page > .alert--success {
+    margin-top: 1.25rem;
+    border-radius: var(--radius-md, 10px);
+}
+
+.wishlist-page > .alert--success[hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   13. CUSTOMER BOTTOM NAVIGATION
+   ========================================================= */
+
+.wishlist-page {
+    scroll-margin-top: 90px;
+}
+
+/* =========================================================
+   14. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (min-width: 768px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem;
+    }
+
+    .wishlist-card__body {
+        padding: 1.1rem;
+    }
+
+    .wishlist-card__title {
+        font-size: 1rem;
+    }
+
+    .wishlist-card__price {
+        font-size: 1.05rem;
+    }
+}
+
+/* =========================================================
+   15. DESKTOP RESPONSIVENESS
+   ========================================================= */
+
+@media (min-width: 1200px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.35rem;
+    }
+}
+
+/* =========================================================
+   16. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .wishlist-page {
+        padding-bottom: 6.5rem;
+    }
+
+    .wishlist-page .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .wishlist-page .page-heading h1 {
+        font-size: 1.65rem;
+    }
+
+    .wishlist-page .page-subtitle {
+        font-size: .84rem;
+    }
+
+    .wishlist-page .page-heading > .button {
+        width: 100%;
+    }
+
+    .wishlist-toolbar {
+        min-height: 58px;
+        margin-bottom: 1rem;
+        padding: .75rem;
+    }
+
+    .wishlist-toolbar p {
+        font-size: .78rem;
+    }
+
+    .wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .8rem;
+    }
+
+    .wishlist-card__body {
+        padding: .75rem;
+    }
+
+    .wishlist-card__title {
+        font-size: .83rem;
+    }
+
+    .wishlist-card__price {
+        font-size: .88rem;
+    }
+
+    .wishlist-card__remove {
+        top: .45rem;
+        right: .45rem;
+        width: 32px;
+        height: 32px;
+    }
+
+    .wishlist-card__actions {
+        margin-top: .75rem;
+    }
+
+    .wishlist-card__actions .button,
+    .wishlist-card__actions .btn {
+        min-height: 38px;
+        font-size: .72rem;
+    }
+
+    .wishlist-grid > .empty-state {
+        min-height: 280px;
+        padding: 2rem 1rem;
+    }
+
+    .wishlist-page .pagination {
+        gap: .55rem;
+    }
+
+    .pagination__button {
+        min-width: 82px;
+        padding: .55rem .7rem;
+        font-size: .75rem;
+    }
+
+    .pagination__status {
+        font-size: .75rem;
+    }
+}
+
+/* =========================================================
+   17. SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wishlist-card__image {
+        aspect-ratio: 1.65 / 1;
+    }
+
+    .wishlist-card__body {
+        padding: .9rem;
+    }
+
+    .wishlist-card__title {
+        font-size: .92rem;
+    }
+
+    .wishlist-card__price {
+        font-size: .95rem;
+    }
+
+    .wishlist-toolbar {
+        align-items: flex-start;
+    }
+
+    .dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .dialog-actions .button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   18. ACCESSIBILITY AND MOTION
+   ========================================================= */
+
+.wishlist-page button:focus-visible,
+.wishlist-page a:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wishlist-page *,
+    .wishlist-page *::before,
+    .wishlist-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

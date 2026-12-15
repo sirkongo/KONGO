@@ -1,0 +1,85 @@
+
+/* =========================================================
+   SIR KONG RIDES — PRICING
+   ========================================================= */
+
+.pricing-page {
+    min-width: 0;
+}
+
+.pricing-card {
+    padding: 1.1rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+}
+
+.pricing-card--featured {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-blue);
+}
+
+.pricing-card__name {
+    color: var(--color-navy);
+    font-size: 1rem;
+    font-weight: var(--font-bold);
+}
+
+.pricing-card__amount {
+    margin-top: .8rem;
+    color: var(--color-primary);
+    font-size: 1.8rem;
+    font-weight: var(--font-extrabold);
+}
+
+.pricing-card__period {
+    color: var(--color-text-muted);
+    font-size: .75rem;
+    font-weight: var(--font-regular);
+}
+
+.pricing-breakdown {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.pricing-breakdown__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .65rem 0;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+}
+
+.pricing-breakdown__row:last-child {
+    border-bottom: 0;
+}
+
+.pricing-breakdown__total {
+    color: var(--color-navy);
+    font-weight: var(--font-bold);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .85rem;
+}
+
+@media (min-width: 650px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1000px) {
+    .pricing-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

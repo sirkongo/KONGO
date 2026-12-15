@@ -1,0 +1,857 @@
+
+/* =========================================================
+   SIR KONG RIDES — MESSAGES PAGE
+   Customer support conversations and messaging
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. PAGE BASE
+   --------------------------------------------------------- */
+
+.messages-page {
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 35px;
+    color: #0b1830;
+}
+
+.messages-page *,
+.messages-page *::before,
+.messages-page *::after {
+    box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------
+   2. PAGE HEADING
+   --------------------------------------------------------- */
+
+.messages-page .page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.messages-page .page-eyebrow {
+    margin: 0 0 8px;
+    color: #2563eb;
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.messages-page .page-heading h1 {
+    margin: 0;
+    color: #0b1830;
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.messages-page .page-subtitle {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.messages-page .page-heading > a {
+    flex-shrink: 0;
+}
+
+/* ---------------------------------------------------------
+   3. MESSAGES WORKSPACE
+   --------------------------------------------------------- */
+
+.messages-workspace {
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    min-height: 650px;
+}
+
+/* ---------------------------------------------------------
+   4. SHARED PANEL STYLING
+   --------------------------------------------------------- */
+
+.conversation-panel,
+.conversation-view {
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    box-shadow: 0 3px 14px rgba(11, 24, 48, 0.035);
+}
+
+/* ---------------------------------------------------------
+   5. CONVERSATION PANEL
+   --------------------------------------------------------- */
+
+.conversation-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+}
+
+.conversation-panel__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 21px 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.conversation-panel__heading h2 {
+    margin: 0;
+    color: #0b1830;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.conversation-panel__heading span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 25px;
+    min-height: 25px;
+    padding: 3px 8px;
+    color: #2563eb;
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: #eff6ff;
+    border-radius: 20px;
+}
+
+/* ---------------------------------------------------------
+   6. CONVERSATION SEARCH
+   --------------------------------------------------------- */
+
+.conversation-panel > .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 18px 15px;
+}
+
+.conversation-panel > .form-field label {
+    color: #475569;
+    font-size: 0.79rem;
+    font-weight: 700;
+}
+
+.conversation-panel input[type="search"] {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    color: #0b1830;
+    font-family: inherit;
+    font-size: 0.85rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.conversation-panel input[type="search"]::placeholder {
+    color: #94a3b8;
+}
+
+.conversation-panel input[type="search"]:focus {
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+/* ---------------------------------------------------------
+   7. CONVERSATION LIST
+   --------------------------------------------------------- */
+
+.conversation-list {
+    flex: 1;
+    min-height: 300px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.conversation-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.conversation-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* ---------------------------------------------------------
+   8. CONVERSATION ROWS
+   Applied to dynamically rendered conversation items.
+   --------------------------------------------------------- */
+
+.conversation-item,
+.conversation-row,
+[data-conversation-item] {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 17px 18px;
+    color: inherit;
+    text-align: left;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #f0f2f5;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.conversation-item:hover,
+.conversation-row:hover,
+[data-conversation-item]:hover {
+    background: #f8fafc;
+}
+
+.conversation-item.is-active,
+.conversation-row.is-active,
+[data-conversation-item].is-active,
+.conversation-item[aria-current="true"],
+.conversation-row[aria-current="true"] {
+    background: #eff6ff;
+    box-shadow: inset 3px 0 0 #2563eb;
+}
+
+.conversation-item__content,
+.conversation-row__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.conversation-item__title,
+.conversation-row__title {
+    display: block;
+    overflow: hidden;
+    color: #0b1830;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-item__preview,
+.conversation-row__preview {
+    display: block;
+    margin-top: 5px;
+    overflow: hidden;
+    color: #64748b;
+    font-size: 0.79rem;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.conversation-item__date,
+.conversation-row__date {
+    flex-shrink: 0;
+    color: #94a3b8;
+    font-size: 0.7rem;
+}
+
+/* ---------------------------------------------------------
+   9. CONVERSATION VIEW
+   --------------------------------------------------------- */
+
+.conversation-view {
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+}
+
+.conversation-view__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80px;
+    padding: 18px 22px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.conversation-view__header h2 {
+    margin: 0;
+    color: #0b1830;
+    font-size: 1rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.conversation-view__header p {
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   10. MESSAGE DISPLAY AREA
+   --------------------------------------------------------- */
+
+.conversation-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 390px;
+    max-height: 650px;
+    padding: 24px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f8fafc;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.conversation-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.conversation-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* ---------------------------------------------------------
+   11. MESSAGE BUBBLES
+   Generic styles for dynamically rendered messages.
+   --------------------------------------------------------- */
+
+.message-item,
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: fit-content;
+    max-width: min(78%, 520px);
+}
+
+.message-item__bubble,
+.message__bubble {
+    padding: 12px 15px;
+    color: #334155;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px 12px 12px 3px;
+}
+
+.message-item__meta,
+.message__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 3px;
+    color: #94a3b8;
+    font-size: 0.7rem;
+}
+
+/* Customer's own messages */
+
+.message-item--outgoing,
+.message--outgoing,
+.message-item.is-outgoing,
+.message.is-outgoing {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.message-item--outgoing .message-item__bubble,
+.message--outgoing .message__bubble,
+.message-item.is-outgoing .message-item__bubble,
+.message.is-outgoing .message__bubble {
+    color: #ffffff;
+    background: #2563eb;
+    border-color: #2563eb;
+    border-radius: 12px 12px 3px 12px;
+}
+
+/* Support messages */
+
+.message-item--incoming,
+.message--incoming,
+.message-item.is-incoming,
+.message.is-incoming {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+/* ---------------------------------------------------------
+   12. MESSAGE COMPOSER
+   --------------------------------------------------------- */
+
+.message-composer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 22px;
+    background: #ffffff;
+    border-top: 1px solid #edf0f4;
+}
+
+.message-composer[hidden] {
+    display: none !important;
+}
+
+.message-composer .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.message-composer .form-field label,
+.message-composer__attachments label {
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.message-composer textarea {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    color: #0b1830;
+    font-family: inherit;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 9px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.message-composer textarea::placeholder {
+    color: #94a3b8;
+}
+
+.message-composer textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+/* ---------------------------------------------------------
+   13. ATTACHMENTS
+   --------------------------------------------------------- */
+
+.message-composer__attachments {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.message-composer__attachments input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    color: #64748b;
+    font-family: inherit;
+    font-size: 0.8rem;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+}
+
+.message-composer__attachments small {
+    color: #94a3b8;
+    font-size: 0.74rem;
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   14. FIELD ERRORS
+   --------------------------------------------------------- */
+
+.message-composer .field-error {
+    color: #dc2626;
+    font-size: 0.76rem;
+    line-height: 1.4;
+}
+
+/* ---------------------------------------------------------
+   15. COMPOSER ACTIONS
+   --------------------------------------------------------- */
+
+.message-composer__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.message-composer__actions .button {
+    min-height: 43px;
+    padding: 11px 22px;
+}
+
+.message-composer__actions .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   16. EMPTY STATES
+   --------------------------------------------------------- */
+
+.messages-page .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.messages-page .empty-state h3 {
+    margin: 12px 0 7px;
+    color: #0b1830;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.messages-page .empty-state p {
+    max-width: 280px;
+    margin: 0;
+    color: #64748b;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.messages-page .empty-state__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: #2563eb;
+    font-size: 1.3rem;
+    background: #eff6ff;
+    border-radius: 50%;
+}
+
+.messages-page .text-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #2563eb;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ---------------------------------------------------------
+   17. LOADING STATES
+   --------------------------------------------------------- */
+
+.messages-page .content-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 150px;
+    padding: 24px;
+    color: #64748b;
+    text-align: center;
+}
+
+.messages-page .content-loading p {
+    margin: 0;
+    font-size: 0.82rem;
+}
+
+.messages-page .loading-spinner {
+    display: block;
+    width: 27px;
+    height: 27px;
+    border: 3px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: messages-spin 0.8s linear infinite;
+}
+
+@keyframes messages-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------------------------------------------------------
+   18. ALERTS
+   --------------------------------------------------------- */
+
+.messages-page .alert {
+    margin: 14px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    font-size: 0.83rem;
+    line-height: 1.5;
+}
+
+.messages-page .alert p {
+    margin: 0;
+}
+
+.messages-page .alert--error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.messages-page .alert--success {
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.messages-page .alert button {
+    margin-top: 10px;
+}
+
+/* ---------------------------------------------------------
+   19. PAGINATION
+   --------------------------------------------------------- */
+
+.messages-page .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-top: 1px solid #edf0f4;
+}
+
+.messages-page .pagination[hidden] {
+    display: none !important;
+}
+
+.pagination__button {
+    min-height: 34px;
+    padding: 7px 12px;
+    color: #334155;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.pagination__button:hover:not(:disabled) {
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.pagination__button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+[data-conversation-page-status] {
+    color: #64748b;
+    font-size: 0.76rem;
+}
+
+/* ---------------------------------------------------------
+   20. MESSAGE SEND FEEDBACK
+   --------------------------------------------------------- */
+
+[data-message-send-success] {
+    margin-top: 18px;
+}
+
+[data-message-send-success][hidden],
+[data-message-send-error][hidden] {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------
+   21. TABLET RESPONSIVENESS
+   --------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+    .messages-workspace {
+        grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .conversation-messages {
+        padding: 20px;
+    }
+
+    .message-composer {
+        padding: 18px;
+    }
+}
+
+/* ---------------------------------------------------------
+   22. MOBILE RESPONSIVENESS
+   --------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .messages-page {
+        padding-bottom: 25px;
+    }
+
+    .messages-page .page-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .messages-page .page-heading > a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .messages-workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        min-height: 0;
+    }
+
+    .conversation-panel {
+        min-height: 300px;
+        max-height: 430px;
+    }
+
+    .conversation-list {
+        min-height: 130px;
+    }
+
+    .conversation-view {
+        min-height: 550px;
+    }
+
+    .conversation-messages {
+        min-height: 300px;
+        max-height: 480px;
+    }
+}
+
+/* ---------------------------------------------------------
+   23. SMALL MOBILE SCREENS
+   --------------------------------------------------------- */
+
+@media (max-width: 480px) {
+    .messages-page .page-heading {
+        margin-bottom: 20px;
+    }
+
+    .messages-page .page-heading h1 {
+        font-size: 1.7rem;
+    }
+
+    .messages-page .page-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .conversation-panel,
+    .conversation-view {
+        border-radius: 11px;
+    }
+
+    .conversation-panel__heading {
+        padding: 17px 15px;
+    }
+
+    .conversation-panel > .form-field {
+        padding: 14px 14px 12px;
+    }
+
+    .conversation-item,
+    .conversation-row,
+    [data-conversation-item] {
+        padding: 15px 14px;
+    }
+
+    .conversation-view__header {
+        min-height: 72px;
+        padding: 15px;
+    }
+
+    .conversation-view__header h2 {
+        font-size: 0.94rem;
+    }
+
+    .conversation-messages {
+        min-height: 280px;
+        max-height: 430px;
+        padding: 15px 12px;
+        gap: 12px;
+    }
+
+    .message-item,
+    .message {
+        max-width: 88%;
+    }
+
+    .message-item__bubble,
+    .message__bubble {
+        padding: 10px 12px;
+        font-size: 0.83rem;
+    }
+
+    .message-composer {
+        padding: 15px 13px;
+        gap: 13px;
+    }
+
+    .message-composer textarea {
+        min-height: 82px;
+    }
+
+    .message-composer__actions .button {
+        width: 100%;
+    }
+
+    .message-composer__actions {
+        justify-content: stretch;
+    }
+
+    .messages-page .pagination {
+        padding: 12px;
+    }
+}
+
+/* ---------------------------------------------------------
+   24. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.messages-page button:focus-visible,
+.messages-page a:focus-visible,
+.messages-page input:focus-visible,
+.messages-page textarea:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.3);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messages-page *,
+    .messages-page *::before,
+    .messages-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

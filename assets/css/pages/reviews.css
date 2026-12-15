@@ -1,0 +1,99 @@
+
+/* =========================================================
+   SIR KONG RIDES — REVIEWS
+   ========================================================= */
+
+.reviews-page {
+    min-width: 0;
+}
+
+.review-summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.review-summary__score {
+    color: var(--color-navy);
+    font-size: 2.3rem;
+    font-weight: var(--font-extrabold);
+}
+
+.review-stars {
+    display: inline-flex;
+    gap: .15rem;
+    color: #e9a11b;
+    letter-spacing: .05em;
+}
+
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    margin-top: 1rem;
+}
+
+.review-card {
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.review-card__header {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+.review-card__avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    overflow: hidden;
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+    border-radius: 50%;
+}
+
+.review-card__name {
+    color: var(--color-navy);
+    font-size: .82rem;
+    font-weight: var(--font-semibold);
+}
+
+.review-card__date {
+    color: var(--color-text-muted);
+    font-size: .68rem;
+}
+
+.review-card__body {
+    margin-top: .8rem;
+    font-size: var(--font-size-sm);
+}
+
+.review-form {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.review-rating-input {
+    display: flex;
+    gap: .4rem;
+    margin: .75rem 0;
+}
+
+.review-rating-input button {
+    color: #e9a11b;
+    background: transparent;
+    font-size: 1.5rem;
+}

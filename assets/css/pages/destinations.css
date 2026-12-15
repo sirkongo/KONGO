@@ -1,0 +1,923 @@
+
+/* =========================================================
+   SIR KONG RIDES — DESTINATIONS PAGE
+   File: assets/css/pages/destinations.css
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. PAGE FOUNDATION
+   --------------------------------------------------------- */
+
+#main-content {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#main-content *,
+#main-content *::before,
+#main-content *::after {
+    box-sizing: border-box;
+}
+
+#main-content .container {
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+}
+
+#main-content h1,
+#main-content h2,
+#main-content h3,
+#main-content p {
+    overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------
+   2. DESTINATIONS HERO
+   --------------------------------------------------------- */
+
+.destinations-hero {
+    padding: 2rem 0 4.5rem;
+    color: #ffffff;
+    background:
+        linear-gradient(120deg, rgba(7, 19, 39, 0.97), rgba(15, 39, 70, 0.93));
+}
+
+.destinations-hero .breadcrumbs {
+    margin-bottom: 2rem;
+}
+
+.destinations-hero .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    list-style: none;
+    font-size: 0.82rem;
+}
+
+.destinations-hero .breadcrumbs a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.destinations-hero .breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.destinations-hero .breadcrumbs li[aria-current="page"] {
+    color: #bfdbfe;
+    font-weight: 600;
+}
+
+.destinations-hero .page-heading {
+    max-width: 760px;
+}
+
+.destinations-hero .section-eyebrow {
+    margin-bottom: 0.8rem;
+    color: #93c5fd;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.destinations-hero h1 {
+    margin: 0 0 1rem;
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.destinations-hero .page-heading > p:last-child {
+    max-width: 650px;
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+/* ---------------------------------------------------------
+   3. SHARED SECTION STYLES
+   --------------------------------------------------------- */
+
+#main-content .section-spacing {
+    padding-block: 4rem;
+}
+
+#main-content .section-heading {
+    max-width: 720px;
+    margin-bottom: 2rem;
+}
+
+#main-content .section-heading .section-eyebrow {
+    margin-bottom: 0.6rem;
+    color: var(--color-primary, #2563eb);
+    font-size: 0.73rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+#main-content .section-heading h2 {
+    margin: 0 0 0.8rem;
+    color: var(--color-navy, #101b2d);
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+}
+
+#main-content .section-heading > p:last-child {
+    margin-bottom: 0;
+    color: var(--color-text-secondary, #64748b);
+    font-size: 0.94rem;
+    line-height: 1.75;
+}
+
+/* ---------------------------------------------------------
+   4. INTRODUCTION
+   --------------------------------------------------------- */
+
+.destinations-introduction-section {
+    background: #ffffff;
+    padding-bottom: 2rem !important;
+}
+
+/* ---------------------------------------------------------
+   5. DESTINATION SEARCH SECTION
+   --------------------------------------------------------- */
+
+.destination-search-section {
+    padding: 1.5rem 0;
+    background: #f5f7fb;
+    border-top: 1px solid #e9eef5;
+    border-bottom: 1px solid #e9eef5;
+}
+
+.destination-search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(180px, 0.8fr) auto auto;
+    align-items: end;
+    gap: 1rem;
+    padding: 1.35rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(15, 27, 45, 0.045);
+}
+
+.destination-search-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.destination-search-form .form-field label {
+    color: var(--color-navy, #101b2d);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.destination-search-form input,
+.destination-search-form select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 47px;
+    padding: 0.75rem 0.9rem;
+    color: var(--color-navy, #101b2d);
+    background: #ffffff;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.88rem;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.destination-search-form input:focus,
+.destination-search-form select:focus {
+    border-color: var(--color-primary, #2563eb);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.destination-search-form input::placeholder {
+    color: #94a3b8;
+}
+
+/* Search buttons */
+
+.destination-search-form .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 47px;
+    padding: 0.75rem 1.15rem;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.destination-search-form .button:hover {
+    transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------
+   6. DESTINATION RESULTS SECTION
+   --------------------------------------------------------- */
+
+.destinations-results-section {
+    background: #ffffff;
+}
+
+.destinations-results-section .section-heading-between {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: none;
+}
+
+.destinations-results-section .section-heading-between > div {
+    min-width: 0;
+}
+
+.destinations-results-section .section-heading-between h2 {
+    margin-bottom: 0;
+}
+
+.destination-result-count {
+    flex: 0 0 auto;
+    margin: 0 0 0.25rem;
+    color: var(--color-text-secondary, #64748b);
+    font-size: 0.84rem;
+    font-weight: 650;
+}
+
+/* ---------------------------------------------------------
+   7. DESTINATION GRID
+   --------------------------------------------------------- */
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.4rem;
+    width: 100%;
+}
+
+.destination-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(15, 27, 45, 0.05);
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-4px);
+    border-color: #cbdcf5;
+    box-shadow: 0 12px 28px rgba(15, 27, 45, 0.09);
+}
+
+/* ---------------------------------------------------------
+   8. DESTINATION IMAGES
+   --------------------------------------------------------- */
+
+.destination-image-link {
+    display: block;
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    background: #eaf0f7;
+}
+
+.destination-image-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.destination-card:hover .destination-image-link img {
+    transform: scale(1.045);
+}
+
+/* ---------------------------------------------------------
+   9. DESTINATION CARD CONTENT
+   --------------------------------------------------------- */
+
+.destination-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 1.25rem;
+}
+
+.destination-card-content > p:first-child {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.65rem;
+    margin: 0 0 0.8rem;
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.025em;
+}
+
+.destination-card-content h3 {
+    margin: 0 0 0.45rem;
+    color: var(--color-navy, #101b2d);
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.destination-card-content > p[data-field="destination-location"] {
+    margin: 0 0 0.8rem;
+    color: var(--color-text-secondary, #64748b);
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.destination-card-content > div[data-field="destination-description"] {
+    margin-bottom: 1rem;
+    color: #64748b;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.destination-card-content > div[data-field="destination-description"] p {
+    margin: 0 0 0.6rem;
+}
+
+.destination-card-content > div[data-field="destination-description"] p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------
+   10. RENTAL OPTIONS
+   --------------------------------------------------------- */
+
+.destination-rental-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: 1.1rem;
+}
+
+.destination-rental-options > * {
+    max-width: 100%;
+    padding: 0.4rem 0.65rem;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    font-size: 0.73rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   11. DESTINATION CARD ACTIONS
+   --------------------------------------------------------- */
+
+.destination-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    width: 100%;
+    margin-top: auto;
+}
+
+.destination-card-actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 43px;
+    padding: 0.65rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.76rem;
+    font-weight: 750;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.destination-card-actions .button:hover {
+    transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------
+   12. LOADING STATE
+   --------------------------------------------------------- */
+
+.destinations-loading-state {
+    margin-bottom: 1.5rem;
+    color: var(--color-text-secondary, #64748b);
+    font-size: 0.88rem;
+}
+
+.destinations-loading-state > p {
+    margin-bottom: 1rem;
+}
+
+.destination-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+.destination-skeleton {
+    min-height: 340px;
+    overflow: hidden;
+    background: linear-gradient(
+        90deg,
+        #f1f5f9 25%,
+        #e8eef6 50%,
+        #f1f5f9 75%
+    );
+    background-size: 200% 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    animation: destination-skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes destination-skeleton-loading {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+/* ---------------------------------------------------------
+   13. EMPTY STATE
+   --------------------------------------------------------- */
+
+#destinations-empty-state {
+    padding: 3rem 1.5rem;
+    margin-top: 1.5rem;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    text-align: center;
+}
+
+#destinations-empty-state h3 {
+    margin: 0 0 0.6rem;
+    color: var(--color-navy, #101b2d);
+    font-size: 1.1rem;
+    font-weight: 750;
+}
+
+#destinations-empty-state p {
+    margin: 0 0 1.2rem;
+    color: var(--color-text-secondary, #64748b);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+#destinations-empty-state .button {
+    min-height: 43px;
+}
+
+/* ---------------------------------------------------------
+   14. ERROR STATE
+   --------------------------------------------------------- */
+
+#destinations-error-state {
+    padding: 2rem 1.5rem;
+    margin-top: 1.5rem;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    text-align: center;
+}
+
+#destinations-error-state h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 750;
+}
+
+#destinations-error-state p {
+    margin: 0 0 1.2rem;
+    font-size: 0.86rem;
+    line-height: 1.6;
+}
+
+#destinations-error-state .button {
+    min-height: 43px;
+}
+
+/* ---------------------------------------------------------
+   15. LOCATION SERVICE INFORMATION
+   --------------------------------------------------------- */
+
+.destination-service-information {
+    background: #f5f7fb;
+}
+
+.destination-service-information [data-content="destination-service-information"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.destination-service-information [data-content="destination-service-information"] > * {
+    min-width: 0;
+    padding: 1.2rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 12px;
+    line-height: 1.65;
+}
+
+/* ---------------------------------------------------------
+   16. DESTINATION CTA
+   --------------------------------------------------------- */
+
+.destinations-cta-section {
+    background: #0b1830;
+}
+
+.destinations-cta-section .cta-content {
+    max-width: 780px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+.destinations-cta-section .cta-content h2 {
+    margin: 0 0 0.9rem;
+    color: #ffffff;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.destinations-cta-section .cta-content > p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #cbd5e1;
+    font-size: 0.93rem;
+    line-height: 1.75;
+}
+
+.destinations-cta-section .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 1.6rem;
+}
+
+.destinations-cta-section .cta-actions .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.8rem 1.25rem;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+/* ---------------------------------------------------------
+   17. PUBLIC FOOTER
+   --------------------------------------------------------- */
+
+.site-footer {
+    color: #cbd5e1;
+    background: #0b1830;
+}
+
+.site-footer .container {
+    width: min(100% - 2.5rem, 1200px);
+    margin-inline: auto;
+}
+
+.site-footer .footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    padding-block: 3.5rem;
+}
+
+.site-footer .footer-brand {
+    max-width: 310px;
+}
+
+.site-footer .footer-brand .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-footer .footer-logo {
+    display: block;
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.site-footer .brand-name {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.site-footer .footer-brand p {
+    margin-top: 1rem;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.site-footer .footer-column h2 {
+    margin-bottom: 1rem;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 750;
+}
+
+.site-footer .footer-column ul {
+    display: grid;
+    gap: 0.7rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.site-footer .footer-column a {
+    color: #94a3b8;
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer .footer-column a:hover {
+    color: #ffffff;
+}
+
+.site-footer .footer-bottom {
+    padding: 1.2rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-footer .footer-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------------
+   18. HIDDEN STATES
+   --------------------------------------------------------- */
+
+#main-content [hidden] {
+    display: none;
+}
+
+/* ---------------------------------------------------------
+   19. TABLET RESPONSIVENESS
+   --------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+    .destinations-grid,
+    .destination-skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .destination-search-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .destination-search-form .button {
+        width: 100%;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------------------------------------------------------
+   20. MOBILE RESPONSIVENESS
+   --------------------------------------------------------- */
+
+@media (max-width: 767px) {
+    #main-content .container,
+    .site-footer .container {
+        width: min(100% - 2rem, 600px);
+    }
+
+    #main-content .section-spacing {
+        padding-block: 3rem;
+    }
+
+    .destinations-hero {
+        padding: 1.5rem 0 3rem;
+    }
+
+    .destinations-hero .breadcrumbs {
+        margin-bottom: 1.5rem;
+    }
+
+    .destinations-hero h1 {
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+    }
+
+    .destinations-hero .page-heading > p:last-child {
+        font-size: 0.9rem;
+    }
+
+    .destinations-introduction-section {
+        padding-bottom: 1.5rem !important;
+    }
+
+    .destination-search-section {
+        padding: 1rem 0;
+    }
+
+    .destination-search-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.9rem;
+        padding: 1rem;
+    }
+
+    .destination-search-form .button {
+        width: 100%;
+    }
+
+    .destinations-results-section .section-heading-between {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .destinations-grid,
+    .destination-skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .destination-image-link {
+        height: 155px;
+    }
+
+    .destination-card-content {
+        padding: 0.95rem;
+    }
+
+    .destination-card-content h3 {
+        font-size: 0.98rem;
+    }
+
+    .destination-card-content > div[data-field="destination-description"] {
+        font-size: 0.8rem;
+    }
+
+    .destination-card-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .destination-card-actions .button {
+        width: 100%;
+    }
+
+    .destination-service-information [data-content="destination-service-information"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .destinations-cta-section .cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .destinations-cta-section .cta-actions .button {
+        width: 100%;
+    }
+
+    .site-footer .footer-main {
+        gap: 1.8rem 1rem;
+    }
+}
+
+/* ---------------------------------------------------------
+   21. SMALL PHONES
+   --------------------------------------------------------- */
+
+@media (max-width: 480px) {
+    #main-content .container,
+    .site-footer .container {
+        width: min(100% - 1.5rem, 420px);
+    }
+
+    #main-content .section-spacing {
+        padding-block: 2.5rem;
+    }
+
+    .destinations-grid,
+    .destination-skeleton-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .destination-image-link {
+        height: 210px;
+    }
+
+    .destination-card-content {
+        padding: 1.1rem;
+    }
+
+    .destination-card-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .destination-result-count {
+        font-size: 0.8rem;
+    }
+
+    .destination-skeleton {
+        min-height: 290px;
+    }
+
+    .site-footer .footer-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        padding-block: 2.5rem;
+    }
+
+    .site-footer .footer-brand {
+        max-width: 100%;
+    }
+}
+
+/* ---------------------------------------------------------
+   22. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+#main-content a:focus-visible,
+#main-content button:focus-visible,
+#main-content input:focus-visible,
+#main-content select:focus-visible,
+.site-footer a:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .destination-card,
+    .destination-card img,
+    .destination-search-form *,
+    .destinations-cta-section *,
+    .site-footer * {
+        scroll-behavior: auto;
+        animation-duration: 0.01ms;
+        transition-duration: 0.01ms;
+    }
+}

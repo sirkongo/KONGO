@@ -1,0 +1,638 @@
+
+/* =========================================================
+   SIR KONG RIDES — MY RENTALS PAGE
+   File: assets/css/pages/rentals.css
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. PAGE BASE
+   --------------------------------------------------------- */
+
+.rentals-page {
+    min-width: 0;
+    width: 100%;
+    padding-bottom: 2rem;
+}
+
+.rentals-page .page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.rentals-page .page-heading > div {
+    min-width: 0;
+}
+
+.rentals-page .page-eyebrow {
+    margin-bottom: .5rem;
+    color: var(--color-primary);
+    font-size: .7rem;
+    font-weight: var(--font-bold);
+    letter-spacing: .12em;
+}
+
+.rentals-page .page-heading h1 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: var(--font-bold);
+    line-height: 1.2;
+}
+
+.rentals-page .page-subtitle {
+    max-width: 650px;
+    margin-top: .65rem;
+    color: var(--color-text-secondary);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+/* ---------------------------------------------------------
+   2. RENTAL SECTIONS
+   --------------------------------------------------------- */
+
+.rentals-section {
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.rentals-section .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.rentals-section .section-heading h2 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: 1.15rem;
+    font-weight: var(--font-bold);
+    line-height: 1.4;
+}
+
+.rentals-section .section-heading p {
+    margin-top: .35rem;
+    color: var(--color-text-secondary);
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+.rental-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------
+   3. RENTAL CARDS
+   --------------------------------------------------------- */
+
+.rental-card {
+    width: 100%;
+    min-width: 0;
+    padding: 1.2rem;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+.rental-card:hover {
+    border-color: rgba(37, 99, 235, .25);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, .06);
+}
+
+.rental-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.rental-card__vehicle {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.rental-card__image {
+    width: 112px;
+    height: 84px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-md);
+}
+
+.rental-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rental-card__title {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: 1rem;
+    font-weight: var(--font-bold);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.rental-card__vehicle p {
+    margin-top: .35rem;
+    color: var(--color-text-secondary);
+    font-size: .8rem;
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   4. RENTAL STATUS
+   --------------------------------------------------------- */
+
+.rental-card .badge {
+    flex-shrink: 0;
+}
+
+.rental-card__status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: .35rem .7rem;
+    border-radius: var(--radius-pill);
+    font-size: .7rem;
+    font-weight: var(--font-bold);
+    line-height: 1.3;
+}
+
+/* ---------------------------------------------------------
+   5. RENTAL DETAILS
+   --------------------------------------------------------- */
+
+.rental-card__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.rental-card__detail {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    min-width: 0;
+}
+
+.rental-card__detail-label {
+    color: var(--color-text-secondary);
+    font-size: .72rem;
+}
+
+.rental-card__detail-value {
+    color: var(--color-navy);
+    font-size: .85rem;
+    font-weight: var(--font-bold);
+    overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------
+   6. RENTAL PROGRESS
+   --------------------------------------------------------- */
+
+.rental-card__progress {
+    margin-top: 1.25rem;
+}
+
+.rental-card__progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .55rem;
+    color: var(--color-text-secondary);
+    font-size: .75rem;
+}
+
+.rental-card__progress-header strong {
+    color: var(--color-navy);
+    font-weight: var(--font-bold);
+}
+
+.rental-progress-track {
+    width: 100%;
+    height: 7px;
+    overflow: hidden;
+    background: var(--color-surface-soft);
+    border-radius: var(--radius-pill);
+}
+
+.rental-progress-value {
+    width: 0;
+    height: 100%;
+    background: var(--color-primary);
+    border-radius: inherit;
+}
+
+.rental-card__dates {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: .75rem;
+    color: var(--color-text-secondary);
+    font-size: .75rem;
+}
+
+/* ---------------------------------------------------------
+   7. RENTAL ACTIONS
+   --------------------------------------------------------- */
+
+.rental-card__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.rental-card__actions .button {
+    min-height: 38px;
+}
+
+/* ---------------------------------------------------------
+   8. RENTAL TIMELINE
+   --------------------------------------------------------- */
+
+.rental-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    margin-top: 1.2rem;
+}
+
+.rental-timeline__item {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+.rental-timeline__marker {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    margin-top: .35rem;
+    background: var(--color-primary);
+    border: 2px solid rgba(37, 99, 235, .15);
+    border-radius: 50%;
+}
+
+/* ---------------------------------------------------------
+   9. LOADING STATE
+   --------------------------------------------------------- */
+
+.rentals-page .content-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .8rem;
+    min-height: 125px;
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-secondary);
+}
+
+.rentals-page .content-loading p {
+    font-size: .85rem;
+}
+
+.rentals-page .loading-spinner {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border: 2px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: rentals-spin .75s linear infinite;
+}
+
+@keyframes rentals-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------------------------------------------------------
+   10. EMPTY STATES
+   --------------------------------------------------------- */
+
+.rentals-page .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 210px;
+    padding: 2rem 1.25rem;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.rentals-page .empty-state__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 1rem;
+    background: var(--color-surface-soft);
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.rentals-page .empty-state h3 {
+    margin: 0;
+    color: var(--color-navy);
+    font-size: 1rem;
+    font-weight: var(--font-bold);
+}
+
+.rentals-page .empty-state p {
+    max-width: 360px;
+    margin-top: .5rem;
+    color: var(--color-text-secondary);
+    font-size: .82rem;
+    line-height: 1.6;
+}
+
+.rentals-page .empty-state .button {
+    margin-top: 1rem;
+}
+
+/* ---------------------------------------------------------
+   11. ERROR STATES
+   --------------------------------------------------------- */
+
+.rentals-page .alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: var(--radius-md);
+}
+
+.rentals-page .alert p {
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+/* ---------------------------------------------------------
+   12. RENTAL PAGINATION
+   --------------------------------------------------------- */
+
+.rentals-page .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.rentals-page .pagination__button {
+    min-height: 38px;
+    padding: .55rem 1rem;
+    color: var(--color-navy);
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: .8rem;
+    font-weight: var(--font-bold);
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+.rentals-page .pagination__button:hover:not(:disabled) {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.rentals-page .pagination__button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.rentals-page .pagination__status {
+    color: var(--color-text-secondary);
+    font-size: .8rem;
+}
+
+/* ---------------------------------------------------------
+   13. INFORMATION NOTE
+   --------------------------------------------------------- */
+
+.rentals-page .information-note {
+    margin-top: .5rem;
+    padding: 1rem 1.2rem;
+    background: var(--color-surface-soft);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-md);
+}
+
+.rentals-page .information-note p {
+    color: var(--color-text-secondary);
+    font-size: .8rem;
+    line-height: 1.7;
+}
+
+.rentals-page .information-note strong {
+    color: var(--color-navy);
+    font-weight: var(--font-bold);
+}
+
+/* ---------------------------------------------------------
+   14. ACCESSIBILITY
+   --------------------------------------------------------- */
+
+.rentals-page button:focus-visible,
+.rentals-page a:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .3);
+    outline-offset: 3px;
+}
+
+.rentals-page [hidden] {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------
+   15. TABLET
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    .rentals-page .page-heading {
+        gap: 1rem;
+    }
+
+    .rental-card {
+        padding: 1rem;
+    }
+}
+
+/* ---------------------------------------------------------
+   16. MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 767px) {
+    .rentals-page {
+        padding-bottom: 1.5rem;
+    }
+
+    .rentals-page .page-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .rentals-page .page-heading > .button {
+        align-self: flex-start;
+    }
+
+    .rentals-page .page-subtitle {
+        font-size: .82rem;
+    }
+
+    .rentals-section {
+        margin-bottom: 1.6rem;
+    }
+
+    .rentals-section .section-heading h2 {
+        font-size: 1.05rem;
+    }
+
+    .rentals-section .section-heading p {
+        font-size: .78rem;
+    }
+
+    .rental-card {
+        padding: .9rem;
+    }
+
+    .rental-card__image {
+        width: 88px;
+        height: 70px;
+    }
+
+    .rental-card__vehicle {
+        gap: .75rem;
+    }
+
+    .rental-card__title {
+        font-size: .9rem;
+    }
+
+    .rental-card__details {
+        gap: .8rem;
+    }
+
+    .rental-card__dates {
+        font-size: .7rem;
+    }
+
+    .rentals-page .information-note {
+        padding: .9rem;
+    }
+}
+
+/* ---------------------------------------------------------
+   17. SMALL MOBILE
+   --------------------------------------------------------- */
+
+@media (max-width: 480px) {
+    .rentals-page .page-heading h1 {
+        font-size: 1.55rem;
+    }
+
+    .rental-card__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rental-card__vehicle {
+        width: 100%;
+    }
+
+    .rental-card__image {
+        width: 82px;
+        height: 66px;
+    }
+
+    .rental-card__details {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rental-card__actions {
+        align-items: stretch;
+    }
+
+    .rental-card__actions .button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .rentals-page .pagination {
+        gap: .55rem;
+    }
+
+    .rentals-page .pagination__button {
+        padding: .5rem .7rem;
+    }
+
+    .rentals-page .alert {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ---------------------------------------------------------
+   18. REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .rentals-page *,
+    .rentals-page *::before,
+    .rentals-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
