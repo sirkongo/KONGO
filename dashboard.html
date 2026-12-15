@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#101b2d">
+ <meta name="robots" content="noindex, nofollow">
+ <meta name="description" content="Your SIR KONG RIDES customer dashboard.">
+ <title>Dashboard | SIR KONG RIDES</title>
+ 
+<!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/dashboard.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="dashboard">
+ <div class="customer-app" data-customer-shell>
+  
+  <header class="customer-header">
+   <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+    <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+   </a>
+   
+   <div class="customer-header__actions">
+    <a href="notifications.html" class="icon-button" aria-label="Notifications">
+     <span class="icon-button__icon" aria-hidden="true">♧</span>
+     <span class="notification-indicator" data-notification-indicator hidden></span>
+    </a>
+    <button class="avatar-button" type="button" data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+     <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+    </button>
+   </div>
+  </header>
+  
+  <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+   <nav class="customer-sidebar__nav">
+    <a href="dashboard.html" class="customer-nav-link is-active" aria-current="page">
+     <span aria-hidden="true">▦</span> Dashboard
+    </a>
+    <a href="bookings.html" class="customer-nav-link">
+     <span aria-hidden="true">▤</span> My Bookings
+    </a>
+    <a href="rentals.html" class="customer-nav-link">
+     <span aria-hidden="true">🚘</span> My Rentals
+    </a>
+    <a href="fleet.html" class="customer-nav-link">
+     <span aria-hidden="true">▣</span> Browse Fleet
+    </a>
+    <a href="profile.html" class="customer-nav-link">
+     <span aria-hidden="true">♙</span> My Profile
+    </a>
+    <a href="notifications.html" class="customer-nav-link">
+     <span aria-hidden="true">♧</span> Notifications
+    </a>
+    <a href="support.html" class="customer-nav-link">
+     <span aria-hidden="true">ⓘ</span> Support
+    </a>
+    <a href="settings.html" class="customer-nav-link">
+     <span aria-hidden="true">⚙</span> Settings
+    </a>
+   </nav>
+  </aside>
+  
+  <main class="customer-main dashboard-page">
+   <div class="page-heading">
+    <div>
+     <p class="page-eyebrow">CUSTOMER OVERVIEW</p>
+     <h1>Dashboard</h1>
+     <p class="page-subtitle">
+      Welcome back, <span data-profile-first-name>...</span>.
+      Here's an overview of your account.
+     </p>
+    </div>
+    <a href="fleet.html" class="button button--primary">
+     Browse vehicles
+    </a>
+   </div>
+   
+   <section class="dashboard-summary" aria-label="Account overview">
+    <article class="summary-card">
+     <div class="summary-card__top">
+      <span class="summary-card__label">Total bookings</span>
+      <span class="summary-card__icon" aria-hidden="true">▤</span>
+     </div>
+     <p class="summary-card__value" data-dashboard-total-bookings>
+      <span class="loading-placeholder" aria-label="Loading"></span>
+     </p>
+     <p class="summary-card__note">Bookings on your account</p>
+    </article>
+    
+    <article class="summary-card">
+     <div class="summary-card__top">
+      <span class="summary-card__label">Active rentals</span>
+      <span class="summary-card__icon" aria-hidden="true">🚘</span>
+     </div>
+     <p class="summary-card__value" data-dashboard-active-rentals>
+      <span class="loading-placeholder" aria-label="Loading"></span>
+     </p>
+     <p class="summary-card__note">Rentals currently in progress</p>
+    </article>
+    
+    <article class="summary-card">
+     <div class="summary-card__top">
+      <span class="summary-card__label">Pending bookings</span>
+      <span class="summary-card__icon" aria-hidden="true">◷</span>
+     </div>
+     <p class="summary-card__value" data-dashboard-pending-bookings>
+      <span class="loading-placeholder" aria-label="Loading"></span>
+     </p>
+     <p class="summary-card__note">Awaiting an update</p>
+    </article>
+   </section>
+   
+   <section class="dashboard-section" aria-labelledby="upcoming-bookings-heading">
+    <div class="section-heading">
+     <div>
+      <h2 id="upcoming-bookings-heading">Upcoming and current bookings</h2>
+      <p>Keep track of your latest booking activity.</p>
+     </div>
+     <a href="bookings.html" class="text-link">View all bookings</a>
+    </div>
+    
+    <div class="dashboard-booking-list" data-dashboard-bookings aria-live="polite">
+     <div class="content-loading" data-loading-state>
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <p>Loading your bookings...</p>
+     </div>
+     
+     <div class="empty-state" data-empty-state hidden>
+      <div class="empty-state__icon" aria-hidden="true">🚘</div>
+      <h3>No bookings to display</h3>
+      <p>Your upcoming and current bookings will appear here.</p>
+      <a href="fleet.html" class="button button--primary">Explore the fleet</a>
+     </div>
+     
+     <div class="alert alert--error" data-error-state role="alert" hidden>
+      <p>We couldn't load your bookings. Please try again.</p>
+      <button type="button" class="button button--secondary" data-retry-dashboard>Try again</button>
+     </div>
+    </div>
+   </section>
+   
+   <section class="dashboard-section" aria-labelledby="recent-activity-heading">
+    <div class="section-heading">
+     <div>
+      <h2 id="recent-activity-heading">Recent activity</h2>
+      <p>Recent account updates, when available.</p>
+     </div>
+    </div>
+    
+    <div class="activity-list" data-dashboard-activity aria-live="polite">
+     <div class="content-loading" data-activity-loading>
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <p>Loading recent activity...</p>
+     </div>
+     <div class="empty-state empty-state--compact" data-activity-empty hidden>
+      <h3>No recent activity</h3>
+      <p>New account updates will appear here.</p>
+     </div>
+     <div class="alert alert--error" data-activity-error role="alert" hidden>
+      <p>Recent activity is currently unavailable.</p>
+     </div>
+    </div>
+   </section>
+   
+   <section class="dashboard-shortcuts" aria-label="Quick links">
+    <a href="fleet.html" class="shortcut-card">
+     <span class="shortcut-card__icon" aria-hidden="true">🚘</span>
+     <span>
+      <strong>Explore vehicles</strong>
+      <small>Find a vehicle for your next trip.</small>
+     </span>
+     <span aria-hidden="true">→</span>
+    </a>
+    
+    <a href="profile.html" class="shortcut-card">
+     <span class="shortcut-card__icon" aria-hidden="true">♙</span>
+     <span>
+      <strong>Manage profile</strong>
+      <small>Review your account information.</small>
+     </span>
+     <span aria-hidden="true">→</span>
+    </a>
+    
+    <a href="support.html" class="shortcut-card">
+     <span class="shortcut-card__icon" aria-hidden="true">ⓘ</span>
+     <span>
+      <strong>Get support</strong>
+      <small>Find help with your account or booking.</small>
+     </span>
+     <span aria-hidden="true">→</span>
+    </a>
+   </section>
+  </main>
+  
+<nav class="customer-bottom-nav" aria-label="Main navigation">
+ 
+ <a href="dashboard.html" class="bottom-nav-link is-active" aria-current="page">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <rect x="3" y="3" width="8" height="8" rx="2" />
+   <rect x="13" y="3" width="8" height="5" rx="2" />
+   <rect x="13" y="10" width="8" height="11" rx="2" />
+   <rect x="3" y="13" width="8" height="8" rx="2" />
+  </svg>
+  <span>Home</span>
+ </a>
+ 
+ <a href="bookings.html" class="bottom-nav-link">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <rect x="4" y="3" width="16" height="18" rx="2" />
+   <path d="M8 7h8M8 11h8M8 15h5" />
+   <path d="M8 3V2M16 3V2" />
+  </svg>
+  <span>Bookings</span>
+ </a>
+ 
+ <a href="fleet.html" class="bottom-nav-link">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+   <path d="M3 13h18v5H3z" />
+   <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+   <circle cx="7" cy="16" r="1" />
+   <circle cx="17" cy="16" r="1" />
+  </svg>
+  <span>Fleet</span>
+ </a>
+ 
+ <a href="wishlist.html" class="bottom-nav-link">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+  </svg>
+  <span>Wishlist</span>
+ </a>
+ 
+ <a href="profile.html" class="bottom-nav-link">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+   <circle cx="12" cy="8" r="4" />
+   <path d="M4 21a8 8 0 0 1 16 0" />
+  </svg>
+  <span>Account</span>
+ </a>
+ 
+</nav>
+ 
+ </div>
+ 
+ <script type="module" src="assets/js/app.js"></script>
+</body>
+
+</html>

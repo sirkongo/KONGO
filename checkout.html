@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Review your SIR KONG RIDES booking and complete checkout.">
+    <title>Checkout | SIR KONG RIDES</title>
+
+   <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/checkout.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="checkout">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">
+                    <span aria-hidden="true">♧</span>
+                    <span class="notification-indicator" data-notification-indicator hidden></span>
+                </a>
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link is-active">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link">My Profile</a>
+                <a href="notifications.html" class="customer-nav-link">Notifications</a>
+                <a href="support.html" class="customer-nav-link">Support</a>
+                <a href="settings.html" class="customer-nav-link">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main checkout-page">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <a href="booking.html">Booking</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Checkout</span>
+            </nav>
+
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">SECURE BOOKING CHECKOUT</p>
+                    <h1>Review and pay</h1>
+                    <p class="page-subtitle">
+                        Review your booking information and available payment options.
+                    </p>
+                </div>
+            </div>
+
+            <div class="checkout-layout">
+
+                <div class="checkout-main-column">
+
+                    <section class="checkout-panel" aria-labelledby="checkout-booking-heading">
+                        <div class="checkout-panel__heading">
+                            <span class="step-number" aria-hidden="true">1</span>
+                            <div>
+                                <h2 id="checkout-booking-heading">Booking summary</h2>
+                                <p>Review the vehicle and rental schedule.</p>
+                            </div>
+                        </div>
+
+                        <div class="checkout-vehicle" data-checkout-vehicle aria-live="polite">
+                            <img
+                                src="assets/images/illustrations/vehicle-placeholder.png"
+                                alt="Vehicle image placeholder"
+                                data-checkout-vehicle-image
+                            >
+                            <div>
+                                <h3 data-checkout-vehicle-name>Loading vehicle...</h3>
+                                <p data-checkout-vehicle-category></p>
+                                <p data-checkout-vehicle-specifications></p>
+                            </div>
+                        </div>
+
+                        <dl class="checkout-details-grid">
+                            <div>
+                                <dt>Booking reference</dt>
+                                <dd data-checkout-reference>Loading...</dd>
+                            </div>
+                            <div>
+                                <dt>Pickup</dt>
+                                <dd data-checkout-pickup>—</dd>
+                            </div>
+                            <div>
+                                <dt>Return</dt>
+                                <dd data-checkout-return>—</dd>
+                            </div>
+                            <div>
+                                <dt>Pickup location</dt>
+                                <dd data-checkout-pickup-location>—</dd>
+                            </div>
+                            <div>
+                                <dt>Return location</dt>
+                                <dd data-checkout-return-location>—</dd>
+                            </div>
+                            <div>
+                                <dt>Rental duration</dt>
+                                <dd data-checkout-duration>—</dd>
+                            </div>
+                        </dl>
+
+                        <div class="alert alert--error" data-checkout-booking-error role="alert" hidden>
+                            <p>We couldn't load your booking information.</p>
+                            <button type="button" class="button button--secondary"
+                                data-retry-checkout-booking>Try again</button>
+                        </div>
+                    </section>
+
+                    <section class="checkout-panel" aria-labelledby="checkout-customer-heading">
+                        <div class="checkout-panel__heading">
+                            <span class="step-number" aria-hidden="true">2</span>
+                            <div>
+                                <h2 id="checkout-customer-heading">Customer information</h2>
+                                <p>Confirm the customer details associated with this booking.</p>
+                            </div>
+                        </div>
+
+                        <dl class="checkout-customer-details">
+                            <div>
+                                <dt>Full name</dt>
+                                <dd data-checkout-customer-name>—</dd>
+                            </div>
+                            <div>
+                                <dt>Email address</dt>
+                                <dd data-checkout-customer-email>—</dd>
+                            </div>
+                            <div>
+                                <dt>Phone number</dt>
+                                <dd data-checkout-customer-phone>—</dd>
+                            </div>
+                        </dl>
+
+                        <a href="profile.html" class="text-link">Review profile information</a>
+                    </section>
+
+                    <section class="checkout-panel" aria-labelledby="checkout-payment-heading">
+                        <div class="checkout-panel__heading">
+                            <span class="step-number" aria-hidden="true">3</span>
+                            <div>
+                                <h2 id="checkout-payment-heading">Payment method</h2>
+                                <p>Select a payment method enabled for this booking.</p>
+                            </div>
+                        </div>
+
+                        <form data-checkout-form novalidate>
+                            <fieldset class="payment-methods">
+                                <legend>Select payment method</legend>
+
+                                <div data-payment-methods aria-live="polite">
+                                    <div class="content-loading" data-payment-methods-loading>
+                                        <span class="loading-spinner" aria-hidden="true"></span>
+                                        <p>Loading supported payment methods...</p>
+                                    </div>
+
+                                    <p class="form-help" data-payment-methods-empty hidden>
+                                        No payment methods are currently available.
+                                        Please contact support for assistance.
+                                    </p>
+
+                                    <div class="alert alert--error" data-payment-methods-error
+                                        role="alert" hidden>
+                                        Payment methods could not be loaded.
+                                    </div>
+
+                                    <!-- Payment method radio options are rendered from
+                                         approved backend/provider configuration. -->
+                                </div>
+                            </fieldset>
+
+                            <div class="form-field">
+                                <label for="checkout-billing-notes">Additional billing information (optional)</label>
+                                <textarea id="checkout-billing-notes" name="billingNotes"
+                                    rows="3" maxlength="500"
+                                    placeholder="Add information if required by the booking process."
+                                    data-checkout-billing-notes></textarea>
+                            </div>
+
+                            <div class="form-field form-field--checkbox">
+                                <input type="checkbox" id="checkout-terms" name="termsAccepted"
+                                    required data-checkout-terms>
+                                <label for="checkout-terms">
+                                    I have reviewed the booking details and agree to the applicable
+                                    booking and payment terms.
+                                </label>
+                            </div>
+
+                            <div class="alert alert--error" data-checkout-error role="alert" hidden>
+                                <p data-checkout-error-message>
+                                    Checkout could not be started. Please review your details.
+                                </p>
+                            </div>
+
+                            <div class="alert alert--warning" data-checkout-warning role="status" hidden>
+                                <p data-checkout-warning-message></p>
+                            </div>
+
+                            <button type="submit" class="button button--primary button--block"
+                                data-submit-checkout disabled>
+                                Continue to payment
+                            </button>
+
+                            <p class="checkout-security-note">
+                                Payment details are handled through the configured payment provider.
+                                Do not enter card information directly into this page.
+                            </p>
+                        </form>
+                    </section>
+                </div>
+
+                <aside class="checkout-sidebar">
+                    <section class="checkout-panel checkout-total-panel"
+                        aria-labelledby="checkout-total-heading">
+                        <h2 id="checkout-total-heading">Payment breakdown</h2>
+
+                        <dl class="checkout-price-breakdown" data-checkout-price-breakdown>
+                            <div>
+                                <dt>Rental amount</dt>
+                                <dd data-checkout-rental-amount>—</dd>
+                            </div>
+                            <div>
+                                <dt>Additional options</dt>
+                                <dd data-checkout-extras>—</dd>
+                            </div>
+                            <div>
+                                <dt>Taxes and fees</dt>
+                                <dd data-checkout-fees>—</dd>
+                            </div>
+                            <div>
+                                <dt>Discount</dt>
+                                <dd data-checkout-discount>—</dd>
+                            </div>
+                            <div class="checkout-price-breakdown__total">
+                                <dt>Total payable</dt>
+                                <dd data-checkout-total>—</dd>
+                            </div>
+                        </dl>
+
+                        <p class="checkout-total-panel__note">
+                            All amounts must be calculated and supplied by the booking backend.
+                        </p>
+
+                        <div class="payment-status" data-checkout-payment-status
+                            aria-live="polite">
+                            Payment has not been initiated.
+                        </div>
+                    </section>
+
+                    <section class="checkout-panel">
+                        <h2>Need help?</h2>
+                        <p>For assistance with your booking or payment, contact customer support.</p>
+                        <a href="support.html" class="text-link">Visit support</a>
+                    </section>
+                </aside>
+            </div>
+
+            <section class="checkout-processing-state" data-checkout-processing
+                role="status" aria-live="polite" hidden>
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <h2>Processing your request</h2>
+                <p>Please wait while the booking and payment service responds.</p>
+            </section>
+        </main>
+
+       <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link ">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link is-active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="View the details and status of your SIR KONG RIDES booking.">
+    <title>Booking Details | SIR KONG RIDES</title>
+
+ <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/booking-details.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="booking-details">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">
+                    <span aria-hidden="true">♧</span>
+                    <span class="notification-indicator" data-notification-indicator hidden></span>
+                </a>
+                <button class="avatar-button" type="button" data-profile-menu-trigger
+                    aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link"><span aria-hidden="true">▦</span> Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link is-active"><span aria-hidden="true">▤</span> My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link"><span aria-hidden="true">🚘</span> My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link"><span aria-hidden="true">▣</span> Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link"><span aria-hidden="true">♙</span> My Profile</a>
+                <a href="notifications.html" class="customer-nav-link"><span aria-hidden="true">♧</span> Notifications</a>
+                <a href="support.html" class="customer-nav-link"><span aria-hidden="true">ⓘ</span> Support</a>
+                <a href="settings.html" class="customer-nav-link"><span aria-hidden="true">⚙</span> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main booking-details-page">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <a href="dashboard.html">Dashboard</a>
+                <span aria-hidden="true">/</span>
+                <a href="bookings.html">My Bookings</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Booking details</span>
+            </nav>
+
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">BOOKING INFORMATION</p>
+                    <h1>Booking details</h1>
+                    <p class="page-subtitle">
+                        Reference: <strong data-booking-reference>Loading...</strong>
+                    </p>
+                </div>
+                <span class="status-badge" data-booking-status aria-live="polite">
+                    Loading status
+                </span>
+            </div>
+
+            <div class="booking-details-content" data-booking-details-content aria-live="polite">
+                <div class="content-loading" data-loading-state>
+                    <span class="loading-spinner" aria-hidden="true"></span>
+                    <p>Loading booking details...</p>
+                </div>
+
+                <div class="alert alert--error" data-error-state role="alert" hidden>
+                    <h2>Unable to load booking</h2>
+                    <p>We couldn't retrieve this booking. Please try again or return to your bookings.</p>
+                    <button type="button" class="button button--secondary" data-retry-booking-details>
+                        Try again
+                    </button>
+                    <a href="bookings.html" class="text-link">Back to my bookings</a>
+                </div>
+
+                <div class="alert alert--warning" data-not-found-state role="alert" hidden>
+                    <h2>Booking not found</h2>
+                    <p>This booking could not be found or is not available to your account.</p>
+                    <a href="bookings.html" class="button button--secondary">Return to bookings</a>
+                </div>
+
+                <div class="alert alert--warning" data-unauthorized-state role="alert" hidden>
+                    <h2>Access unavailable</h2>
+                    <p>You are not authorized to view this booking. Sign in with the account that owns it.</p>
+                    <a href="login.html" class="button button--primary">Sign in</a>
+                </div>
+
+                <!-- The page controller fills the following sections using the authorized
+                     booking record returned by the backend. -->
+
+                <section class="details-card vehicle-summary-card" aria-labelledby="vehicle-summary-heading">
+                    <div class="details-card__heading">
+                        <h2 id="vehicle-summary-heading">Vehicle</h2>
+                    </div>
+                    <div class="vehicle-summary" data-booking-vehicle>
+                        <div class="vehicle-summary__image">
+                            <img src="assets/images/illustrations/vehicle-placeholder.png"
+                                alt="Vehicle image placeholder" data-booking-vehicle-image>
+                        </div>
+                        <div class="vehicle-summary__info">
+                            <h3 data-booking-vehicle-name>Vehicle information will appear here</h3>
+                            <p data-booking-vehicle-category></p>
+                            <p data-booking-vehicle-specifications></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="details-card" aria-labelledby="schedule-heading">
+                    <div class="details-card__heading">
+                        <h2 id="schedule-heading">Rental schedule</h2>
+                    </div>
+                    <dl class="details-grid">
+                        <div class="details-grid__item">
+                            <dt>Pickup date</dt>
+                            <dd data-booking-pickup-date>—</dd>
+                        </div>
+                        <div class="details-grid__item">
+                            <dt>Pickup time</dt>
+                            <dd data-booking-pickup-time>—</dd>
+                        </div>
+                        <div class="details-grid__item">
+                            <dt>Return date</dt>
+                            <dd data-booking-return-date>—</dd>
+                        </div>
+                        <div class="details-grid__item">
+                            <dt>Return time</dt>
+                            <dd data-booking-return-time>—</dd>
+                        </div>
+                        <div class="details-grid__item">
+                            <dt>Pickup location</dt>
+                            <dd data-booking-pickup-location>—</dd>
+                        </div>
+                        <div class="details-grid__item">
+                            <dt>Return location</dt>
+                            <dd data-booking-return-location>—</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <section class="details-card" aria-labelledby="payment-breakdown-heading">
+                    <div class="details-card__heading">
+                        <h2 id="payment-breakdown-heading">Price and payment</h2>
+                    </div>
+                    <dl class="price-breakdown" data-booking-price-breakdown>
+                        <div class="price-breakdown__row">
+                            <dt>Rental amount</dt>
+                            <dd data-booking-rental-amount>—</dd>
+                        </div>
+                        <div class="price-breakdown__row">
+                            <dt>Additional fees</dt>
+                            <dd data-booking-additional-fees>—</dd>
+                        </div>
+                        <div class="price-breakdown__row">
+                            <dt>Discount</dt>
+                            <dd data-booking-discount>—</dd>
+                        </div>
+                        <div class="price-breakdown__row price-breakdown__row--total">
+                            <dt>Total</dt>
+                            <dd data-booking-total>—</dd>
+                        </div>
+                    </dl>
+                    <p class="payment-status">
+                        Payment status:
+                        <strong data-booking-payment-status>—</strong>
+                    </p>
+                </section>
+
+                <section class="details-card" aria-labelledby="booking-actions-heading">
+                    <div class="details-card__heading">
+                        <h2 id="booking-actions-heading">Booking actions</h2>
+                    </div>
+                    <p data-booking-action-guidance>
+                        Available actions depend on the current booking status and backend permissions.
+                    </p>
+                    <div class="booking-actions" data-booking-actions>
+                        <!-- The controller may reveal actions only when permitted by the backend. -->
+                        <button type="button" class="button button--danger"
+                            data-cancel-booking hidden disabled>
+                            Request cancellation
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+           
+        </main>
+
+       <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link ">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link is-active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

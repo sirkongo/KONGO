@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Manage your SIR KONG RIDES account preferences and security settings.">
+    <title>Account Settings | SIR KONG RIDES</title>
+
+ <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/settings.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="settings">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">♧</a>
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link">My Profile</a>
+                <a href="notifications.html" class="customer-nav-link">Notifications</a>
+                <a href="messages.html" class="customer-nav-link">Messages</a>
+                <a href="support.html" class="customer-nav-link">Support</a>
+                <a href="settings.html" class="customer-nav-link is-active" aria-current="page">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main settings-page">
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">PERSONAL PREFERENCES</p>
+                    <h1>Account Settings</h1>
+                    <p class="page-subtitle">
+                        Manage your preferences, communication options and account security.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-loading" data-settings-loading role="status">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <p>Loading your settings...</p>
+            </div>
+
+            <div class="alert alert--error" data-settings-load-error
+                role="alert" hidden>
+                <p>Your settings could not be loaded.</p>
+                <button type="button" class="button button--secondary"
+                    data-retry-settings>Try again</button>
+            </div>
+
+            <form data-settings-form novalidate>
+
+                <section class="settings-panel" aria-labelledby="general-preferences-heading">
+                    <div class="settings-panel__heading">
+                        <h2 id="general-preferences-heading">General preferences</h2>
+                        <p>Choose from the preferences supported by your account.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="settings-language">Language</label>
+                            <select id="settings-language" name="language"
+                                data-setting-language>
+                                <option value="">Loading available languages...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="settings-currency">Currency</label>
+                            <select id="settings-currency" name="currency"
+                                data-setting-currency>
+                                <option value="">Loading supported currencies...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="settings-timezone">Time zone</label>
+                            <select id="settings-timezone" name="timezone"
+                                data-setting-timezone>
+                                <option value="">Loading available time zones...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="settings-date-format">Date format</label>
+                            <select id="settings-date-format" name="dateFormat"
+                                data-setting-date-format>
+                                <option value="">Loading date formats...</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="settings-panel" aria-labelledby="communication-preferences-heading">
+                    <div class="settings-panel__heading">
+                        <h2 id="communication-preferences-heading">Communication preferences</h2>
+                        <p>Manage the communication channels available to your account.</p>
+                    </div>
+
+                    <div class="settings-toggle-list" data-communication-settings>
+                        <div class="settings-toggle-row" data-setting-email-row hidden>
+                            <div>
+                                <strong>Email notifications</strong>
+                                <p>Receive supported account and booking updates by email.</p>
+                            </div>
+                            <label class="switch-control" for="settings-email-notifications">
+                                <input type="checkbox" id="settings-email-notifications"
+                                    name="emailNotifications" data-setting-email>
+                                <span class="switch-control__visual" aria-hidden="true"></span>
+                                <span class="visually-hidden">Enable email notifications</span>
+                            </label>
+                        </div>
+
+                        <div class="settings-toggle-row" data-setting-sms-row hidden>
+                            <div>
+                                <strong>SMS notifications</strong>
+                                <p>Receive supported updates by text message.</p>
+                            </div>
+                            <label class="switch-control" for="settings-sms-notifications">
+                                <input type="checkbox" id="settings-sms-notifications"
+                                    name="smsNotifications" data-setting-sms>
+                                <span class="switch-control__visual" aria-hidden="true"></span>
+                                <span class="visually-hidden">Enable SMS notifications</span>
+                            </label>
+                        </div>
+
+                        <div class="settings-toggle-row" data-setting-promotions-row hidden>
+                            <div>
+                                <strong>Promotional communication</strong>
+                                <p>Choose whether to receive configured offers and promotions.</p>
+                            </div>
+                            <label class="switch-control" for="settings-promotions">
+                                <input type="checkbox" id="settings-promotions"
+                                    name="promotions" data-setting-promotions>
+                                <span class="switch-control__visual" aria-hidden="true"></span>
+                                <span class="visually-hidden">Enable promotional communication</span>
+                            </label>
+                        </div>
+
+                        <div class="settings-toggle-row" data-setting-booking-updates-row hidden>
+                            <div>
+                                <strong>Booking updates</strong>
+                                <p>Receive supported booking and rental status updates.</p>
+                            </div>
+                            <label class="switch-control" for="settings-booking-updates">
+                                <input type="checkbox" id="settings-booking-updates"
+                                    name="bookingUpdates" data-setting-booking-updates>
+                                <span class="switch-control__visual" aria-hidden="true"></span>
+                                <span class="visually-hidden">Enable booking updates</span>
+                            </label>
+                        </div>
+
+                        <!-- Additional communication settings may be rendered
+                             only when the backend confirms they are supported. -->
+                    </div>
+                </section>
+
+                <section class="settings-panel" aria-labelledby="security-settings-heading">
+                    <div class="settings-panel__heading">
+                        <h2 id="security-settings-heading">Account security</h2>
+                        <p>Manage security options supported by the authentication service.</p>
+                    </div>
+
+                    <a href="forgot-password.html" class="settings-navigation-row">
+                        <span>
+                            <strong>Password recovery</strong>
+                            <small>Use the supported password recovery process.</small>
+                        </span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <div class="settings-toggle-row" data-two-factor-setting hidden>
+                        <div>
+                            <strong>Two-factor authentication</strong>
+                            <p>Use an additional verification step if supported by your account.</p>
+                        </div>
+                        <label class="switch-control" for="settings-two-factor">
+                            <input type="checkbox" id="settings-two-factor"
+                                name="twoFactor" data-setting-two-factor>
+                            <span class="switch-control__visual" aria-hidden="true"></span>
+                            <span class="visually-hidden">Enable two-factor authentication</span>
+                        </label>
+                    </div>
+
+                    <p class="form-help" data-security-unavailable hidden>
+                        Additional security options are not currently configured.
+                    </p>
+                </section>
+
+                <div class="alert alert--error" data-settings-save-error
+                    role="alert" hidden>
+                    <p data-settings-save-error-message>
+                        Your settings could not be saved.
+                    </p>
+                </div>
+
+                <div class="alert alert--success" data-settings-save-success
+                    role="status" hidden>
+                    <p data-settings-save-success-message></p>
+                </div>
+
+                <div class="settings-form-actions">
+                    <button type="submit" class="button button--primary"
+                        data-save-settings>
+                        Save preferences
+                    </button>
+                </div>
+            </form>
+
+            <section class="settings-panel settings-account-actions"
+                aria-labelledby="account-actions-heading">
+                <div class="settings-panel__heading">
+                    <h2 id="account-actions-heading">Account actions</h2>
+                    <p>Manage your current session and account requests.</p>
+                </div>
+
+                <div class="settings-action-row">
+                    <div>
+                        <strong>Sign out</strong>
+                        <p>End your current account session on this device.</p>
+                    </div>
+                    <button type="button" class="button button--secondary"
+                        data-sign-out>
+                        Sign out
+                    </button>
+                </div>
+
+                <div class="settings-action-row settings-action-row--danger">
+                    <div>
+                        <strong>Request account deletion</strong>
+                        <p>
+                            Submit an account deletion request for review.
+                            Account deletion may affect access to bookings and account records.
+                        </p>
+                    </div>
+                    <button type="button" class="button button--danger"
+                        data-open-account-deletion>
+                        Request deletion
+                    </button>
+                </div>
+            </section>
+
+            <dialog class="settings-confirm-dialog" data-signout-dialog
+                aria-labelledby="signout-dialog-heading">
+                <form method="dialog">
+                    <h2 id="signout-dialog-heading">Sign out?</h2>
+                    <p>Are you sure you want to end your current session?</p>
+                    <div class="dialog-actions">
+                        <button type="submit" class="button button--secondary"
+                            value="cancel">Cancel</button>
+                        <button type="button" class="button button--primary"
+                            data-confirm-sign-out>Sign out</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog class="settings-confirm-dialog" data-deletion-dialog
+                aria-labelledby="deletion-dialog-heading">
+                <form method="dialog">
+                    <h2 id="deletion-dialog-heading">Request account deletion</h2>
+                    <p>
+                        This request may affect your access to account information,
+                        bookings and other services. Review the consequences before confirming.
+                    </p>
+
+                    <div class="form-field">
+                        <label for="deletion-confirmation">
+                            Type the confirmation phrase shown by the account service.
+                        </label>
+                        <input type="text" id="deletion-confirmation"
+                            name="confirmation" autocomplete="off"
+                            data-deletion-confirmation>
+                    </div>
+
+                    <div class="dialog-actions">
+                        <button type="submit" class="button button--secondary"
+                            value="cancel">Cancel</button>
+                        <button type="button" class="button button--danger"
+                            data-confirm-account-deletion disabled>
+                            Submit deletion request
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+            <div class="alert alert--error" data-account-action-error
+                role="alert" hidden>
+                <p data-account-action-error-message></p>
+            </div>
+
+            <div class="alert alert--success" data-account-action-success
+                role="status" hidden>
+                <p data-account-action-success-message></p>
+            </div>
+        </main>
+
+       <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

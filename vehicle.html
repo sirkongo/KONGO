@@ -1,0 +1,1048 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1830">
+
+    <title>Vehicle Details | SIR KONG RIDES</title>
+
+    <meta
+        name="description"
+        content="View vehicle details and rental information from SIR KONG RIDES."
+    >
+
+    <meta name="robots" content="noindex, follow">
+
+    <!-- CORE CSS -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/utilities.css">
+
+    <!-- LAYOUT CSS -->
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+    <!-- COMPONENT CSS -->
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/badges.css">
+    <link rel="stylesheet" href="assets/css/components/alerts.css">
+    <link rel="stylesheet" href="assets/css/components/loaders.css">
+    <link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="assets/css/pages/vehicle.css">
+
+    <!-- RESPONSIVE CSS -->
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="vehicle">
+
+    <!-- PUBLIC HEADER -->
+    <header class="site-header" data-component="public-header">
+
+        <div class="header-container">
+
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES homepage">
+                <img
+                    src="assets/images/logo/logo.png"
+                    alt="SIR KONG RIDES"
+                    class="brand-logo"
+                >
+                <span class="brand-name">SIR KONG RIDES</span>
+            </a>
+
+            <button
+                class="mobile-menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                data-action="toggle-navigation"
+            >
+                <span class="menu-icon" aria-hidden="true"></span>
+            </button>
+
+            <nav
+                class="primary-navigation"
+                id="primary-navigation"
+                aria-label="Main navigation"
+            >
+                <ul class="navigation-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="fleet.html" aria-current="page">Our Fleet</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a class="button button-text" href="login.html">Login</a>
+                <a class="button button-outline" href="register.html">Register</a>
+                <a class="button button-primary" href="booking.html">Book Now</a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- BREADCRUMB -->
+        <section class="vehicle-breadcrumb-section">
+
+            <div class="container">
+
+                <nav class="breadcrumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="fleet.html">Our Fleet</a></li>
+                        <li aria-current="page">Vehicle Details</li>
+                    </ol>
+                </nav>
+
+            </div>
+
+        </section>
+
+
+        <!-- VEHICLE LOADING STATE -->
+        <section
+            class="vehicle-loading-state"
+            id="vehicle-loading"
+            data-state="loading"
+            aria-live="polite"
+        >
+
+            <div class="container">
+
+                <p>Loading vehicle details...</p>
+
+                <div class="vehicle-detail-skeleton" aria-hidden="true"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INVALID VEHICLE IDENTIFIER -->
+        <section
+            class="vehicle-state vehicle-invalid-state"
+            id="vehicle-invalid-id"
+            data-state="invalid-id"
+            role="alert"
+            hidden
+        >
+
+            <div class="container">
+
+                <h1>Invalid Vehicle Request</h1>
+
+                <p>
+                    A valid vehicle identifier is required to display
+                    vehicle information.
+                </p>
+
+                <a class="button button-primary" href="fleet.html">
+                    Return to Fleet
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- VEHICLE NOT FOUND -->
+        <section
+            class="vehicle-state vehicle-not-found-state"
+            id="vehicle-not-found"
+            data-state="not-found"
+            role="alert"
+            hidden
+        >
+
+            <div class="container">
+
+                <h1>Vehicle Not Found</h1>
+
+                <p>
+                    The requested vehicle could not be found.
+                    It may no longer be listed.
+                </p>
+
+                <a class="button button-primary" href="fleet.html">
+                    Browse Other Vehicles
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- VEHICLE UNAVAILABLE -->
+        <section
+            class="vehicle-state vehicle-unavailable-state"
+            id="vehicle-unavailable"
+            data-state="unavailable"
+            role="status"
+            hidden
+        >
+
+            <div class="container">
+
+                <h1>Vehicle Currently Unavailable</h1>
+
+                <p>
+                    This vehicle is not currently available for the
+                    requested rental selection.
+                </p>
+
+                <a class="button button-outline" href="fleet.html">
+                    Explore Other Vehicles
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- VEHICLE ERROR -->
+        <section
+            class="vehicle-state vehicle-error-state"
+            id="vehicle-error"
+            data-state="error"
+            role="alert"
+            hidden
+        >
+
+            <div class="container">
+
+                <h1>Unable to Load Vehicle</h1>
+
+                <p>
+                    Vehicle information could not be retrieved.
+                    Please try again.
+                </p>
+
+                <button
+                    type="button"
+                    class="button button-primary"
+                    data-action="retry-vehicle"
+                >
+                    Try Again
+                </button>
+
+                <a class="button button-outline" href="fleet.html">
+                    Return to Fleet
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- VEHICLE DETAILS -->
+        <div
+            class="vehicle-details-page"
+            id="vehicle-details-content"
+            data-content="vehicle-details"
+            hidden
+        >
+
+            <!-- VEHICLE GALLERY -->
+            <section
+                class="vehicle-gallery-section"
+                aria-label="Vehicle photographs"
+            >
+
+                <div class="container">
+
+                    <div class="vehicle-gallery-header">
+
+                        <a
+                            href="fleet.html"
+                            class="back-link"
+                        >
+                            <span aria-hidden="true">←</span>
+                            Back to Fleet
+                        </a>
+
+                        <div class="vehicle-gallery-actions">
+
+                            <button
+                                type="button"
+                                class="icon-button"
+                                aria-label="Add vehicle to wishlist"
+                                data-action="toggle-wishlist"
+                                data-vehicle-id=""
+                            >
+                                <span aria-hidden="true">♡</span>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="icon-button"
+                                aria-label="Share vehicle"
+                                data-action="share-vehicle"
+                            >
+                                <span aria-hidden="true">↗</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="vehicle-gallery" data-component="vehicle-gallery">
+
+                        <div class="vehicle-gallery-main">
+
+                            <button
+                                type="button"
+                                class="gallery-image-button"
+                                aria-label="Enlarge main vehicle photograph"
+                                data-action="open-gallery-image"
+                                data-image-index="0"
+                            >
+
+                                <img
+                                    id="vehicle-main-image"
+                                    data-field="main-image"
+                                    src=""
+                                    alt="Vehicle photograph"
+                                >
+
+                            </button>
+
+                            <span
+                                class="gallery-image-count"
+                                data-content="gallery-position"
+                                aria-live="polite"
+                            ></span>
+
+                        </div>
+
+
+                        <div
+                            class="vehicle-gallery-thumbnails"
+                            id="vehicle-gallery-thumbnails"
+                            data-content="gallery-thumbnails"
+                            aria-label="Additional vehicle photographs"
+                        >
+                            <!-- Additional images are rendered from the vehicle API record. -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MAIN VEHICLE INFORMATION -->
+            <section class="vehicle-information-section section-spacing">
+
+                <div class="container">
+
+                    <div class="vehicle-details-layout">
+
+                        <div class="vehicle-primary-information">
+
+                            <!-- VEHICLE TITLE -->
+                            <div class="vehicle-heading">
+
+                                <div class="vehicle-heading-main">
+
+                                    <p
+                                        class="vehicle-category"
+                                        data-field="category"
+                                    ></p>
+
+                                    <h1 data-field="vehicle-name"></h1>
+
+                                    <p
+                                        class="vehicle-subtitle"
+                                        data-field="vehicle-brand-model"
+                                    ></p>
+
+                                </div>
+
+                                <div
+                                    class="vehicle-availability"
+                                    data-field="availability"
+                                    aria-live="polite"
+                                ></div>
+
+                            </div>
+
+
+                            <!-- VEHICLE RATING -->
+                            <div
+                                class="vehicle-rating"
+                                data-section="rating"
+                                hidden
+                            >
+                                <span data-field="rating-value"></span>
+                                <span data-field="review-count"></span>
+                            </div>
+
+
+                            <!-- VEHICLE PRICE -->
+                            <!--
+                                The existing price fields are reused by the
+                                mobile floating booking bar. No duplicate
+                                price data fields are introduced.
+                            -->
+                            <div class="vehicle-price-summary vehicle-mobile-booking-bar">
+
+                                <div class="mobile-booking-price">
+
+                                    <p class="price-label">Rental Rate</p>
+
+                                    <p class="vehicle-price">
+                                        <span data-field="daily-price"></span>
+                                        <span data-field="price-unit"></span>
+                                    </p>
+
+                                </div>
+
+                                <div
+                                    class="additional-rates"
+                                    data-content="additional-rates"
+                                >
+                                    <!-- Weekly/monthly rates only when configured. -->
+                                </div>
+
+                                <a
+                                    class="mobile-book-now-button"
+                                    href="booking.html"
+                                    data-action="continue-booking"
+                                >
+                                    Book Now
+                                </a>
+
+                            </div>
+
+
+                            <!-- SPECIFICATIONS -->
+                            <section
+                                class="vehicle-specifications-section"
+                                aria-labelledby="vehicle-specifications-heading"
+                            >
+
+                                <h2 id="vehicle-specifications-heading">
+                                    Vehicle Specifications
+                                </h2>
+
+                                <dl
+                                    class="vehicle-specifications-grid"
+                                    data-content="vehicle-specifications"
+                                >
+
+                                    <div class="specification-item">
+                                        <dt>Passengers</dt>
+                                        <dd data-field="passenger-capacity"></dd>
+                                    </div>
+
+                                    <div class="specification-item">
+                                        <dt>Doors</dt>
+                                        <dd data-field="door-count"></dd>
+                                    </div>
+
+                                    <div class="specification-item">
+                                        <dt>Transmission</dt>
+                                        <dd data-field="transmission"></dd>
+                                    </div>
+
+                                    <div class="specification-item">
+                                        <dt>Fuel Type</dt>
+                                        <dd data-field="fuel-type"></dd>
+                                    </div>
+
+                                    <div class="specification-item">
+                                        <dt>Air Conditioning</dt>
+                                        <dd data-field="air-conditioning"></dd>
+                                    </div>
+
+                                    <div class="specification-item">
+                                        <dt>Luggage Capacity</dt>
+                                        <dd data-field="luggage-capacity"></dd>
+                                    </div>
+
+                                    <div class="specification-item">
+                                        <dt>Engine</dt>
+                                        <dd data-field="engine-details"></dd>
+                                    </div>
+
+                                    <div class="specification-item">
+                                        <dt>Drive Type</dt>
+                                        <dd data-field="drive-type"></dd>
+                                    </div>
+
+                                </dl>
+
+                            </section>
+
+
+                            <!-- DESCRIPTION -->
+                            <section
+                                class="vehicle-description-section"
+                                aria-labelledby="vehicle-description-heading"
+                            >
+
+                                <h2 id="vehicle-description-heading">
+                                    About This Vehicle
+                                </h2>
+
+                                <div data-content="vehicle-description"></div>
+
+                            </section>
+
+
+                            <!-- FEATURES -->
+                            <section
+                                class="vehicle-features-section"
+                                aria-labelledby="vehicle-features-heading"
+                            >
+
+                                <h2 id="vehicle-features-heading">
+                                    Included Features
+                                </h2>
+
+                                <ul
+                                    class="vehicle-features-list"
+                                    data-content="vehicle-features"
+                                >
+                                    <!-- Only supplied vehicle features appear here. -->
+                                </ul>
+
+                            </section>
+
+
+                            <!-- RENTAL CONDITIONS -->
+                            <section
+                                class="vehicle-conditions-section"
+                                aria-labelledby="vehicle-conditions-heading"
+                            >
+
+                                <h2 id="vehicle-conditions-heading">
+                                    Rental Conditions
+                                </h2>
+
+                                <dl
+                                    class="vehicle-conditions-list"
+                                    data-content="rental-conditions"
+                                >
+
+                                    <div>
+                                        <dt>Minimum Rental Duration</dt>
+                                        <dd data-field="minimum-duration"></dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Mileage Policy</dt>
+                                        <dd data-field="mileage-policy"></dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Fuel Policy</dt>
+                                        <dd data-field="fuel-policy"></dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Security Deposit</dt>
+                                        <dd data-field="security-deposit"></dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Driver Requirements</dt>
+                                        <dd data-field="driver-requirements"></dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Pickup and Return</dt>
+                                        <dd data-field="pickup-return-policy"></dd>
+                                    </div>
+
+                                    <div>
+                                        <dt>Cancellation Policy</dt>
+                                        <dd data-field="cancellation-policy"></dd>
+                                    </div>
+
+                                </dl>
+
+                            </section>
+
+                        </div>
+
+
+                        <!-- BOOKING WIDGET -->
+                        <aside
+                            class="vehicle-booking-panel"
+                            aria-labelledby="vehicle-booking-heading"
+                        >
+
+                            <div class="booking-panel-card">
+
+                                <h2 id="vehicle-booking-heading">
+                                    Book This Vehicle
+                                </h2>
+
+                                <p class="booking-panel-description">
+                                    Choose your rental details to check
+                                    availability and view an estimate.
+                                </p>
+
+
+                                <form
+                                    id="vehicle-booking-form"
+                                    data-form="vehicle-booking"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="vehicleId"
+                                        data-field="vehicle-id"
+                                    >
+
+
+                                    <div class="form-field">
+
+                                        <label for="vehicle-pickup-location">
+                                            Pickup Location
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="vehicle-pickup-location"
+                                            name="pickupLocation"
+                                            placeholder="Choose pickup location"
+                                            data-field="pickup-location"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="vehicle-return-location">
+                                            Return Location
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="vehicle-return-location"
+                                            name="returnLocation"
+                                            placeholder="Choose return location"
+                                            data-field="return-location"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="vehicle-pickup-date">
+                                            Pickup Date
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            id="vehicle-pickup-date"
+                                            name="pickupDate"
+                                            data-field="pickup-date"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="vehicle-pickup-time">
+                                            Pickup Time
+                                        </label>
+
+                                        <input
+                                            type="time"
+                                            id="vehicle-pickup-time"
+                                            name="pickupTime"
+                                            data-field="pickup-time"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="vehicle-return-date">
+                                            Return Date
+                                        </label>
+
+                                        <input
+                                            type="date"
+                                            id="vehicle-return-date"
+                                            name="returnDate"
+                                            data-field="return-date"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="vehicle-return-time">
+                                            Return Time
+                                        </label>
+
+                                        <input
+                                            type="time"
+                                            id="vehicle-return-time"
+                                            name="returnTime"
+                                            data-field="return-time"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="vehicle-rental-type">
+                                            Rental Type
+                                        </label>
+
+                                        <select
+                                            id="vehicle-rental-type"
+                                            name="rentalType"
+                                            data-field="rental-type"
+                                        >
+                                            <option value="">
+                                                Select rental type
+                                            </option>
+                                        </select>
+
+                                    </div>
+
+
+                                    <div
+                                        class="form-field"
+                                        data-section="configured-extras"
+                                        hidden
+                                    >
+
+                                        <fieldset>
+                                            <legend>Additional Options</legend>
+
+                                            <div
+                                                data-content="configured-extras"
+                                            >
+                                                <!-- Configured extras only. -->
+                                            </div>
+                                        </fieldset>
+
+                                    </div>
+
+
+                                    <button
+                                        type="submit"
+                                        class="button button-primary button-block"
+                                        data-action="check-vehicle-availability"
+                                    >
+                                        Check Availability
+                                    </button>
+
+
+                                    <p
+                                        class="form-error"
+                                        role="alert"
+                                        aria-live="polite"
+                                        data-content="booking-error"
+                                    ></p>
+
+                                </form>
+
+
+                                <!-- PRICE ESTIMATE -->
+                                <div
+                                    class="booking-estimate"
+                                    data-section="booking-estimate"
+                                    hidden
+                                >
+
+                                    <h3>Rental Estimate</h3>
+
+                                    <dl>
+
+                                        <div>
+                                            <dt>Rental Duration</dt>
+                                            <dd data-field="rental-duration"></dd>
+                                        </div>
+
+                                        <div>
+                                            <dt>Vehicle Rate</dt>
+                                            <dd data-field="estimated-rate"></dd>
+                                        </div>
+
+                                        <div>
+                                            <dt>Additional Fees</dt>
+                                            <dd data-field="estimated-fees"></dd>
+                                        </div>
+
+                                        <div>
+                                            <dt>Estimated Total</dt>
+                                            <dd data-field="estimated-total"></dd>
+                                        </div>
+
+                                    </dl>
+
+                                    <p class="estimate-disclaimer">
+                                        This is an estimate. Final availability
+                                        and pricing must be confirmed by the
+                                        booking system.
+                                    </p>
+
+                                    <a
+                                        class="button button-primary button-block"
+                                        href="booking.html"
+                                        data-action="continue-booking"
+                                    >
+                                        Continue to Booking
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </aside>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SIMILAR VEHICLES -->
+            <section
+                class="similar-vehicles-section section-spacing"
+                aria-labelledby="similar-vehicles-heading"
+                data-section="similar-vehicles"
+                hidden
+            >
+
+                <div class="container">
+
+                    <div class="section-heading">
+
+                        <p class="section-eyebrow">EXPLORE MORE</p>
+
+                        <h2 id="similar-vehicles-heading">
+                            Similar Vehicles
+                        </h2>
+
+                    </div>
+
+                    <div
+                        class="vehicle-grid"
+                        data-content="similar-vehicles"
+                    >
+                        <!-- Real related vehicles only. -->
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- VEHICLE REVIEWS -->
+            <section
+                class="vehicle-reviews-section section-spacing"
+                aria-labelledby="vehicle-reviews-heading"
+                data-section="vehicle-reviews"
+                hidden
+            >
+
+                <div class="container">
+
+                    <h2 id="vehicle-reviews-heading">
+                        Customer Reviews
+                    </h2>
+
+                    <div data-content="vehicle-reviews">
+                        <!-- Genuine review records only. -->
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- VEHICLE FAQ -->
+            <section
+                class="vehicle-faq-section section-spacing"
+                aria-labelledby="vehicle-faq-heading"
+                data-section="vehicle-faq"
+                hidden
+            >
+
+                <div class="container">
+
+                    <h2 id="vehicle-faq-heading">
+                        Vehicle Rental Questions
+                    </h2>
+
+                    <div data-content="vehicle-faq">
+                        <!-- Approved vehicle-specific FAQs only. -->
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- IMAGE GALLERY LIGHTBOX -->
+    <dialog
+        class="vehicle-gallery-dialog"
+        id="vehicle-gallery-dialog"
+        aria-label="Vehicle image gallery"
+    >
+
+        <div class="gallery-dialog-content">
+
+            <button
+                type="button"
+                class="gallery-dialog-close"
+                aria-label="Close image gallery"
+                data-action="close-gallery"
+            >
+                &times;
+            </button>
+
+            <button
+                type="button"
+                class="gallery-previous"
+                aria-label="Previous image"
+                data-action="previous-gallery-image"
+            >
+                Previous
+            </button>
+
+            <img
+                id="vehicle-gallery-dialog-image"
+                src=""
+                alt="Enlarged vehicle photograph"
+            >
+
+            <button
+                type="button"
+                class="gallery-next"
+                aria-label="Next image"
+                data-action="next-gallery-image"
+            >
+                Next
+            </button>
+
+            <p
+                class="gallery-dialog-counter"
+                data-content="gallery-counter"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- PUBLIC FOOTER -->
+    <footer class="site-footer" data-component="public-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="brand">
+                        <img
+                            src="assets/images/logo/logo.png"
+                            alt="SIR KONG RIDES"
+                            class="footer-logo"
+                        >
+
+                        <span class="brand-name">SIR KONG RIDES</span>
+                    </a>
+
+                    <p>
+                        Explore our vehicle collection and discover
+                        available rental options.
+                    </p>
+
+                </div>
+
+                <div class="footer-column">
+                    <h2>Explore</h2>
+
+                    <ul>
+                        <li><a href="fleet.html">Our Fleet</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h2>Company</h2>
+
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h2>Legal</h2>
+
+                    <ul>
+                        <li><a href="terms.html">Terms and Conditions</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span data-content="current-year"></span>
+                    SIR KONG RIDES. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- CENTRALIZED JAVASCRIPT ENTRY POINT -->
+    <script type="module" src="assets/js/app.js"></script>
+
+</body>
+</html>

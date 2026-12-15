@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Choose your rental dates and booking options with SIR KONG RIDES.">
+    <title>Book a Vehicle | SIR KONG RIDES</title>
+
+   <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/booking.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="booking">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">
+                    <span aria-hidden="true">♧</span>
+                    <span class="notification-indicator" data-notification-indicator hidden></span>
+                </a>
+                <button class="avatar-button" type="button" data-profile-menu-trigger
+                    aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link"><span aria-hidden="true">▦</span> Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link"><span aria-hidden="true">▤</span> My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link"><span aria-hidden="true">🚘</span> My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link"><span aria-hidden="true">▣</span> Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link"><span aria-hidden="true">♙</span> My Profile</a>
+                <a href="notifications.html" class="customer-nav-link"><span aria-hidden="true">♧</span> Notifications</a>
+                <a href="support.html" class="customer-nav-link"><span aria-hidden="true">ⓘ</span> Support</a>
+                <a href="settings.html" class="customer-nav-link"><span aria-hidden="true">⚙</span> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main booking-page">
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+                <a href="fleet.html">Fleet</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Book a vehicle</span>
+            </nav>
+
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">RESERVATION</p>
+                    <h1>Book a vehicle</h1>
+                    <p class="page-subtitle">
+                        Select your rental period and available booking options.
+                    </p>
+                </div>
+            </div>
+
+            <div class="booking-layout">
+                <div class="booking-main-column">
+
+                    <section class="booking-panel" aria-labelledby="selected-vehicle-heading">
+                        <div class="booking-panel__heading">
+                            <span class="step-number" aria-hidden="true">1</span>
+                            <div>
+                                <h2 id="selected-vehicle-heading">Selected vehicle</h2>
+                                <p>Confirm the vehicle you want to book.</p>
+                            </div>
+                        </div>
+
+                        <div class="selected-vehicle" data-selected-vehicle aria-live="polite">
+                            <div class="selected-vehicle__image">
+                                <img src="assets/images/illustrations/vehicle-placeholder.png"
+                                    alt="Selected vehicle image" data-selected-vehicle-image>
+                            </div>
+                            <div class="selected-vehicle__details">
+                                <h3 data-selected-vehicle-name>Loading vehicle information...</h3>
+                                <p data-selected-vehicle-category></p>
+                                <p data-selected-vehicle-specifications></p>
+                                <p class="selected-vehicle__price" data-selected-vehicle-price>
+                                    Price will be provided by the booking service.
+                                </p>
+                            </div>
+                            <a href="fleet.html" class="text-link">Change vehicle</a>
+                        </div>
+
+                        <div class="alert alert--warning" data-no-vehicle-state role="status" hidden>
+                            <p>No vehicle has been selected. Browse the fleet to choose a vehicle before continuing.</p>
+                            <a href="fleet.html" class="button button--primary">Browse fleet</a>
+                        </div>
+
+                        <div class="alert alert--error" data-vehicle-error role="alert" hidden>
+                            <p>Vehicle information could not be loaded. Please try again.</p>
+                            <button type="button" class="button button--secondary" data-retry-vehicle>
+                                Retry
+                            </button>
+                        </div>
+                    </section>
+
+                    <form class="booking-form" data-booking-form novalidate>
+                        <section class="booking-panel" aria-labelledby="rental-period-heading">
+                            <div class="booking-panel__heading">
+                                <span class="step-number" aria-hidden="true">2</span>
+                                <div>
+                                    <h2 id="rental-period-heading">Rental period</h2>
+                                    <p>Choose when you want to collect and return the vehicle.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="pickup-date">Pickup date <span aria-hidden="true">*</span></label>
+                                    <input type="date" id="pickup-date" name="pickupDate"
+                                        required data-pickup-date>
+                                    <small class="field-error" data-error-for="pickupDate"></small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="pickup-time">Pickup time <span aria-hidden="true">*</span></label>
+                                    <input type="time" id="pickup-time" name="pickupTime"
+                                        required data-pickup-time>
+                                    <small class="field-error" data-error-for="pickupTime"></small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="return-date">Return date <span aria-hidden="true">*</span></label>
+                                    <input type="date" id="return-date" name="returnDate"
+                                        required data-return-date>
+                                    <small class="field-error" data-error-for="returnDate"></small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="return-time">Return time <span aria-hidden="true">*</span></label>
+                                    <input type="time" id="return-time" name="returnTime"
+                                        required data-return-time>
+                                    <small class="field-error" data-error-for="returnTime"></small>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="booking-panel" aria-labelledby="locations-heading">
+                            <div class="booking-panel__heading">
+                                <span class="step-number" aria-hidden="true">3</span>
+                                <div>
+                                    <h2 id="locations-heading">Pickup and return locations</h2>
+                                    <p>Select from locations supported by the booking service.</p>
+                                </div>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="pickup-location">Pickup location <span aria-hidden="true">*</span></label>
+                                    <select id="pickup-location" name="pickupLocation"
+                                        required data-pickup-location>
+                                        <option value="">Loading supported locations...</option>
+                                    </select>
+                                    <small class="field-error" data-error-for="pickupLocation"></small>
+                                </div>
+
+                                <div class="form-field">
+                                    <label for="return-location">Return location <span aria-hidden="true">*</span></label>
+                                    <select id="return-location" name="returnLocation"
+                                        required data-return-location>
+                                        <option value="">Loading supported locations...</option>
+                                    </select>
+                                    <small class="field-error" data-error-for="returnLocation"></small>
+                                </div>
+                            </div>
+
+                            <div class="alert alert--info" data-location-unavailable hidden>
+                                <p>Location options are currently unavailable. Please try again later.</p>
+                            </div>
+                        </section>
+
+                        <section class="booking-panel" aria-labelledby="options-heading">
+                            <div class="booking-panel__heading">
+                                <span class="step-number" aria-hidden="true">4</span>
+                                <div>
+                                    <h2 id="options-heading">Additional options</h2>
+                                    <p>Choose only options currently supported for this vehicle.</p>
+                                </div>
+                            </div>
+
+                            <div class="booking-options" data-booking-options>
+                                <p class="form-help">
+                                    Available options will appear here if the booking service provides them.
+                                </p>
+                            </div>
+                        </section>
+
+                        <div class="alert alert--error" data-booking-form-error role="alert" hidden>
+                            <p data-booking-form-error-message>
+                                We couldn't validate your booking details. Please review the information and try again.
+                            </p>
+                        </div>
+
+                        <div class="alert alert--success" data-booking-form-notice role="status" hidden>
+                            <p data-booking-form-notice-message></p>
+                        </div>
+
+                        <div class="booking-form__actions">
+                            <a href="fleet.html" class="button button--secondary">Back to fleet</a>
+                            <button type="submit" class="button button--primary"
+                                data-continue-to-checkout disabled>
+                                Check availability and continue
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="booking-sidebar" aria-labelledby="booking-summary-heading">
+                    <section class="booking-panel booking-summary">
+                        <h2 id="booking-summary-heading">Booking summary</h2>
+
+                        <div class="booking-summary__vehicle">
+                            <span>Vehicle</span>
+                            <strong data-summary-vehicle>Not selected</strong>
+                        </div>
+
+                        <div class="booking-summary__dates">
+                            <div>
+                                <span>Pickup</span>
+                                <strong data-summary-pickup>Not selected</strong>
+                            </div>
+                            <div>
+                                <span>Return</span>
+                                <strong data-summary-return>Not selected</strong>
+                            </div>
+                        </div>
+
+                        <div class="booking-summary__estimate">
+                            <span>Estimated price</span>
+                            <strong data-booking-estimate>Not available</strong>
+                        </div>
+
+                        <p class="booking-summary__disclaimer">
+                            This is an estimate only. The final price and vehicle availability
+                            must be confirmed by the server before a booking can proceed.
+                        </p>
+
+                        <div class="booking-summary__availability" data-availability-status
+                            aria-live="polite">
+                            Availability has not yet been checked.
+                        </div>
+                    </section>
+
+                    <section class="booking-panel booking-help">
+                        <h2>Need assistance?</h2>
+                        <p>If you need help with your booking details, visit the support page.</p>
+                        <a href="support.html" class="text-link">Contact support</a>
+                    </section>
+                </aside>
+            </div>
+        </main>
+
+       <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link ">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

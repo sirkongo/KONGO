@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Manage your SIR KONG RIDES customer profile and personal information.">
+    <title>My Profile | SIR KONG RIDES</title>
+
+   <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/profile.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="profile">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">♧</a>
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link is-active" aria-current="page">My Profile</a>
+                <a href="verification.html" class="customer-nav-link">Verification</a>
+                <a href="notifications.html" class="customer-nav-link">Notifications</a>
+                <a href="settings.html" class="customer-nav-link">Settings</a>
+                <a href="support.html" class="customer-nav-link">Support</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main profile-page">
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">ACCOUNT MANAGEMENT</p>
+                    <h1>My Profile</h1>
+                    <p class="page-subtitle">
+                        Review and manage your personal and contact information.
+                    </p>
+                </div>
+            </div>
+
+            <section class="profile-overview" aria-label="Profile overview">
+                <div class="profile-overview__identity">
+                    <div class="profile-avatar">
+                        <img src="assets/images/profiles/default-avatar.png"
+                            alt="Your profile photo" data-profile-photo>
+                    </div>
+                    <div>
+                        <h2 data-profile-full-name>Loading profile...</h2>
+                        <p data-profile-email>—</p>
+                        <span class="status-badge" data-profile-account-status>Loading status</span>
+                    </div>
+                </div>
+
+                <div class="profile-completion">
+                    <div class="profile-completion__heading">
+                        <span>Profile completion</span>
+                        <strong data-profile-completion-value>—</strong>
+                    </div>
+                    <div class="profile-completion__track"
+                        role="progressbar" aria-label="Profile completion"
+                        aria-valuemin="0" aria-valuemax="100"
+                        aria-valuenow="0" data-profile-completion-bar>
+                        <span data-profile-completion-fill></span>
+                    </div>
+                    <p data-profile-completion-note>
+                        Completion is calculated using the fields configured by the account service.
+                    </p>
+                </div>
+            </section>
+
+            <div class="profile-status-grid">
+                <article class="profile-status-card">
+                    <span>Identity verification</span>
+                    <strong data-profile-identity-status>Loading...</strong>
+                    <a href="verification.html">View verification</a>
+                </article>
+
+                <article class="profile-status-card">
+                    <span>Driving licence</span>
+                    <strong data-profile-driving-status>Loading...</strong>
+                    <a href="verification.html">View details</a>
+                </article>
+
+                <article class="profile-status-card">
+                    <span>Account security</span>
+                    <strong data-profile-security-status>—</strong>
+                    <a href="settings.html">Security settings</a>
+                </article>
+            </div>
+
+            <section class="profile-panel" aria-labelledby="personal-information-heading">
+                <div class="profile-panel__heading">
+                    <div>
+                        <h2 id="personal-information-heading">Personal information</h2>
+                        <p>Keep your customer information accurate and up to date.</p>
+                    </div>
+                    <button type="button" class="button button--secondary"
+                        data-edit-profile> Edit profile </button>
+                </div>
+
+                <div class="profile-photo-editor">
+                    <img src="assets/images/profiles/default-avatar.png"
+                        alt="Profile photo preview" data-profile-photo-preview>
+
+                    <div>
+                        <label for="profile-photo-upload">Profile photograph</label>
+                        <input type="file" id="profile-photo-upload" name="profilePhoto"
+                            accept="image/jpeg,image/png,image/webp"
+                            data-profile-photo-input disabled>
+                        <small>Accepted image formats depend on the upload service's validation rules.</small>
+                    </div>
+                </div>
+
+                <form data-profile-form novalidate>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="profile-first-name">First name</label>
+                            <input type="text" id="profile-first-name" name="firstName"
+                                autocomplete="given-name" data-profile-first-name disabled>
+                            <small class="field-error" data-error-for="firstName"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-last-name">Last name</label>
+                            <input type="text" id="profile-last-name" name="lastName"
+                                autocomplete="family-name" data-profile-last-name disabled>
+                            <small class="field-error" data-error-for="lastName"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-email-address">Email address</label>
+                            <input type="email" id="profile-email-address" name="email"
+                                autocomplete="email" data-profile-email-input disabled>
+                            <small class="field-help">Email changes may require additional verification.</small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-phone">Phone number</label>
+                            <input type="tel" id="profile-phone" name="phone"
+                                autocomplete="tel" data-profile-phone disabled>
+                            <small class="field-error" data-error-for="phone"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-date-of-birth">Date of birth</label>
+                            <input type="date" id="profile-date-of-birth" name="dateOfBirth"
+                                autocomplete="bday" data-profile-date-of-birth disabled>
+                            <small class="field-error" data-error-for="dateOfBirth"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="profile-country">Country</label>
+                            <select id="profile-country" name="country"
+                                data-profile-country disabled>
+                                <option value="">Select country</option>
+                            </select>
+                            <small class="field-error" data-error-for="country"></small>
+                        </div>
+                    </div>
+
+                    <div class="profile-form-actions" data-profile-form-actions hidden>
+                        <button type="button" class="button button--secondary"
+                            data-cancel-profile-edit>Cancel</button>
+                        <button type="submit" class="button button--primary"
+                            data-review-profile-changes>Review changes</button>
+                    </div>
+
+                    <div class="alert alert--error" data-profile-error role="alert" hidden>
+                        <p data-profile-error-message>Profile could not be updated.</p>
+                    </div>
+
+                    <div class="alert alert--success" data-profile-success
+                        role="status" hidden>
+                        <p data-profile-success-message></p>
+                    </div>
+                </form>
+            </section>
+
+            <section class="profile-panel" aria-labelledby="contact-information-heading">
+                <h2 id="contact-information-heading">Contact details</h2>
+                <p>Review the contact information returned by your account profile.</p>
+
+                <dl class="profile-contact-details">
+                    <div>
+                        <dt>Email verification</dt>
+                        <dd data-profile-email-verification>—</dd>
+                    </div>
+                    <div>
+                        <dt>Phone verification</dt>
+                        <dd data-profile-phone-verification>—</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section class="profile-panel" aria-labelledby="profile-links-heading">
+                <h2 id="profile-links-heading">Account information and security</h2>
+
+                <a href="verification.html" class="profile-navigation-row">
+                    <span>
+                        <strong>Identity and driving verification</strong>
+                        <small>Review verification requirements and status.</small>
+                    </span>
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <a href="settings.html" class="profile-navigation-row">
+                    <span>
+                        <strong>Account preferences</strong>
+                        <small>Manage communication and account preferences.</small>
+                    </span>
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <a href="settings.html" class="profile-navigation-row">
+                    <span>
+                        <strong>Security settings</strong>
+                        <small>Manage supported security options.</small>
+                    </span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </section>
+
+            <dialog class="profile-review-dialog" data-profile-review-dialog
+                aria-labelledby="profile-review-heading">
+                <form method="dialog">
+                    <h2 id="profile-review-heading">Review profile changes</h2>
+                    <p>Check your changes before submitting them.</p>
+                    <div data-profile-review-content></div>
+                    <div class="dialog-actions">
+                        <button type="submit" class="button button--secondary"
+                            value="cancel">Go back</button>
+                        <button type="button" class="button button--primary"
+                            data-confirm-profile-changes>Confirm and submit</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <div class="content-loading" data-profile-loading role="status">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <p>Loading your profile...</p>
+            </div>
+        </main>
+
+       <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link is active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

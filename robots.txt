@@ -1,0 +1,53 @@
+
+# =========================================================
+# SIR KONG RIDES
+# File: robots.txt
+# Website: https://sirkongrides.com
+# =========================================================
+
+User-agent: *
+
+# Allow public website pages
+Allow: /
+
+# Keep private customer pages out of search crawling
+Disallow: /dashboard.html
+Disallow: /profile.html
+Disallow: /settings.html
+Disallow: /verification.html
+Disallow: /wishlist.html
+Disallow: /notifications.html
+Disallow: /messages.html
+Disallow: /support.html
+
+# Keep authentication pages out of search crawling
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /forgot-password.html
+Disallow: /reset-password.html
+Disallow: /verify-email.html
+
+# Keep booking and payment workflows out of search crawling
+Disallow: /booking.html
+Disallow: /bookings.html
+Disallow: /booking-details.html
+Disallow: /booking-success.html
+Disallow: /checkout.html
+Disallow: /rentals.html
+
+# Prevent crawling of API routes and internal resources
+Disallow: /api/
+Disallow: /admin/
+Disallow: /internal/
+
+# Prevent crawling of return destination query URLs
+Disallow: /*?returnTo=
+
+# Allow search engines to access public website assets
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/images/
+Allow: /assets/icons/
+
+# Sitemap location
+Sitemap: https://sirkongrides.com/sitemap.xml

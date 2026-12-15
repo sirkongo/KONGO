@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="View your SIR KONG RIDES account notifications and updates.">
+    <title>Notifications | SIR KONG RIDES</title>
+
+  <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/notifications.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="notifications">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link">My Profile</a>
+                <a href="notifications.html" class="customer-nav-link is-active" aria-current="page">Notifications</a>
+                <a href="messages.html" class="customer-nav-link">Messages</a>
+                <a href="support.html" class="customer-nav-link">Support</a>
+                <a href="settings.html" class="customer-nav-link">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main notifications-page">
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">ACCOUNT UPDATES</p>
+                    <h1>Notifications</h1>
+                    <p class="page-subtitle">
+                        Stay informed about your bookings, payments and account updates.
+                    </p>
+                </div>
+
+                <div class="notification-heading-actions">
+                    <span class="notification-unread-count" data-unread-count aria-live="polite">
+                        Loading unread count...
+                    </span>
+                    <button type="button" class="button button--secondary"
+                        data-mark-all-notifications-read disabled>
+                        Mark all as read
+                    </button>
+                </div>
+            </div>
+
+            <section class="notification-filters" aria-label="Notification filters">
+                <div class="form-field">
+                    <label for="notification-category-filter">Category</label>
+                    <select id="notification-category-filter"
+                        name="category" data-notification-category-filter>
+                        <option value="">All notifications</option>
+                        <option value="booking">Booking</option>
+                        <option value="payment">Payment</option>
+                        <option value="identity">Identity verification</option>
+                        <option value="driving">Driving verification</option>
+                        <option value="rental">Rental reminders</option>
+                        <option value="promotion">Promotions</option>
+                        <option value="support">Support</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="notification-read-filter">Read status</label>
+                    <select id="notification-read-filter"
+                        name="readStatus" data-notification-read-filter>
+                        <option value="">All</option>
+                        <option value="unread">Unread</option>
+                        <option value="read">Read</option>
+                    </select>
+                </div>
+
+                <button type="button" class="button button--secondary"
+                    data-clear-notification-filters>
+                    Clear filters
+                </button>
+            </section>
+
+            <section class="notification-section" aria-labelledby="notification-list-heading">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="notification-list-heading">Your updates</h2>
+                        <p data-notification-result-count aria-live="polite">
+                            Loading notifications...
+                        </p>
+                    </div>
+                </div>
+
+                <div class="notification-list" data-notification-list
+                    aria-live="polite">
+
+                    <div class="content-loading" data-notification-loading>
+                        <span class="loading-spinner" aria-hidden="true"></span>
+                        <p>Loading your notifications...</p>
+                    </div>
+
+                    <div class="empty-state" data-notification-empty hidden>
+                        <div class="empty-state__icon" aria-hidden="true">♧</div>
+                        <h2>No notifications</h2>
+                        <p>There are no notifications matching your current filters.</p>
+                        <button type="button" class="button button--secondary"
+                            data-clear-notification-filters>
+                            Clear filters
+                        </button>
+                    </div>
+
+                    <div class="alert alert--error" data-notification-error
+                        role="alert" hidden>
+                        <p>Notifications could not be loaded.</p>
+                        <button type="button" class="button button--secondary"
+                            data-retry-notifications>Try again</button>
+                    </div>
+
+                    <!-- Notification items are rendered from the authenticated
+                         customer's backend notification records. -->
+                </div>
+
+                <nav class="pagination" aria-label="Notification pages"
+                    data-notification-pagination hidden>
+                    <button type="button" class="pagination__button"
+                        data-notification-previous disabled>Previous</button>
+                    <span class="pagination__status"
+                        data-notification-page-status aria-live="polite"></span>
+                    <button type="button" class="pagination__button"
+                        data-notification-next disabled>Next</button>
+                </nav>
+            </section>
+
+            <div class="alert alert--success" data-notification-success
+                role="status" aria-live="polite" hidden>
+                <p data-notification-success-message></p>
+            </div>
+        </main>
+
+      <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

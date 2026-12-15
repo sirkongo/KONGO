@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1830">
+
+    <title>Create Account | SIR KONG RIDES</title>
+
+    <meta
+        name="description"
+        content="Create a SIR KONG RIDES customer account."
+    >
+
+    <meta name="robots" content="noindex, nofollow">
+
+  <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/register.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="register">
+
+
+    <main
+        id="main-content"
+        class="auth-page"
+        data-layout="authentication"
+    >
+
+        <div class="auth-background" aria-hidden="true"></div>
+
+        <div class="auth-container">
+
+            <!-- BRAND -->
+            <div class="auth-brand">
+
+                <a href="index.html" aria-label="Return to SIR KONG RIDES homepage">
+
+                    <img
+                        src="assets/images/logo/logo.png"
+                        alt="SIR KONG RIDES"
+                        class="auth-logo"
+                    >
+
+                    <span class="brand-name">SIR KONG RIDES</span>
+
+                </a>
+
+            </div>
+
+
+            <!-- REGISTRATION CARD -->
+            <section class="auth-card register-card">
+
+                <div class="auth-heading">
+
+                    <p class="section-eyebrow">JOIN SIR KONG RIDES</p>
+
+                    <h1>Create Your Account</h1>
+
+                    <p>
+                        Register to access your customer account,
+                        explore vehicles and manage your bookings.
+                    </p>
+
+                </div>
+
+
+                <!-- REGISTRATION ERROR -->
+                <div
+                    class="auth-error-message"
+                    id="register-error"
+                    role="alert"
+                    aria-live="assertive"
+                    hidden
+                >
+                    <p data-content="register-error-message"></p>
+                </div>
+
+
+                <!-- REGISTRATION STATUS -->
+                <div
+                    class="auth-status-message"
+                    id="register-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                >
+                    <p data-content="register-status-message"></p>
+                </div>
+
+
+                <!-- REGISTRATION FORM -->
+                <form
+                    id="register-form"
+                    class="auth-form"
+                    method="post"
+                    data-form="register"
+                    novalidate
+                >
+
+                    <!-- FIRST AND LAST NAME -->
+                    <div class="form-row">
+
+                        <div class="form-field">
+
+                            <label for="register-first-name">
+                                First Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="register-first-name"
+                                name="firstName"
+                                autocomplete="given-name"
+                                maxlength="80"
+                                required
+                                data-field="first-name"
+                            >
+
+                            <span
+                                class="field-error"
+                                data-error-for="firstName"
+                                aria-live="polite"
+                            ></span>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="register-last-name">
+                                Last Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="register-last-name"
+                                name="lastName"
+                                autocomplete="family-name"
+                                maxlength="80"
+                                required
+                                data-field="last-name"
+                            >
+
+                            <span
+                                class="field-error"
+                                data-error-for="lastName"
+                                aria-live="polite"
+                            ></span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="form-field">
+
+                        <label for="register-email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="register-email"
+                            name="email"
+                            autocomplete="email"
+                            inputmode="email"
+                            maxlength="254"
+                            required
+                            data-field="email"
+                        >
+
+                        <span
+                            class="field-error"
+                            data-error-for="email"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+                    <div class="form-field">
+
+                        <label for="register-phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="register-phone"
+                            name="phone"
+                            autocomplete="tel"
+                            maxlength="30"
+                            required
+                            data-field="phone"
+                        >
+
+                        <span
+                            class="field-error"
+                            data-error-for="phone"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- COUNTRY -->
+                    <div class="form-field">
+
+                        <label for="register-country">
+                            Country
+                        </label>
+
+                        <select
+                            id="register-country"
+                            name="country"
+                            autocomplete="country-name"
+                            required
+                            data-field="country"
+                        >
+                            <option value="">
+                                Select your country
+                            </option>
+                        </select>
+
+                        <span
+                            class="field-error"
+                            data-error-for="country"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="form-field password-field">
+
+                        <label for="register-password">
+                            Password
+                        </label>
+
+                        <div class="password-input-wrapper">
+
+                            <input
+                                type="password"
+                                id="register-password"
+                                name="password"
+                                autocomplete="new-password"
+                                required
+                                data-field="password"
+                            >
+
+                            <button
+                                type="button"
+                                class="password-visibility-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                data-action="toggle-password"
+                                data-target="register-password"
+                            >
+                                <span aria-hidden="true">Show</span>
+                            </button>
+
+                        </div>
+
+                        <span
+                            class="field-error"
+                            data-error-for="password"
+                            aria-live="polite"
+                        ></span>
+
+
+                        <!-- PASSWORD REQUIREMENTS MUST MATCH BACKEND POLICY -->
+                        <div
+                            class="password-guidance"
+                            data-content="password-policy"
+                        >
+                            Password requirements will be displayed
+                            according to the backend password policy.
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="form-field password-field">
+
+                        <label for="register-confirm-password">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-input-wrapper">
+
+                            <input
+                                type="password"
+                                id="register-confirm-password"
+                                name="confirmPassword"
+                                autocomplete="new-password"
+                                required
+                                data-field="confirm-password"
+                            >
+
+                            <button
+                                type="button"
+                                class="password-visibility-toggle"
+                                aria-label="Show confirmation password"
+                                aria-pressed="false"
+                                data-action="toggle-password"
+                                data-target="register-confirm-password"
+                            >
+                                <span aria-hidden="true">Show</span>
+                            </button>
+
+                        </div>
+
+                        <span
+                            class="field-error"
+                            data-error-for="confirmPassword"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- TERMS ACCEPTANCE -->
+                    <div class="form-consent">
+
+                        <label for="register-terms-acceptance">
+
+                            <input
+                                type="checkbox"
+                                id="register-terms-acceptance"
+                                name="termsAccepted"
+                                value="true"
+                                required
+                                data-field="terms-acceptance"
+                            >
+
+                            <span>
+                                I have read and agree to the
+                                <a href="terms.html" target="_blank">
+                                    Terms and Conditions
+                                </a>.
+                            </span>
+
+                        </label>
+
+                        <span
+                            class="field-error"
+                            data-error-for="termsAccepted"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- PRIVACY ACCEPTANCE -->
+                    <div class="form-consent">
+
+                        <label for="register-privacy-acceptance">
+
+                            <input
+                                type="checkbox"
+                                id="register-privacy-acceptance"
+                                name="privacyAccepted"
+                                value="true"
+                                required
+                                data-field="privacy-acceptance"
+                            >
+
+                            <span>
+                                I acknowledge the
+                                <a href="privacy.html" target="_blank">
+                                    Privacy Policy
+                                </a>.
+                            </span>
+
+                        </label>
+
+                        <span
+                            class="field-error"
+                            data-error-for="privacyAccepted"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- REGISTRATION SUBMISSION -->
+                    <button
+                        type="submit"
+                        class="button button-primary button-block"
+                        data-action="register"
+                    >
+                        Create Account
+                    </button>
+
+
+                    <div
+                        class="auth-loading-state"
+                        id="register-loading"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    >
+                        Creating your account...
+                    </div>
+
+
+                    <p
+                        class="auth-form-status"
+                        id="register-form-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <!-- OPTIONAL LICENCE NOTICE -->
+                <div class="registration-information">
+
+                    <p>
+                        A driving licence is not required simply to
+                        create a customer account. Driving verification
+                        may be required later for applicable self-drive
+                        bookings.
+                    </p>
+
+                </div>
+
+
+                <!-- LOGIN LINK -->
+                <div class="auth-alternate-action">
+
+                    <p>
+                        Already have an account?
+                        <a href="login.html">Sign In</a>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- AUTH FOOTER -->
+            <footer class="auth-footer">
+
+                <nav aria-label="Legal links">
+                    <a href="terms.html">Terms and Conditions</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+
+                <p>
+                    &copy; <span data-content="current-year"></span>
+                    SIR KONG RIDES. All rights reserved.
+                </p>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

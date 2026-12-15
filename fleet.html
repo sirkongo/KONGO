@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1830">
+
+    <title>Our Fleet | SIR KONG RIDES</title>
+
+    <meta
+        name="description"
+        content="Browse the SIR KONG RIDES vehicle fleet and explore available rental options."
+    >
+
+    <meta name="robots" content="index, follow">
+
+    <!-- CORE CSS -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/utilities.css">
+
+    <!-- LAYOUT CSS -->
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+    <!-- COMPONENT CSS -->
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/badges.css">
+    <link rel="stylesheet" href="assets/css/components/alerts.css">
+    <link rel="stylesheet" href="assets/css/components/loaders.css">
+    <link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+    <!-- PAGE CSS -->
+    <link rel="stylesheet" href="assets/css/pages/fleet.css">
+
+    <!-- RESPONSIVE CSS -->
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="fleet">
+
+    <!-- =====================================================
+         PUBLIC HEADER
+         ===================================================== -->
+
+    <header class="site-header" data-component="public-header">
+
+        <div class="header-container">
+
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES homepage">
+
+                <img
+                    src="assets/images/logo/logo.png"
+                    alt="SIR KONG RIDES"
+                    class="brand-logo"
+                >
+
+                <span class="brand-name">SIR KONG RIDES</span>
+
+            </a>
+
+            <button
+                class="mobile-menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                data-action="toggle-navigation"
+            >
+                <span class="menu-icon" aria-hidden="true"></span>
+            </button>
+
+            <nav
+                class="primary-navigation"
+                id="primary-navigation"
+                aria-label="Main navigation"
+            >
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="fleet.html" aria-current="page">Our Fleet</a>
+                    </li>
+
+                    <li>
+                        <a href="services.html">Services</a>
+                    </li>
+
+                    <li>
+                        <a href="destinations.html">Destinations</a>
+                    </li>
+
+                    <li>
+                        <a href="about.html">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <a class="button button-text" href="login.html">
+                    Login
+                </a>
+
+                <a class="button button-outline" href="register.html">
+                    Register
+                </a>
+
+                <a class="button button-primary" href="booking.html">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main id="main-content">
+
+        <!-- =================================================
+             FLEET HERO
+             ================================================= -->
+
+        <section class="page-hero fleet-page-hero">
+
+            <!-- Hero background image -->
+            <div
+                class="fleet-hero-background"
+                aria-hidden="true"
+            ></div>
+
+            <!-- Dark overlay -->
+            <div
+                class="fleet-hero-overlay"
+                aria-hidden="true"
+            ></div>
+
+            <div class="container fleet-hero-container">
+
+                <nav class="breadcrumbs" aria-label="Breadcrumb">
+
+                    <ol>
+
+                        <li>
+                            <a href="index.html">Home</a>
+                        </li>
+
+                        <li aria-current="page">
+                            Our Fleet
+                        </li>
+
+                    </ol>
+
+                </nav>
+
+                <div class="page-heading fleet-hero-content">
+
+                    <p class="section-eyebrow">
+                        EXPLORE OUR VEHICLES
+                    </p>
+
+                    <h1>
+                        Discover Our Vehicle Fleet
+                    </h1>
+
+                    <p>
+                        Explore our vehicle collection and find
+                        rental options that match your travel needs.
+                        Browse the available inventory and discover
+                        your next vehicle.
+                    </p>
+
+                    <div class="fleet-hero-actions">
+
+                        <a
+                            href="#fleet-search-form"
+                            class="button button-primary"
+                        >
+                            Explore Vehicles
+                        </a>
+
+                        <a
+                            href="contact.html"
+                            class="button button-outline"
+                        >
+                            Contact Us
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FEATURED CAR BRANDS
+             ================================================= -->
+
+        <section
+            class="fleet-brands-section"
+            aria-labelledby="fleet-brands-heading"
+        >
+
+            <div class="container">
+
+                <div class="fleet-brands-heading">
+
+                    <p class="section-eyebrow">
+                        EXPLORE VEHICLE BRANDS
+                    </p>
+
+                    <h2 id="fleet-brands-heading">
+                        Brands In Our Fleet
+                    </h2>
+
+                    <p>
+                        Explore vehicles from some of the
+                        recognised automotive brands.
+                    </p>
+
+                </div>
+
+                <div class="fleet-brands-grid">
+
+                    <!-- MERCEDES-BENZ -->
+
+                    <div class="fleet-brand-item">
+
+                        <div class="fleet-brand-logo">
+
+                            <img
+                                src="assets/images/logo/benz.jpeg"
+                                alt="Mercedes-Benz logo"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <h3>Mercedes-Benz</h3>
+
+                    </div>
+
+
+                    <!-- TOYOTA -->
+
+                    <div class="fleet-brand-item">
+
+                        <div class="fleet-brand-logo">
+
+                            <img
+                                src="assets/images/logo/toyota.jpeg"
+                                alt="Toyota logo"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <h3>Toyota</h3>
+
+                    </div>
+
+
+                    <!-- BMW -->
+
+                    <div class="fleet-brand-item">
+
+                        <div class="fleet-brand-logo">
+
+                            <img
+                                src="assets/images/logo/bmw.jpeg"
+                                alt="BMW logo"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <h3>BMW</h3>
+
+                    </div>
+
+
+                    <!-- NISSAN -->
+
+                    <div class="fleet-brand-item">
+
+                        <div class="fleet-brand-logo">
+
+                            <img
+                                src="assets/images/logo/nissan.jpeg"
+                                alt="Nissan logo"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <h3>Nissan</h3>
+
+                    </div>
+
+
+                    <!-- HONDA -->
+
+                    <div class="fleet-brand-item">
+
+                        <div class="fleet-brand-logo">
+
+                            <img
+                                src="assets/images/logo/honda.jpeg"
+                                alt="Honda logo"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <h3>Honda</h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FLEET SEARCH AND RESULTS
+             ================================================= -->
+
+        <section class="fleet-section section-spacing">
+
+            <div class="container">
+
+
+                <!-- =============================================
+                     SEARCH PANEL
+                     ============================================= -->
+
+                <div class="fleet-search-panel">
+
+                    <form
+                        id="fleet-search-form"
+                        class="fleet-search-form"
+                        action="fleet.html"
+                        method="get"
+                        role="search"
+                        data-form="fleet-search"
+                    >
+
+                        <div class="form-field">
+
+                            <label for="fleet-search-query">
+                                Search Vehicles
+                            </label>
+
+                            <input
+                                type="search"
+                                id="fleet-search-query"
+                                name="search"
+                                placeholder="Search by vehicle name or brand"
+                                autocomplete="off"
+                                data-field="search-query"
+                            >
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                            data-action="search-fleet"
+                        >
+                            Search
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- =============================================
+                     CATEGORY FILTER CHIPS
+                     ============================================= -->
+
+                <div class="fleet-category-section">
+
+                    <h2 class="visually-hidden">
+                        Vehicle Categories
+                    </h2>
+
+                    <div
+                        class="category-chips"
+                        id="fleet-category-filters"
+                        data-content="vehicle-categories"
+                    >
+
+                        <button
+                            type="button"
+                            class="category-chip is-active"
+                            data-filter-category=""
+                            aria-pressed="true"
+                        >
+                            All Vehicles
+                        </button>
+
+                        <!-- Additional categories come from supported API data. -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     FILTER AND SORT TOOLBAR
+                     ============================================= -->
+
+                <div class="fleet-toolbar">
+
+                    <div class="fleet-toolbar-left">
+
+                        <button
+                            type="button"
+                            class="button button-outline filter-toggle"
+                            aria-expanded="false"
+                            aria-controls="fleet-filters"
+                            data-action="toggle-filters"
+                        >
+
+                            <span aria-hidden="true">☰</span>
+
+                            Filters
+
+                        </button>
+
+                        <p
+                            class="fleet-result-count"
+                            aria-live="polite"
+                            data-content="result-count"
+                        >
+                            Vehicle results will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <div class="fleet-toolbar-right">
+
+                        <div class="form-field sort-field">
+
+                            <label for="fleet-sort">
+                                Sort By
+                            </label>
+
+                            <select
+                                id="fleet-sort"
+                                name="sort"
+                                data-field="sort"
+                            >
+
+                                <option value="">Default</option>
+
+                                <option value="price-ascending">
+                                    Price: Low to High
+                                </option>
+
+                                <option value="price-descending">
+                                    Price: High to Low
+                                </option>
+
+                                <option value="newest">
+                                    Newest
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div
+                            class="fleet-view-toggle"
+                            data-feature="grid-list-view"
+                            hidden
+                        >
+
+                            <button
+                                type="button"
+                                aria-label="Grid view"
+                                aria-pressed="true"
+                                data-action="set-grid-view"
+                            >
+                                Grid
+                            </button>
+
+                            <button
+                                type="button"
+                                aria-label="List view"
+                                aria-pressed="false"
+                                data-action="set-list-view"
+                            >
+                                List
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =============================================
+                     FILTER AND RESULTS LAYOUT
+                     ============================================= -->
+
+                <div class="fleet-content-layout">
+
+
+                    <!-- =========================================
+                         FILTER SIDEBAR
+                         ========================================= -->
+
+                    <aside
+                        class="fleet-filter-panel"
+                        id="fleet-filters"
+                        aria-label="Vehicle filters"
+                    >
+
+                        <div class="filter-panel-header">
+
+                            <h2>Filter Vehicles</h2>
+
+                            <button
+                                type="button"
+                                class="filter-close-button"
+                                aria-label="Close filters"
+                                data-action="close-filters"
+                            >
+                                &times;
+                            </button>
+
+                        </div>
+
+
+                        <form
+                            id="fleet-filter-form"
+                            data-form="fleet-filters"
+                        >
+
+
+                            <!-- CATEGORY -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Vehicle Category</legend>
+
+                                <div
+                                    class="filter-options"
+                                    data-filter-options="category"
+                                >
+                                    <!-- API-supported categories are rendered here. -->
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- BRAND -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Brand</legend>
+
+                                <div
+                                    class="filter-options"
+                                    data-filter-options="brand"
+                                >
+                                    <!-- API-supported brands are rendered here. -->
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- PRICE RANGE -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Price Range</legend>
+
+                                <div class="price-range-fields">
+
+                                    <div class="form-field">
+
+                                        <label for="fleet-min-price">
+                                            Minimum Price
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            id="fleet-min-price"
+                                            name="minPrice"
+                                            min="0"
+                                            step="any"
+                                            data-filter="min-price"
+                                        >
+
+                                    </div>
+
+                                    <div class="form-field">
+
+                                        <label for="fleet-max-price">
+                                            Maximum Price
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            id="fleet-max-price"
+                                            name="maxPrice"
+                                            min="0"
+                                            step="any"
+                                            data-filter="max-price"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- TRANSMISSION -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Transmission</legend>
+
+                                <div
+                                    class="filter-options"
+                                    data-filter-options="transmission"
+                                >
+                                    <!-- Inventory-supported options. -->
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- FUEL -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Fuel Type</legend>
+
+                                <div
+                                    class="filter-options"
+                                    data-filter-options="fuel"
+                                >
+                                    <!-- Inventory-supported options. -->
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- PASSENGER CAPACITY -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Passenger Capacity</legend>
+
+                                <div
+                                    class="filter-options"
+                                    data-filter-options="capacity"
+                                >
+                                    <!-- Supported passenger capacity options. -->
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- AVAILABILITY -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Availability</legend>
+
+                                <div
+                                    class="filter-options"
+                                    data-filter-options="availability"
+                                >
+                                    <!-- Backend-supported availability options. -->
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- RENTAL TYPE -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Rental Type</legend>
+
+                                <div
+                                    class="filter-options"
+                                    data-filter-options="rental-type"
+                                >
+                                    <!-- Supported rental types. -->
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- FEATURES -->
+
+                            <fieldset class="filter-group">
+
+                                <legend>Vehicle Features</legend>
+
+                                <div
+                                    class="filter-options"
+                                    data-filter-options="features"
+                                >
+                                    <!-- Features from actual vehicle records. -->
+                                </div>
+
+                            </fieldset>
+
+
+                            <!-- FILTER ACTIONS -->
+
+                            <div class="filter-actions">
+
+                                <button
+                                    type="submit"
+                                    class="button button-primary button-block"
+                                    data-action="apply-filters"
+                                >
+                                    Apply Filters
+                                </button>
+
+                                <button
+                                    type="reset"
+                                    class="button button-outline button-block"
+                                    data-action="clear-filters"
+                                >
+                                    Clear Filters
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </aside>
+
+
+                    <!-- =========================================
+                         VEHICLE RESULTS
+                         ========================================= -->
+
+                    <div class="fleet-results-area">
+
+
+                        <!-- VEHICLE GRID -->
+
+                        <div
+                            class="vehicle-grid"
+                            id="fleet-vehicle-results"
+                            data-content="fleet-results"
+                            aria-live="polite"
+                            aria-busy="true"
+                        >
+
+                            <div
+                                class="vehicle-skeleton"
+                                aria-hidden="true"
+                            ></div>
+
+                            <div
+                                class="vehicle-skeleton"
+                                aria-hidden="true"
+                            ></div>
+
+                            <div
+                                class="vehicle-skeleton"
+                                aria-hidden="true"
+                            ></div>
+
+                            <div
+                                class="vehicle-skeleton"
+                                aria-hidden="true"
+                            ></div>
+
+                        </div>
+
+
+                        <!-- EMPTY STATE -->
+
+                        <div
+                            class="empty-state"
+                            id="fleet-empty-state"
+                            data-state="empty"
+                            hidden
+                        >
+
+                            <div
+                                class="empty-state-icon"
+                                aria-hidden="true"
+                            >
+                                <span>⌕</span>
+                            </div>
+
+                            <h2>No Vehicles Found</h2>
+
+                            <p>
+                                No vehicles match the current search or
+                                filter selection.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="button button-outline"
+                                data-action="clear-filters"
+                            >
+                                Clear Filters
+                            </button>
+
+                        </div>
+
+
+                        <!-- ERROR STATE -->
+
+                        <div
+                            class="error-state"
+                            id="fleet-error-state"
+                            data-state="error"
+                            role="alert"
+                            hidden
+                        >
+
+                            <h2>Unable to Load Vehicles</h2>
+
+                            <p>
+                                The vehicle inventory could not be retrieved.
+                                Please try again.
+                            </p>
+
+                            <button
+                                type="button"
+                                class="button button-primary"
+                                data-action="retry-fleet"
+                            >
+                                Try Again
+                            </button>
+
+                        </div>
+
+
+                        <!-- PAGINATION -->
+
+                        <nav
+                            class="pagination"
+                            aria-label="Vehicle results pages"
+                            data-component="fleet-pagination"
+                            hidden
+                        >
+
+                            <button
+                                type="button"
+                                class="pagination-button"
+                                data-action="previous-page"
+                                disabled
+                            >
+                                Previous
+                            </button>
+
+                            <div
+                                class="pagination-pages"
+                                data-content="pagination-pages"
+                            ></div>
+
+                            <button
+                                type="button"
+                                class="pagination-button"
+                                data-action="next-page"
+                            >
+                                Next
+                            </button>
+
+                        </nav>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         PUBLIC FOOTER
+         ===================================================== -->
+
+    <footer class="site-footer" data-component="public-footer">
+
+        <div class="container">
+
+            <div class="footer-main">
+
+
+                <!-- FOOTER BRAND -->
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="brand">
+
+                        <img
+                            src="assets/images/logo/logo.png"
+                            alt="SIR KONG RIDES"
+                            class="footer-logo"
+                        >
+
+                        <span class="brand-name">
+                            SIR KONG RIDES
+                        </span>
+
+                    </a>
+
+                    <p>
+                        Explore our vehicle collection and discover
+                        available rental options.
+                    </p>
+
+                </div>
+
+
+                <!-- EXPLORE -->
+
+                <div class="footer-column">
+
+                    <h2>Explore</h2>
+
+                    <ul>
+
+                        <li>
+                            <a href="fleet.html">Our Fleet</a>
+                        </li>
+
+                        <li>
+                            <a href="services.html">Services</a>
+                        </li>
+
+                        <li>
+                            <a href="destinations.html">Destinations</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- COMPANY -->
+
+                <div class="footer-column">
+
+                    <h2>Company</h2>
+
+                    <ul>
+
+                        <li>
+                            <a href="about.html">About Us</a>
+                        </li>
+
+                        <li>
+                            <a href="contact.html">Contact</a>
+                        </li>
+
+                        <li>
+                            <a href="faq.html">FAQs</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- LEGAL -->
+
+                <div class="footer-column">
+
+                    <h2>Legal</h2>
+
+                    <ul>
+
+                        <li>
+                            <a href="terms.html">Terms and Conditions</a>
+                        </li>
+
+                        <li>
+                            <a href="privacy.html">Privacy Policy</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM -->
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy;
+                    <span data-content="current-year"></span>
+                    SIR KONG RIDES. All rights reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         APPLICATION ENTRY POINT
+         ===================================================== -->
+
+    <script type="module" src="assets/js/app.js"></script>
+
+</body>
+</html>

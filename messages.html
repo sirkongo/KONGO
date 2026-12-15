@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="View and reply to your SIR KONG RIDES customer support messages.">
+    <title>Messages | SIR KONG RIDES</title>
+
+   <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/messages.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="messages">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">♧</a>
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link">My Profile</a>
+                <a href="notifications.html" class="customer-nav-link">Notifications</a>
+                <a href="messages.html" class="customer-nav-link is-active" aria-current="page">Messages</a>
+                <a href="support.html" class="customer-nav-link">Support</a>
+                <a href="settings.html" class="customer-nav-link">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main messages-page">
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">CUSTOMER COMMUNICATION</p>
+                    <h1>Messages</h1>
+                    <p class="page-subtitle">
+                        View your support conversations and replies.
+                    </p>
+                </div>
+                <a href="support.html" class="button button--primary">Contact support</a>
+            </div>
+
+            <section class="messages-workspace" aria-label="Messages inbox">
+
+                <aside class="conversation-panel" aria-labelledby="conversation-list-heading">
+                    <div class="conversation-panel__heading">
+                        <h2 id="conversation-list-heading">Conversations</h2>
+                        <span data-conversation-count aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="conversation-search">Search conversations</label>
+                        <input type="search" id="conversation-search"
+                            name="search" placeholder="Search messages..."
+                            data-conversation-search>
+                    </div>
+
+                    <div class="conversation-list" data-conversation-list
+                        aria-live="polite">
+
+                        <div class="content-loading" data-conversation-loading>
+                            <span class="loading-spinner" aria-hidden="true"></span>
+                            <p>Loading conversations...</p>
+                        </div>
+
+                        <div class="empty-state empty-state--compact"
+                            data-conversation-empty hidden>
+                            <h3>No conversations yet</h3>
+                            <p>Your support conversations will appear here.</p>
+                            <a href="support.html" class="text-link">Contact support</a>
+                        </div>
+
+                        <div class="alert alert--error" data-conversation-error
+                            role="alert" hidden>
+                            <p>Conversations could not be loaded.</p>
+                            <button type="button" class="button button--secondary"
+                                data-retry-conversations>Retry</button>
+                        </div>
+
+                        <!-- Conversation rows are populated from authorized
+                             conversation records belonging to the signed-in customer. -->
+                    </div>
+
+                    <nav class="pagination" aria-label="Conversation pages"
+                        data-conversation-pagination hidden>
+                        <button type="button" class="pagination__button"
+                            data-conversation-previous disabled>Previous</button>
+                        <span data-conversation-page-status aria-live="polite"></span>
+                        <button type="button" class="pagination__button"
+                            data-conversation-next disabled>Next</button>
+                    </nav>
+                </aside>
+
+                <section class="conversation-view" aria-labelledby="active-conversation-heading">
+                    <header class="conversation-view__header">
+                        <div>
+                            <h2 id="active-conversation-heading"
+                                data-active-conversation-title>Select a conversation</h2>
+                            <p data-active-conversation-status>
+                                Choose a conversation to view its messages.
+                            </p>
+                        </div>
+                    </header>
+
+                    <div class="conversation-messages" data-conversation-messages
+                        aria-live="polite" aria-relevant="additions text">
+
+                        <div class="empty-state empty-state--compact"
+                            data-no-conversation-selected>
+                            <div class="empty-state__icon" aria-hidden="true">✉</div>
+                            <h3>No conversation selected</h3>
+                            <p>Select a conversation from your inbox to view its messages.</p>
+                        </div>
+
+                        <div class="content-loading" data-message-loading hidden>
+                            <span class="loading-spinner" aria-hidden="true"></span>
+                            <p>Loading messages...</p>
+                        </div>
+
+                        <div class="alert alert--error" data-message-error
+                            role="alert" hidden>
+                            <p>Messages could not be loaded.</p>
+                            <button type="button" class="button button--secondary"
+                                data-retry-messages>Try again</button>
+                        </div>
+
+                        <!-- Authorized conversation messages are rendered here.
+                             Message ownership and sender identity must be verified by the backend. -->
+                    </div>
+
+                    <form class="message-composer" data-message-form hidden>
+                        <div class="form-field">
+                            <label for="message-content">Your message</label>
+                            <textarea id="message-content" name="message"
+                                rows="3" maxlength="5000" required
+                                placeholder="Write your message..."
+                                data-message-content></textarea>
+                            <small class="field-error" data-error-for="message"></small>
+                        </div>
+
+                        <div class="message-composer__attachments">
+                            <label for="message-attachment">Attachment (if supported)</label>
+                            <input type="file" id="message-attachment" name="attachment"
+                                data-message-attachment>
+                            <small>
+                                Only file types and sizes approved by the messaging service may be attached.
+                            </small>
+                        </div>
+
+                        <div class="alert alert--error" data-message-send-error
+                            role="alert" hidden>
+                            <p data-message-send-error-text>Message could not be sent.</p>
+                        </div>
+
+                        <div class="message-composer__actions">
+                            <button type="submit" class="button button--primary"
+                                data-send-message disabled>
+                                Send message
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </section>
+
+            <div class="alert alert--success" data-message-send-success
+                role="status" aria-live="polite" hidden>
+                <p data-message-send-success-text></p>
+            </div>
+        </main>
+
+       <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+   
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

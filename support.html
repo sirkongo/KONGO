@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Get help with your SIR KONG RIDES account, bookings and rentals.">
+    <title>Customer Support | SIR KONG RIDES</title>
+
+   <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/support.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="support">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">♧</a>
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link">My Profile</a>
+                <a href="notifications.html" class="customer-nav-link">Notifications</a>
+                <a href="messages.html" class="customer-nav-link">Messages</a>
+                <a href="support.html" class="customer-nav-link is-active" aria-current="page">Support</a>
+                <a href="settings.html" class="customer-nav-link">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main support-page">
+            <section class="support-hero">
+                <div class="support-hero__content">
+                    <p class="page-eyebrow">CUSTOMER CARE</p>
+                    <h1>How can we help?</h1>
+                    <p>
+                        Find assistance with your account, bookings, payments
+                        and vehicle rental questions.
+                    </p>
+                    <a href="#create-support-ticket" class="button button--primary">
+                        Create a support ticket
+                    </a>
+                </div>
+
+                <div class="support-hero__image">
+                    <img src="assets/images/illustrations/support-illustration.png"
+                        alt="Customer support illustration">
+                </div>
+            </section>
+
+            <section class="support-contact-options" aria-labelledby="support-contact-heading">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="support-contact-heading">Contact options</h2>
+                        <p>Use the contact methods configured by SIR KONG RIDES.</p>
+                    </div>
+                </div>
+
+                <div class="support-contact-grid" data-support-contact-options>
+                    <article class="support-contact-card" data-support-phone-card hidden>
+                        <span class="support-contact-card__icon" aria-hidden="true">☎</span>
+                        <h3>Phone</h3>
+                        <p data-support-phone></p>
+                        <a href="#" data-support-phone-link>Call support</a>
+                    </article>
+
+                    <article class="support-contact-card" data-support-email-card hidden>
+                        <span class="support-contact-card__icon" aria-hidden="true">✉</span>
+                        <h3>Email</h3>
+                        <p data-support-email></p>
+                        <a href="#" data-support-email-link>Email support</a>
+                    </article>
+
+                    <article class="support-contact-card" data-support-whatsapp-card hidden>
+                        <span class="support-contact-card__icon" aria-hidden="true">◉</span>
+                        <h3>WhatsApp</h3>
+                        <p>Contact us through the configured WhatsApp channel.</p>
+                        <a href="#" data-support-whatsapp-link>Open WhatsApp</a>
+                    </article>
+
+                    <article class="support-contact-card" data-support-chat-card hidden>
+                        <span class="support-contact-card__icon" aria-hidden="true">▤</span>
+                        <h3>Live chat</h3>
+                        <p>Use the available live chat service.</p>
+                        <button type="button" class="button button--secondary"
+                            data-start-support-chat>Start a chat</button>
+                    </article>
+
+                    <p class="support-contact-unavailable" data-support-contact-unavailable hidden>
+                        Contact details are not currently configured. You can still submit a support ticket.
+                    </p>
+                </div>
+
+                <p class="support-hours" data-support-hours hidden>
+                    Support hours: <span data-support-hours-value></span>
+                </p>
+            </section>
+
+            <section class="support-faq-links" aria-labelledby="support-faq-heading">
+                <div>
+                    <h2 id="support-faq-heading">Quick help</h2>
+                    <p>Look through approved help information before submitting a request.</p>
+                </div>
+                <a href="faq.html" class="button button--secondary">Browse frequently asked questions</a>
+            </section>
+
+            <section class="support-ticket-panel" id="create-support-ticket"
+                aria-labelledby="create-support-ticket-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="page-eyebrow">SUPPORT REQUEST</p>
+                        <h2 id="create-support-ticket-heading">Create a support ticket</h2>
+                        <p>Send your question to the customer support team.</p>
+                    </div>
+                </div>
+
+                <form data-support-ticket-form novalidate>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="support-subject">Subject <span aria-hidden="true">*</span></label>
+                            <input type="text" id="support-subject" name="subject"
+                                maxlength="150" required data-support-subject>
+                            <small class="field-error" data-error-for="subject"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="support-category">Category <span aria-hidden="true">*</span></label>
+                            <select id="support-category" name="category"
+                                required data-support-category>
+                                <option value="">Loading supported categories...</option>
+                            </select>
+                            <small class="field-error" data-error-for="category"></small>
+                        </div>
+
+                        <div class="form-field form-field--full">
+                            <label for="support-booking-reference">Booking reference (optional)</label>
+                            <input type="text" id="support-booking-reference"
+                                name="bookingReference" maxlength="100"
+                                data-support-booking-reference>
+                            <small class="field-help">
+                                Add a booking reference only if your request concerns a specific booking.
+                            </small>
+                        </div>
+
+                        <div class="form-field form-field--full">
+                            <label for="support-message">Message <span aria-hidden="true">*</span></label>
+                            <textarea id="support-message" name="message"
+                                rows="6" maxlength="5000" required
+                                placeholder="Describe how we can help..."
+                                data-support-message></textarea>
+                            <small class="field-error" data-error-for="message"></small>
+                        </div>
+                    </div>
+
+                    <div class="alert alert--error" data-support-ticket-error
+                        role="alert" hidden>
+                        <p data-support-ticket-error-message>
+                            Your support request could not be submitted.
+                        </p>
+                    </div>
+
+                    <div class="alert alert--success" data-support-ticket-success
+                        role="status" hidden>
+                        <p data-support-ticket-success-message></p>
+                        <strong data-support-ticket-reference></strong>
+                    </div>
+
+                    <button type="submit" class="button button--primary"
+                        data-submit-support-ticket>
+                        Submit support request
+                    </button>
+                </form>
+            </section>
+
+            <section class="support-ticket-history" aria-labelledby="support-ticket-history-heading">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="support-ticket-history-heading">Your support requests</h2>
+                        <p>Review tickets associated with your account.</p>
+                    </div>
+                </div>
+
+                <div class="support-ticket-list" data-support-ticket-list aria-live="polite">
+                    <div class="content-loading" data-support-tickets-loading>
+                        <span class="loading-spinner" aria-hidden="true"></span>
+                        <p>Loading your support requests...</p>
+                    </div>
+
+                    <div class="empty-state empty-state--compact"
+                        data-support-tickets-empty hidden>
+                        <h3>No support requests yet</h3>
+                        <p>Your submitted tickets will appear here.</p>
+                    </div>
+
+                    <div class="alert alert--error" data-support-tickets-error
+                        role="alert" hidden>
+                        <p>Support requests could not be loaded.</p>
+                        <button type="button" class="button button--secondary"
+                            data-retry-support-tickets>Try again</button>
+                    </div>
+
+                    <!-- Ticket records must be restricted to the authenticated customer.
+                         Only the customer-facing ticket details and reply actions belong here. -->
+                </div>
+
+                <nav class="pagination" aria-label="Support ticket pages"
+                    data-support-ticket-pagination hidden>
+                    <button type="button" class="pagination__button"
+                        data-support-ticket-previous disabled>Previous</button>
+                    <span data-support-ticket-page-status aria-live="polite"></span>
+                    <button type="button" class="pagination__button"
+                        data-support-ticket-next disabled>Next</button>
+                </nav>
+            </section>
+        </main>
+
+      <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

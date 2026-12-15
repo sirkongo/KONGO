@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="SIR KONG RIDES connection status and offline assistance.">
+    <title>You're Offline | SIR KONG RIDES</title>
+
+  <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/offline.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="offline">
+    <main class="offline-page">
+        <section class="offline-card" aria-labelledby="offline-heading">
+
+            <a href="index.html" class="offline-brand" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES">
+            </a>
+
+            <div class="offline-illustration" aria-hidden="true">
+                <img src="assets/images/illustrations/offline-illustration.png" alt="">
+            </div>
+
+            <p class="page-eyebrow">CONNECTION STATUS</p>
+            <h1 id="offline-heading">You're currently offline</h1>
+
+            <p class="offline-description">
+                It looks like your device cannot reach SIR KONG RIDES right now.
+                Check your internet connection and try again.
+            </p>
+
+            <div class="offline-status" role="status" aria-live="polite"
+                data-offline-status>
+                <span class="offline-status__indicator" aria-hidden="true"></span>
+                <span data-offline-status-text>Connection unavailable</span>
+            </div>
+
+            <div class="offline-actions">
+                <button type="button" class="button button--primary"
+                    data-offline-retry>
+                    Try again
+                </button>
+                <a href="index.html" class="button button--secondary">
+                    Return to homepage
+                </a>
+            </div>
+
+            <section class="offline-available-content"
+                aria-labelledby="offline-content-heading">
+                <h2 id="offline-content-heading">While you're offline</h2>
+                <p>
+                    You may be able to open public pages that have already
+                    been safely cached on this device.
+                </p>
+
+                <nav class="offline-links" aria-label="Public website links">
+                    <a href="index.html">Home</a>
+                    <a href="fleet.html">Fleet</a>
+                    <a href="about.html">About us</a>
+                    <a href="services.html">Services</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="faq.html">Frequently asked questions</a>
+                </nav>
+            </section>
+
+            <div class="offline-warning">
+                <h2>Important</h2>
+                <p>
+                    Live vehicle availability, booking creation, payment processing,
+                    account updates, verification and support messaging require an
+                    active connection to the relevant services.
+                </p>
+                <p>
+                    No booking or payment is confirmed while offline. Please reconnect
+                    and check the status with the server before assuming an operation
+                    was completed.
+                </p>
+            </div>
+            <footer class="offline-footer">
+                <p>&copy; <span data-current-year></span> SIR KONG RIDES.</p>
+                <p>Customer website</p>
+            </footer>
+        </section>
+    </main>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

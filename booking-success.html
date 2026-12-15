@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="View the verified result of your SIR KONG RIDES booking and payment.">
+    <title>Booking Result | SIR KONG RIDES</title>
+
+  <!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/bookings.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="booking-success">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">♧</a>
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link is-active">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link">My Profile</a>
+                <a href="notifications.html" class="customer-nav-link">Notifications</a>
+                <a href="support.html" class="customer-nav-link">Support</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main booking-result-page">
+
+            <section class="booking-result-card" data-booking-result-card
+                aria-labelledby="booking-result-heading">
+
+                <div class="booking-result-loading" data-result-loading role="status">
+                    <span class="loading-spinner" aria-hidden="true"></span>
+                    <h1 id="booking-result-heading">Checking your booking</h1>
+                    <p>We're verifying the latest booking and payment information.</p>
+                </div>
+
+                <div class="booking-result-state booking-result-state--confirmed"
+                    data-result-confirmed hidden>
+                    <div class="booking-result-icon" aria-hidden="true">✓</div>
+                    <p class="page-eyebrow">VERIFIED BOOKING RESULT</p>
+                    <h1 id="booking-result-heading">Booking confirmed</h1>
+                    <p>Your booking status has been confirmed by the booking service.</p>
+                </div>
+
+                <div class="booking-result-state booking-result-state--pending"
+                    data-result-pending hidden>
+                    <div class="booking-result-icon" aria-hidden="true">◷</div>
+                    <p class="page-eyebrow">BOOKING UPDATE</p>
+                    <h1>Payment or booking pending</h1>
+                    <p>
+                        Your transaction has not yet reached a confirmed state.
+                        Check the status again before taking further action.
+                    </p>
+                    <button type="button" class="button button--secondary"
+                        data-refresh-booking-result>Check status again</button>
+                </div>
+
+                <div class="booking-result-state booking-result-state--failed"
+                    data-result-failed hidden>
+                    <div class="booking-result-icon" aria-hidden="true">!</div>
+                    <p class="page-eyebrow">BOOKING UPDATE</p>
+                    <h1>Booking or payment not completed</h1>
+                    <p data-result-failure-message>
+                        The booking service did not confirm this transaction.
+                        Review your booking or contact support.
+                    </p>
+                </div>
+
+                <div class="alert alert--error" data-result-error role="alert" hidden>
+                    <h2>Unable to verify your booking</h2>
+                    <p>
+                        We couldn't retrieve the latest status. This does not mean
+                        that your payment or booking succeeded or failed.
+                    </p>
+                    <button type="button" class="button button--secondary"
+                        data-refresh-booking-result>Retry verification</button>
+                </div>
+
+                <div class="booking-result-details" data-result-details hidden>
+                    <div class="booking-result-reference">
+                        <span>Booking reference</span>
+                        <strong data-result-reference>—</strong>
+                    </div>
+
+                    <div class="booking-result-statuses">
+                        <div>
+                            <span>Booking status</span>
+                            <strong data-result-booking-status>—</strong>
+                        </div>
+                        <div>
+                            <span>Payment status</span>
+                            <strong data-result-payment-status>—</strong>
+                        </div>
+                    </div>
+
+                    <div class="booking-result-vehicle">
+                        <img
+                            src="assets/images/illustrations/vehicle-placeholder.png"
+                            alt="Booked vehicle"
+                            data-result-vehicle-image
+                        >
+                        <div>
+                            <h2 data-result-vehicle-name>—</h2>
+                            <p data-result-vehicle-category></p>
+                        </div>
+                    </div>
+
+                    <dl class="booking-result-schedule">
+                        <div>
+                            <dt>Pickup</dt>
+                            <dd data-result-pickup>—</dd>
+                        </div>
+                        <div>
+                            <dt>Return</dt>
+                            <dd data-result-return>—</dd>
+                        </div>
+                        <div>
+                            <dt>Pickup location</dt>
+                            <dd data-result-pickup-location>—</dd>
+                        </div>
+                        <div>
+                            <dt>Return location</dt>
+                            <dd data-result-return-location>—</dd>
+                        </div>
+                        <div>
+                            <dt>Payment amount</dt>
+                            <dd data-result-payment-amount>—</dd>
+                        </div>
+                    </dl>
+
+                    <p class="booking-result-message" data-result-next-steps></p>
+                </div>
+
+                <div class="booking-result-actions" data-result-actions hidden>
+                    <a href="booking-details.html" class="button button--primary"
+                        data-result-view-booking hidden>View booking</a>
+
+                    <button type="button" class="button button--secondary"
+                        data-result-download-confirmation hidden disabled>
+                        Download confirmation
+                    </button>
+
+                    <a href="dashboard.html" class="button button--secondary">
+                        Go to dashboard
+                    </a>
+
+                    <a href="fleet.html" class="text-link">
+                        Browse fleet
+                    </a>
+                </div>
+            </section>
+        </main>
+
+       <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

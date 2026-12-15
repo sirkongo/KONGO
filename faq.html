@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1830">
+
+    <title>Frequently Asked Questions | SIR KONG RIDES</title>
+
+    <meta
+        name="description"
+        content="Find answers to approved vehicle rental, booking and customer account questions."
+    >
+
+    <meta name="robots" content="index, follow">
+
+<!-- CORE CSS -->
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/variables.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
+
+<!-- LAYOUT CSS -->
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/navbar.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
+<link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+<!-- COMPONENT CSS -->
+<link rel="stylesheet" href="assets/css/components/buttons.css">
+<link rel="stylesheet" href="assets/css/components/cards.css">
+<link rel="stylesheet" href="assets/css/components/badges.css">
+<link rel="stylesheet" href="assets/css/components/alerts.css">
+<link rel="stylesheet" href="assets/css/components/loaders.css">
+<link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+<!-- PAGE CSS -->
+<link rel="stylesheet" href="assets/css/pages/faq.css">
+
+<!-- RESPONSIVE CSS -->
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="faq">
+
+   
+
+    <!-- PUBLIC HEADER -->
+    <header class="site-header" data-component="public-header">
+        <div class="header-container">
+
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES homepage">
+                <img
+                    src="assets/images/logo/logo.png"
+                    alt="SIR KONG RIDES"
+                    class="brand-logo"
+                >
+                <span class="brand-name">SIR KONG RIDES</span>
+            </a>
+
+            <button
+                class="mobile-menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                data-action="toggle-navigation"
+            >
+                <span class="menu-icon" aria-hidden="true"></span>
+            </button>
+
+            <nav
+                class="primary-navigation"
+                id="primary-navigation"
+                aria-label="Main navigation"
+            >
+                <ul class="navigation-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="fleet.html">Our Fleet</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a class="button button-text" href="login.html">Login</a>
+                <a class="button button-outline" href="register.html">Register</a>
+                <a class="button button-primary" href="booking.html">Book Now</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- FAQ INTRODUCTION -->
+        <section class="page-hero faq-hero">
+            <div class="container">
+
+                <nav class="breadcrumbs" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="index.html">Home</a></li>
+                        <li aria-current="page">FAQs</li>
+                    </ol>
+                </nav>
+
+                <div class="page-heading">
+                    <p class="section-eyebrow">HELP AND INFORMATION</p>
+
+                    <h1>Frequently Asked Questions</h1>
+
+                    <p>
+                        Find answers to common questions using the
+                        information approved by SIR KONG RIDES.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- FAQ SEARCH -->
+        <section class="faq-search-section">
+            <div class="container">
+
+                <form
+                    id="faq-search-form"
+                    class="faq-search-form"
+                    role="search"
+                    data-form="faq-search"
+                >
+
+                    <div class="form-field">
+
+                        <label for="faq-search">
+                            Search Frequently Asked Questions
+                        </label>
+
+                        <input
+                            type="search"
+                            id="faq-search"
+                            name="search"
+                            placeholder="Type a question or keyword"
+                            autocomplete="off"
+                            data-field="faq-search"
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                        data-action="search-faq"
+                    >
+                        Search
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="button button-outline"
+                        data-action="clear-faq-search"
+                    >
+                        Clear
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- FAQ CONTENT -->
+        <section
+            class="faq-content-section section-spacing"
+            aria-labelledby="faq-content-heading"
+        >
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="section-eyebrow">ANSWERS AND GUIDANCE</p>
+
+                    <h2 id="faq-content-heading">
+                        Browse Questions by Topic
+                    </h2>
+                </div>
+
+
+                <!-- FAQ CATEGORY NAVIGATION -->
+                <nav
+                    class="faq-category-navigation"
+                    aria-label="FAQ categories"
+                    data-component="faq-category-navigation"
+                >
+
+                    <ul class="faq-category-list">
+
+                        <li>
+                            <a href="#faq-general">General</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-availability">Availability</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-booking">Booking</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-payment">Payment</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-deposits">Deposits</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-driving">Driving Requirements</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-verification">Verification</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-self-drive">Self-Drive</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-chauffeur">Chauffeur Services</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-cancellation">Cancellation</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-refunds">Refunds</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-collection">Vehicle Collection</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-returns">Vehicle Returns</a>
+                        </li>
+
+                        <li>
+                            <a href="#faq-account">Customer Account</a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+
+                <!-- GENERAL -->
+                <section
+                    class="faq-category"
+                    id="faq-general"
+                    aria-labelledby="faq-general-heading"
+                    data-faq-category="general"
+                >
+
+                    <h2 id="faq-general-heading">General Questions</h2>
+
+                    <div class="faq-list" data-content="faq-general">
+
+                        <!-- Approved FAQ items are inserted here. -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- AVAILABILITY -->
+                <section
+                    class="faq-category"
+                    id="faq-availability"
+                    aria-labelledby="faq-availability-heading"
+                    data-faq-category="availability"
+                >
+
+                    <h2 id="faq-availability-heading">
+                        Vehicle Availability
+                    </h2>
+
+                    <div class="faq-list" data-content="faq-availability">
+                        <!-- Approved availability questions and answers. -->
+                    </div>
+
+                </section>
+
+
+                <!-- BOOKING -->
+                <section
+                    class="faq-category"
+                    id="faq-booking"
+                    aria-labelledby="faq-booking-heading"
+                    data-faq-category="booking"
+                >
+
+                    <h2 id="faq-booking-heading">Booking Questions</h2>
+
+                    <div class="faq-list" data-content="faq-booking">
+                        <!-- Approved booking questions and answers. -->
+                    </div>
+
+                </section>
+
+
+                <!-- PAYMENT -->
+                <section
+                    class="faq-category"
+                    id="faq-payment"
+                    aria-labelledby="faq-payment-heading"
+                    data-faq-category="payment"
+                >
+
+                    <h2 id="faq-payment-heading">Payment Questions</h2>
+
+                    <div class="faq-list" data-content="faq-payment">
+                        <!-- Approved payment questions and answers. -->
+                    </div>
+
+                </section>
+
+
+                <!-- DEPOSITS -->
+                <section
+                    class="faq-category"
+                    id="faq-deposits"
+                    aria-labelledby="faq-deposits-heading"
+                    data-faq-category="deposits"
+                >
+
+                    <h2 id="faq-deposits-heading">Deposit Questions</h2>
+
+                    <div class="faq-list" data-content="faq-deposits">
+                        <!-- Approved deposit policy questions and answers. -->
+                    </div>
+
+                </section>
+
+
+                <!-- DRIVING REQUIREMENTS -->
+                <section
+                    class="faq-category"
+                    id="faq-driving"
+                    aria-labelledby="faq-driving-heading"
+                    data-faq-category="driving"
+                >
+
+                    <h2 id="faq-driving-heading">
+                        Driving Requirements
+                    </h2>
+
+                    <div class="faq-list" data-content="faq-driving">
+                        <!-- Approved driving requirements. -->
+                    </div>
+
+                </section>
+
+
+                <!-- VERIFICATION -->
+                <section
+                    class="faq-category"
+                    id="faq-verification"
+                    aria-labelledby="faq-verification-heading"
+                    data-faq-category="verification"
+                >
+
+                    <h2 id="faq-verification-heading">
+                        Identity and Driver Verification
+                    </h2>
+
+                    <div class="faq-list" data-content="faq-verification">
+                        <!-- Approved verification policy only. -->
+                    </div>
+
+                </section>
+
+
+                <!-- SELF DRIVE -->
+                <section
+                    class="faq-category"
+                    id="faq-self-drive"
+                    aria-labelledby="faq-self-drive-heading"
+                    data-faq-category="self-drive"
+                >
+
+                    <h2 id="faq-self-drive-heading">Self-Drive Rentals</h2>
+
+                    <div class="faq-list" data-content="faq-self-drive">
+                        <!-- Approved self-drive information. -->
+                    </div>
+
+                </section>
+
+
+                <!-- CHAUFFEUR -->
+                <section
+                    class="faq-category"
+                    id="faq-chauffeur"
+                    aria-labelledby="faq-chauffeur-heading"
+                    data-faq-category="chauffeur"
+                >
+
+                    <h2 id="faq-chauffeur-heading">
+                        Chauffeur-Driven Rentals
+                    </h2>
+
+                    <div class="faq-list" data-content="faq-chauffeur">
+                        <!-- Only if chauffeur service is offered. -->
+                    </div>
+
+                </section>
+
+
+                <!-- CANCELLATION -->
+                <section
+                    class="faq-category"
+                    id="faq-cancellation"
+                    aria-labelledby="faq-cancellation-heading"
+                    data-faq-category="cancellation"
+                >
+
+                    <h2 id="faq-cancellation-heading">
+                        Cancellation Questions
+                    </h2>
+
+                    <div class="faq-list" data-content="faq-cancellation">
+                        <!-- Approved cancellation policy. -->
+                    </div>
+
+                </section>
+
+
+                <!-- REFUNDS -->
+                <section
+                    class="faq-category"
+                    id="faq-refunds"
+                    aria-labelledby="faq-refunds-heading"
+                    data-faq-category="refunds"
+                >
+
+                    <h2 id="faq-refunds-heading">Refund Questions</h2>
+
+                    <div class="faq-list" data-content="faq-refunds">
+                        <!-- Approved refund policy. -->
+                    </div>
+
+                </section>
+
+
+                <!-- COLLECTION -->
+                <section
+                    class="faq-category"
+                    id="faq-collection"
+                    aria-labelledby="faq-collection-heading"
+                    data-faq-category="collection"
+                >
+
+                    <h2 id="faq-collection-heading">
+                        Vehicle Collection
+                    </h2>
+
+                    <div class="faq-list" data-content="faq-collection">
+                        <!-- Approved vehicle collection information. -->
+                    </div>
+
+                </section>
+
+
+                <!-- RETURNS -->
+                <section
+                    class="faq-category"
+                    id="faq-returns"
+                    aria-labelledby="faq-returns-heading"
+                    data-faq-category="returns"
+                >
+
+                    <h2 id="faq-returns-heading">Vehicle Returns</h2>
+
+                    <div class="faq-list" data-content="faq-returns">
+                        <!-- Approved vehicle return information. -->
+                    </div>
+
+                </section>
+
+
+                <!-- ACCOUNT -->
+                <section
+                    class="faq-category"
+                    id="faq-account"
+                    aria-labelledby="faq-account-heading"
+                    data-faq-category="account"
+                >
+
+                    <h2 id="faq-account-heading">
+                        Customer Account Questions
+                    </h2>
+
+                    <div class="faq-list" data-content="faq-account">
+                        <!-- Approved account questions and answers. -->
+                    </div>
+
+                </section>
+
+
+                <!-- FAQ ITEM TEMPLATE -->
+                <template id="faq-item-template">
+
+                    <article class="faq-item">
+
+                        <h3 class="faq-question-heading">
+
+                            <button
+                                type="button"
+                                class="faq-question"
+                                aria-expanded="false"
+                                data-action="toggle-faq-answer"
+                            >
+                                <span data-field="faq-question"></span>
+
+                                <span
+                                    class="faq-toggle-icon"
+                                    aria-hidden="true"
+                                ></span>
+                            </button>
+
+                        </h3>
+
+                        <div
+                            class="faq-answer"
+                            data-content="faq-answer"
+                            hidden
+                        >
+                            <!-- Approved answer is rendered as safe content. -->
+                        </div>
+
+                    </article>
+
+                </template>
+
+
+                <!-- NO SEARCH RESULTS -->
+                <div
+                    class="empty-state"
+                    id="faq-no-results"
+                    data-state="empty"
+                    hidden
+                >
+
+                    <h3>No Matching Questions</h3>
+
+                    <p>
+                        No FAQ entries match your search.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="button button-outline"
+                        data-action="clear-faq-search"
+                    >
+                        Clear Search
+                    </button>
+
+                </div>
+
+
+                <!-- FAQ LOAD ERROR -->
+                <div
+                    class="error-state"
+                    id="faq-load-error"
+                    data-state="error"
+                    role="alert"
+                    hidden
+                >
+
+                    <h3>Unable to Load FAQs</h3>
+
+                    <p>
+                        FAQ information could not be retrieved.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="button button-primary"
+                        data-action="retry-faq"
+                    >
+                        Try Again
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SUPPORT CTA -->
+        <section class="faq-support-section section-spacing">
+            <div class="container">
+
+                <div class="faq-support-card">
+
+                    <p class="section-eyebrow">STILL NEED HELP?</p>
+
+                    <h2>Contact Our Support Team</h2>
+
+                    <p>
+                        If the information you need is not available
+                        here, use the official support contact options.
+                    </p>
+
+                    <div class="cta-actions">
+
+                        <a class="button button-primary" href="contact.html">
+                            Contact Us
+                        </a>
+
+                        <a class="button button-outline" href="support.html">
+                            Customer Support
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- PUBLIC FOOTER -->
+    <footer class="site-footer" data-component="public-footer">
+        <div class="container">
+
+            <div class="footer-main">
+
+                <div class="footer-brand">
+                    <a href="index.html" class="brand">
+                        <img
+                            src="assets/images/logo/logo.png"
+                            alt="SIR KONG RIDES"
+                            class="footer-logo"
+                        >
+                        <span class="brand-name">SIR KONG RIDES</span>
+                    </a>
+
+                    <p>
+                        Explore our vehicle collection and discover
+                        available rental options.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="fleet.html">Our Fleet</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h2>Company</h2>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="faq.html" aria-current="page">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h2>Legal</h2>
+                    <ul>
+                        <li><a href="terms.html">Terms and Conditions</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span data-content="current-year"></span>
+                    SIR KONG RIDES.All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script type="module" src="assets/js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Manage identity and driving verification for your SIR KONG RIDES account.">
+    <title>Verification Centre | SIR KONG RIDES</title>
+
+    <!-- CORE CSS -->
+ <link rel="stylesheet" href="assets/css/reset.css">
+ <link rel="stylesheet" href="assets/css/variables.css">
+ <link rel="stylesheet" href="assets/css/typography.css">
+ <link rel="stylesheet" href="assets/css/base.css">
+ <link rel="stylesheet" href="assets/css/utilities.css">
+ 
+ <!-- LAYOUT CSS -->
+ <link rel="stylesheet" href="assets/css/layout.css">
+ <link rel="stylesheet" href="assets/css/header.css">
+ <link rel="stylesheet" href="assets/css/navbar.css">
+ <link rel="stylesheet" href="assets/css/sidebar.css">
+ <link rel="stylesheet" href="assets/css/bottom-navigation.css">
+ 
+ <!-- COMPONENT CSS -->
+ <link rel="stylesheet" href="assets/css/components/buttons.css">
+ <link rel="stylesheet" href="assets/css/components/cards.css">
+ <link rel="stylesheet" href="assets/css/components/badges.css">
+ <link rel="stylesheet" href="assets/css/components/alerts.css">
+ <link rel="stylesheet" href="assets/css/components/loaders.css">
+ <link rel="stylesheet" href="assets/css/components/empty-states.css">
+ 
+ <!-- PAGE CSS -->
+ <link rel="stylesheet" href="assets/css/pages/verification.css">
+ 
+ <!-- RESPONSIVE CSS -->
+ <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="verification">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">♧</a>
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="profile.html" class="customer-nav-link">My Profile</a>
+                <a href="verification.html" class="customer-nav-link is-active" aria-current="page">Verification</a>
+                <a href="notifications.html" class="customer-nav-link">Notifications</a>
+                <a href="support.html" class="customer-nav-link">Support</a>
+                <a href="settings.html" class="customer-nav-link">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main verification-page">
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">ACCOUNT REQUIREMENTS</p>
+                    <h1>Verification Centre</h1>
+                    <p class="page-subtitle">
+                        Review your verification status and complete any requirements that apply to your account.
+                    </p>
+                </div>
+            </div>
+
+            <div class="verification-overview" aria-live="polite">
+                <div>
+                    <span>Overall verification status</span>
+                    <strong data-overall-verification-status>Loading...</strong>
+                </div>
+                <div>
+                    <span>Last updated</span>
+                    <strong data-verification-last-updated>—</strong>
+                </div>
+            </div>
+
+            <div class="alert alert--info">
+                <p>
+                    Verification requirements depend on the company's configured policies
+                    and the type of rental. A driving licence is not a general account
+                    registration requirement, but may be required for self-drive rentals.
+                </p>
+            </div>
+
+            <section class="verification-card" aria-labelledby="identity-verification-heading">
+                <div class="verification-card__heading">
+                    <div>
+                        <p class="page-eyebrow">IDENTITY</p>
+                        <h2 id="identity-verification-heading">Identity verification</h2>
+                        <p>Review the identity requirements configured for your account.</p>
+                    </div>
+                    <span class="status-badge" data-identity-status>Loading status</span>
+                </div>
+
+                <div class="verification-card__content">
+                    <dl class="verification-details">
+                        <div>
+                            <dt>Verification status</dt>
+                            <dd data-identity-status-detail>—</dd>
+                        </div>
+                        <div>
+                            <dt>Submitted date</dt>
+                            <dd data-identity-submitted-date>—</dd>
+                        </div>
+                        <div>
+                            <dt>Review information</dt>
+                            <dd data-identity-review-message>—</dd>
+                        </div>
+                    </dl>
+
+                    <form data-identity-verification-form novalidate>
+                        <fieldset>
+                            <legend>Identity document requirements</legend>
+
+                            <div class="form-field">
+                                <label for="identity-document-type">Document type</label>
+                                <select id="identity-document-type" name="documentType"
+                                    data-identity-document-type>
+                                    <option value="">Loading approved document types...</option>
+                                </select>
+                                <small class="field-error" data-error-for="documentType"></small>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="identity-document-number">Document number</label>
+                                <input type="text" id="identity-document-number"
+                                    name="documentNumber" autocomplete="off"
+                                    data-identity-document-number>
+                                <small class="field-error" data-error-for="documentNumber"></small>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="identity-document-file">Document file</label>
+                                <input type="file" id="identity-document-file"
+                                    name="identityDocument"
+                                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                                    data-identity-document-file>
+                                <small class="field-help">
+                                    Upload only a document type and file format accepted by the verification service.
+                                </small>
+                                <small class="field-error" data-error-for="identityDocument"></small>
+                            </div>
+                        </fieldset>
+
+                        <div class="document-upload-progress" data-identity-upload-progress
+                            role="status" aria-live="polite" hidden>
+                            <span class="loading-spinner" aria-hidden="true"></span>
+                            <span data-identity-upload-progress-message>Uploading securely...</span>
+                        </div>
+
+                        <div class="alert alert--error" data-identity-error role="alert" hidden>
+                            <p data-identity-error-message>Identity verification could not be submitted.</p>
+                        </div>
+
+                        <div class="alert alert--success" data-identity-success role="status" hidden>
+                            <p data-identity-success-message></p>
+                        </div>
+
+                        <button type="submit" class="button button--primary"
+                            data-submit-identity-verification disabled>
+                            Submit identity documents
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="verification-card" aria-labelledby="driving-verification-heading">
+                <div class="verification-card__heading">
+                    <div>
+                        <p class="page-eyebrow">DRIVING ELIGIBILITY</p>
+                        <h2 id="driving-verification-heading">Driving licence verification</h2>
+                        <p>Required only where the selected rental type or company policy requires it.</p>
+                    </div>
+                    <span class="status-badge" data-driving-status>Loading status</span>
+                </div>
+
+                <div class="verification-card__content">
+                    <div class="alert alert--info" data-driving-requirement-note>
+                        <p>
+                            A driving licence is optional for ordinary account creation.
+                            Self-drive bookings may require an approved driving licence.
+                        </p>
+                    </div>
+
+                    <dl class="verification-details">
+                        <div>
+                            <dt>Verification status</dt>
+                            <dd data-driving-status-detail>—</dd>
+                        </div>
+                        <div>
+                            <dt>Submitted date</dt>
+                            <dd data-driving-submitted-date>—</dd>
+                        </div>
+                        <div>
+                            <dt>Review information</dt>
+                            <dd data-driving-review-message>—</dd>
+                        </div>
+                    </dl>
+
+                    <form data-driving-verification-form novalidate>
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="licence-number">Driving licence number</label>
+                                <input type="text" id="licence-number" name="licenceNumber"
+                                    autocomplete="off" data-licence-number>
+                                <small class="field-error" data-error-for="licenceNumber"></small>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="licence-expiry">Expiry date</label>
+                                <input type="date" id="licence-expiry" name="expiryDate"
+                                    data-licence-expiry>
+                                <small class="field-error" data-error-for="expiryDate"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="licence-document-file">Driving licence document</label>
+                            <input type="file" id="licence-document-file" name="licenceDocument"
+                                accept="image/jpeg,image/png,image/webp,application/pdf"
+                                data-licence-document-file>
+                            <small class="field-help">
+                                Upload only through the private verification service.
+                            </small>
+                            <small class="field-error" data-error-for="licenceDocument"></small>
+                        </div>
+
+                        <div class="document-upload-progress" data-driving-upload-progress
+                            role="status" aria-live="polite" hidden>
+                            <span class="loading-spinner" aria-hidden="true"></span>
+                            <span data-driving-upload-progress-message>Uploading securely...</span>
+                        </div>
+
+                        <div class="alert alert--error" data-driving-error role="alert" hidden>
+                            <p data-driving-error-message>Driving verification could not be submitted.</p>
+                        </div>
+
+                        <div class="alert alert--success" data-driving-success role="status" hidden>
+                            <p data-driving-success-message></p>
+                        </div>
+
+                        <button type="submit" class="button button--primary"
+                            data-submit-driving-verification disabled>
+                            Submit driving licence
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="verification-security-note">
+                <h2>Document privacy and security</h2>
+                <p>
+                    Identity and driving documents contain sensitive personal information.
+                    They must be uploaded to private, access-controlled storage through the
+                    authorized backend. Public image-hosting URLs must never be used for
+                    identity documents.
+                </p>
+                <p>
+                    Only authorized services should access submitted documents.
+                    Temporary viewing access must be controlled by the backend.
+                </p>
+            </section>
+
+            <section class="verification-help">
+                <h2>Need assistance?</h2>
+                <p>Contact customer support if you have questions about your verification requirements.</p>
+                <a href="support.html" class="text-link">Contact support</a>
+            </section>
+
+            <div class="content-loading" data-verification-loading role="status">
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <p>Loading verification requirements...</p>
+            </div>
+
+            <div class="alert alert--error" data-verification-page-error role="alert" hidden>
+                <p>Verification information is currently unavailable.</p>
+                <button type="button" class="button button--secondary"
+                    data-retry-verification>Try again</button>
+            </div>
+        </main>
+
+   <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link is-active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

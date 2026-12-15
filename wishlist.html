@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b2d">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="View and manage your saved SIR KONG RIDES vehicles.">
+    <title>Saved Vehicles | SIR KONG RIDES</title>
+
+    <!-- CORE CSS -->
+ <link rel="stylesheet" href="assets/css/reset.css">
+ <link rel="stylesheet" href="assets/css/variables.css">
+ <link rel="stylesheet" href="assets/css/typography.css">
+ <link rel="stylesheet" href="assets/css/base.css">
+ <link rel="stylesheet" href="assets/css/utilities.css">
+ 
+ <!-- LAYOUT CSS -->
+ <link rel="stylesheet" href="assets/css/layout.css">
+ <link rel="stylesheet" href="assets/css/header.css">
+ <link rel="stylesheet" href="assets/css/navbar.css">
+ <link rel="stylesheet" href="assets/css/sidebar.css">
+ <link rel="stylesheet" href="assets/css/bottom-navigation.css">
+ 
+ <!-- COMPONENT CSS -->
+ <link rel="stylesheet" href="assets/css/components/buttons.css">
+ <link rel="stylesheet" href="assets/css/components/cards.css">
+ <link rel="stylesheet" href="assets/css/components/badges.css">
+ <link rel="stylesheet" href="assets/css/components/alerts.css">
+ <link rel="stylesheet" href="assets/css/components/loaders.css">
+ <link rel="stylesheet" href="assets/css/components/empty-states.css">
+ 
+ <!-- PAGE CSS -->
+ <link rel="stylesheet" href="assets/css/pages/wishlist.css">
+ 
+ <!-- RESPONSIVE CSS -->
+ <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="wishlist">
+    <div class="customer-app" data-customer-shell>
+
+        <header class="customer-header">
+            <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+                <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+            </a>
+            <div class="customer-header__actions">
+                <a href="notifications.html" class="icon-button" aria-label="Notifications">♧</a>
+                <button class="avatar-button" type="button"
+                    data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+                    <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+                </button>
+            </div>
+        </header>
+
+        <aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+            <nav class="customer-sidebar__nav">
+                <a href="dashboard.html" class="customer-nav-link">Dashboard</a>
+                <a href="bookings.html" class="customer-nav-link">My Bookings</a>
+                <a href="rentals.html" class="customer-nav-link">My Rentals</a>
+                <a href="fleet.html" class="customer-nav-link">Browse Fleet</a>
+                <a href="wishlist.html" class="customer-nav-link is-active" aria-current="page">Saved Vehicles</a>
+                <a href="profile.html" class="customer-nav-link">My Profile</a>
+                <a href="notifications.html" class="customer-nav-link">Notifications</a>
+                <a href="support.html" class="customer-nav-link">Support</a>
+            </nav>
+        </aside>
+
+        <main class="customer-main wishlist-page">
+            <div class="page-heading">
+                <div>
+                    <p class="page-eyebrow">YOUR COLLECTION</p>
+                    <h1>Saved Vehicles</h1>
+                    <p class="page-subtitle">
+                        Keep track of vehicles you have saved and want to explore later.
+                    </p>
+                </div>
+                <a href="fleet.html" class="button button--primary">Explore fleet</a>
+            </div>
+
+            <section class="wishlist-toolbar" aria-label="Saved vehicle information">
+                <p data-wishlist-count aria-live="polite">Loading saved vehicles...</p>
+                <button type="button" class="button button--secondary"
+                    data-refresh-wishlist>Refresh</button>
+            </section>
+
+            <section class="wishlist-grid" data-wishlist-list
+                aria-label="Saved vehicles" aria-live="polite">
+
+                <div class="content-loading" data-wishlist-loading>
+                    <span class="loading-spinner" aria-hidden="true"></span>
+                    <p>Loading your saved vehicles...</p>
+                </div>
+
+                <div class="empty-state" data-wishlist-empty hidden>
+                    <div class="empty-state__icon" aria-hidden="true">♡</div>
+                    <h2>No saved vehicles yet</h2>
+                    <p>
+                        Vehicles you save from the fleet will appear here.
+                        You can return to them whenever you are ready.
+                    </p>
+                    <a href="fleet.html" class="button button--primary">Browse vehicles</a>
+                </div>
+
+                <div class="alert alert--error" data-wishlist-error role="alert" hidden>
+                    <p>We couldn't load your saved vehicles.</p>
+                    <button type="button" class="button button--secondary"
+                        data-retry-wishlist>Try again</button>
+                </div>
+
+                <!-- Saved vehicle cards are rendered from the authenticated
+                     customer's wishlist and real vehicle records. -->
+            </section>
+
+            <nav class="pagination" aria-label="Saved vehicle pages"
+                data-wishlist-pagination hidden>
+                <button type="button" class="pagination__button"
+                    data-wishlist-previous disabled>Previous</button>
+                <span class="pagination__status" data-wishlist-page-status
+                    aria-live="polite"></span>
+                <button type="button" class="pagination__button"
+                    data-wishlist-next disabled>Next</button>
+            </nav>
+
+            <dialog class="wishlist-remove-dialog" data-wishlist-remove-dialog
+                aria-labelledby="wishlist-remove-heading">
+                <form method="dialog">
+                    <h2 id="wishlist-remove-heading">Remove saved vehicle?</h2>
+                    <p data-wishlist-remove-message>
+                        This vehicle will be removed from your saved list.
+                    </p>
+                    <div class="dialog-actions">
+                        <button type="submit" class="button button--secondary"
+                            value="cancel">Keep vehicle</button>
+                        <button type="button" class="button button--danger"
+                            data-confirm-wishlist-remove>Remove vehicle</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <div class="alert alert--success" data-wishlist-success
+                role="status" aria-live="polite" hidden>
+                <p data-wishlist-success-message></p>
+            </div>
+        </main>
+
+      <nav class="customer-bottom-nav" aria-label="Main navigation">
+    
+    <a href="dashboard.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="8" rx="2" />
+            <rect x="13" y="3" width="8" height="5" rx="2" />
+            <rect x="13" y="10" width="8" height="11" rx="2" />
+            <rect x="3" y="13" width="8" height="8" rx="2" />
+        </svg>
+        <span>Home</span>
+    </a>
+    
+    <a href="bookings.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2" />
+            <path d="M8 7h8M8 11h8M8 15h5" />
+            <path d="M8 3V2M16 3V2" />
+        </svg>
+        <span>Bookings</span>
+    </a>
+    
+    <a href="fleet.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+            <path d="M3 13h18v5H3z" />
+            <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+            <circle cx="7" cy="16" r="1" />
+            <circle cx="17" cy="16" r="1" />
+        </svg>
+        <span>Fleet</span>
+    </a>
+    
+    <a href="wishlist.html" class="bottom-nav-link active">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+        </svg>
+        <span>Wishlist</span>
+    </a>
+    
+    <a href="profile.html" class="bottom-nav-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+        <span>Account</span>
+    </a>
+    
+</nav>
+    </div>
+
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

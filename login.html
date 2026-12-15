@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1830">
+
+    <title>Sign In | SIR KONG RIDES</title>
+
+    <meta
+        name="description"
+        content="Sign in to your SIR KONG RIDES customer account."
+    >
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- =====================================================
+         CORE CSS
+         ===================================================== -->
+
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/typography.css">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/utilities.css">
+
+    <!-- =====================================================
+         LAYOUT CSS
+         ===================================================== -->
+
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+    <link rel="stylesheet" href="assets/css/bottom-navigation.css">
+
+    <!-- =====================================================
+         COMPONENT CSS
+         ===================================================== -->
+
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/cards.css">
+    <link rel="stylesheet" href="assets/css/components/badges.css">
+    <link rel="stylesheet" href="assets/css/components/alerts.css">
+    <link rel="stylesheet" href="assets/css/components/loaders.css">
+    <link rel="stylesheet" href="assets/css/components/empty-states.css">
+
+    <!-- =====================================================
+         PAGE CSS
+         ===================================================== -->
+
+    <link rel="stylesheet" href="assets/css/pages/login.css">
+
+    <!-- =====================================================
+         RESPONSIVE CSS
+         ===================================================== -->
+
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+</head>
+
+<body data-page="login">
+
+    <!-- =====================================================
+         MAIN AUTHENTICATION PAGE
+         ===================================================== -->
+
+    <main
+        id="main-content"
+        class="auth-page"
+        data-layout="authentication"
+    >
+
+        <!-- =================================================
+             AUTHENTICATION BACKGROUND
+             Transparent PNG / WebP vehicle image
+             ================================================= -->
+
+        <div class="auth-background" aria-hidden="true">
+
+            <img
+                src="assets/images/backgrounds/auth-car1.png"
+                alt=""
+                class="auth-background__car"
+                loading="eager"
+                draggable="false"
+            >
+
+        </div>
+
+
+        <!-- =================================================
+             AUTHENTICATION CONTAINER
+             ================================================= -->
+
+        <div class="auth-container">
+
+            <!-- BRAND -->
+
+            <div class="auth-brand">
+
+                <a
+                    href="index.html"
+                    aria-label="Return to SIR KONG RIDES homepage"
+                >
+
+                    <img
+                        src="assets/images/logo/logo.png"
+                        alt="SIR KONG RIDES"
+                        class="auth-logo"
+                    >
+
+                    <span class="brand-name">
+                        SIR KONG RIDES
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 LOGIN CARD
+                 ================================================= -->
+
+            <section class="auth-card login-card">
+
+                <!-- LOGIN HEADING -->
+
+                <div class="auth-heading">
+
+                    <p class="section-eyebrow">
+                        CUSTOMER ACCOUNT
+                    </p>
+
+                    <h1>Welcome Back</h1>
+
+                    <p>
+                        Sign in to access your bookings, rentals and
+                        customer account.
+                    </p>
+
+                </div>
+
+
+                <!-- =================================================
+                     ACCOUNT STATUS
+                     ================================================= -->
+
+                <div
+                    class="auth-status-message"
+                    id="login-account-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                >
+
+                    <p data-content="account-status-message"></p>
+
+                </div>
+
+
+                <!-- =================================================
+                     LOGIN ERROR
+                     ================================================= -->
+
+                <div
+                    class="auth-error-message"
+                    id="login-error"
+                    role="alert"
+                    aria-live="assertive"
+                    hidden
+                >
+
+                    <p data-content="login-error-message"></p>
+
+                </div>
+
+
+                <!-- =================================================
+                     LOGIN FORM
+                     ================================================= -->
+
+                <form
+                    id="login-form"
+                    class="auth-form"
+                    method="post"
+                    data-form="login"
+                    novalidate
+                >
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="form-field">
+
+                        <label for="login-identifier">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="login-identifier"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="username"
+                            inputmode="email"
+                            maxlength="254"
+                            required
+                            data-field="login-identifier"
+                        >
+
+                        <span
+                            class="field-error"
+                            data-error-for="email"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-field password-field">
+
+                        <label for="login-password">
+                            Password
+                        </label>
+
+                        <div class="password-input-wrapper">
+
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                                data-field="password"
+                            >
+
+                            <button
+                                type="button"
+                                class="password-visibility-toggle"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                data-action="toggle-password"
+                                data-target="login-password"
+                            >
+
+                                <span aria-hidden="true">
+                                    Show
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <span
+                            class="field-error"
+                            data-error-for="password"
+                            aria-live="polite"
+                        ></span>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         REMEMBER ME
+                         Enable only if session system supports it.
+                         ================================================= -->
+
+                    <div
+                        class="auth-form-options"
+                        data-feature="remember-me"
+                        hidden
+                    >
+
+                        <label for="login-remember">
+
+                            <input
+                                type="checkbox"
+                                id="login-remember"
+                                name="rememberMe"
+                                value="true"
+                                data-field="remember-me"
+                            >
+
+                            <span>Remember Me</span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- FORGOT PASSWORD -->
+
+                    <div class="auth-form-links">
+
+                        <a href="forgot-password.html">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- SIGN IN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="button button-primary button-block"
+                        data-action="login"
+                    >
+                        Sign In
+                    </button>
+
+
+                    <!-- LOGIN LOADING STATE -->
+
+                    <div
+                        class="auth-loading-state"
+                        id="login-loading"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    >
+                        Signing in...
+                    </div>
+
+
+                    <!-- LOGIN FORM STATUS -->
+
+                    <p
+                        class="auth-form-status"
+                        id="login-form-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <!-- =================================================
+                     REGISTRATION LINK
+                     ================================================= -->
+
+                <div class="auth-alternate-action">
+
+                    <p>
+                        Don't have an account?
+
+                        <a href="register.html">
+                            Create an Account
+                        </a>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 AUTHENTICATION FOOTER
+                 ================================================= -->
+
+            <footer class="auth-footer">
+
+                <nav aria-label="Legal links">
+
+                    <a href="terms.html">
+                        Terms and Conditions
+                    </a>
+
+                    <a href="privacy.html">
+                        Privacy Policy
+                    </a>
+
+                    <a href="contact.html">
+                        Contact
+                    </a>
+
+                </nav>
+
+                <p>
+                    &copy;
+                    <span data-content="current-year"></span>
+                    SIR KONG RIDES. All rights reserved.
+                </p>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         APPLICATION JAVASCRIPT
+         ===================================================== -->
+
+    <script type="module" src="assets/js/app.js"></script>
+
+</body>
+
+</html>
