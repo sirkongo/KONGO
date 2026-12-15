@@ -296,7 +296,6 @@
                             id="register-country"
                             name="country"
                             autocomplete="country-name"
-                            required
                             data-field="country"
                         >
                             <option value="">
@@ -327,6 +326,8 @@
                                 id="register-password"
                                 name="password"
                                 autocomplete="new-password"
+                                minlength="12"
+                                maxlength="128"
                                 required
                                 data-field="password"
                             >
@@ -377,6 +378,8 @@
                                 id="register-confirm-password"
                                 name="confirmPassword"
                                 autocomplete="new-password"
+                                minlength="12"
+                                maxlength="128"
                                 required
                                 data-field="confirm-password"
                             >
