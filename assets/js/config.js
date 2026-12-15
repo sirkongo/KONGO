@@ -51,7 +51,7 @@ export function getSafeAppReturnUrl(returnTo, fallback = "dashboard.html") {
 
 const config = {
   APP_NAME: "SIR KONG RIDES",
-  APP_URL: "https://sirkongrides.com",
+  APP_URL: "https://sir.markmellon.site",
   APP_BASE_PATH,
 
   // Set this to the deployed backend origin.
@@ -72,8 +72,6 @@ const config = {
     ME_PATH: "/auth/me",
     FORGOT_PASSWORD_PATH: "/auth/forgot-password",
     RESET_PASSWORD_PATH: "/auth/reset-password",
-    VERIFY_EMAIL_PATH: "/auth/verify-email",
-    RESEND_VERIFICATION_PATH: "/auth/resend-verification",
     SESSIONS_PATH: "/auth/sessions",
 
     // Configure these only if the backend implements
@@ -109,8 +107,7 @@ const config = {
     "login",
     "register",
     "forgot-password",
-    "reset-password",
-    "verify-email"
+    "reset-password"
   ],
 
   ANALYTICS: {
@@ -129,7 +126,7 @@ export const API_BASE_URL = `${config.API_BASE_URL.replace(/\/+$/, "")}${config.
 
 export function getApiUrl(path = "") {
   const cleanPath = String(path).replace(/^\/+/, "");
-  return `${API_BASE_URL}/${cleanPath}`;
+  return `${API_BASE_URL.trim()}/${cleanPath}`;
 }
 
 export function isProtectedPage(page) {

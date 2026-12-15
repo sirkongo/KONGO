@@ -71,7 +71,7 @@ export const auth = {
   async login({ email, password, rememberMe = false }) {
     const data = await api.post(
       config.AUTH.LOGIN_PATH,
-      { email, password, rememberMe },
+      { email, password },
       { auth: false, retryAuth: false }
     );
 
@@ -85,7 +85,7 @@ export const auth = {
     currentUser = normalizeUser(data);
 
     // Confirm the session against the backend.
-    if (!currentUser || !currentUser.id) {
+    if (!currentUser || !(currentUser.uid || currentUser.id)) {
       const profile = await api.get(config.AUTH.ME_PATH);
       currentUser = normalizeUser(profile);
     }
@@ -100,11 +100,10 @@ export const auth = {
       { auth: false, retryAuth: false }
     );
 
-    const token = extractToken(data);
-
-    if (token) setAccessToken(token);
-
-    currentUser = normalizeUser(data);
+    // Registration creates the account but does not create an authenticated
+    // session. The customer signs in through the normal login endpoint.
+    clearAccessToken();
+    currentUser = null;
     return data;
   },
 
@@ -147,23 +146,7 @@ export const auth = {
   async resetPassword({ token, newPassword, confirmPassword }) {
     return api.post(
       config.AUTH.RESET_PASSWORD_PATH,
-      { token, newPassword, confirmPassword },
-      { auth: false, retryAuth: false }
-    );
-  },
-
-  async verifyEmail(token) {
-    return api.post(
-      config.AUTH.VERIFY_EMAIL_PATH,
-      { token },
-      { auth: false, retryAuth: false }
-    );
-  },
-
-  async resendVerification(email) {
-    return api.post(
-      config.AUTH.RESEND_VERIFICATION_PATH,
-      { email },
+      { token, password: newPassword },
       { auth: false, retryAuth: false }
     );
   },

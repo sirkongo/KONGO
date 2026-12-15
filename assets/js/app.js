@@ -35,7 +35,6 @@ const pageRegistry = {
   register: () => import("./pages/register.js"),
   "forgot-password": () => import("./pages/forgot-password.js"),
   "reset-password": () => import("./pages/reset-password.js"),
-  "verify-email": () => import("./pages/verify-email.js"),
 
   dashboard: () => import("./pages/dashboard.js"),
   bookings: () => import("./pages/bookings.js"),
@@ -113,7 +112,7 @@ async function enforceAuthentication(page) {
 }
 
 async function redirectAuthenticatedAuthPage(page) {
-  if (!isAuthPage(page) || page === "verify-email") {
+  if (!isAuthPage(page)) {
     return false;
   }
 

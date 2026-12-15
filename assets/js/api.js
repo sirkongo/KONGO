@@ -53,7 +53,7 @@ function buildHeaders(options = {}) {
 
   if (
     options.body !== undefined &&
-    !(options.body instanceof FormData) &&
+    !(typeof FormData !== "undefined" && options.body instanceof FormData) &&
     !headers.has("Content-Type")
   ) {
     headers.set("Content-Type", "application/json");
@@ -134,7 +134,7 @@ async function rawRequest(path, options = {}) {
 
   if (options.body !== undefined) {
     requestOptions.body =
-      options.body instanceof FormData
+      typeof FormData !== "undefined" && options.body instanceof FormData
         ? options.body
         : JSON.stringify(options.body);
   }
