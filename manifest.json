@@ -1,10 +1,10 @@
-{
-    "id": "/",
+
+    "id": "/KONGO/",
     "name": "SIR KONG RIDES",
     "short_name": "SIR KONG",
     "description": "Vehicle rental services from SIR KONG RIDES.",
-    "start_url": "/",
-    "scope": "/",
+    "start_url": "/KONGO/",
+    "scope": "/KONGO/",
     "display": "standalone",
     "orientation": "portrait",
     "background_color": "#ffffff",
@@ -35,4 +35,3 @@
             "purpose": "maskable"
         }
     ]
-}
