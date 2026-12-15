@@ -7,22 +7,23 @@
    ========================================================= */
 
 import {
-    normalizeCustomerProfile
+    normalizeCustomerProfile,
+    getCustomerProfile,
+    updateCustomerProfile
 } from "../modules/profile.js";
 
 import {
     validateProfilePhoto,
     previewProfilePhoto,
-    clearProfilePhotoPreview
+    clearProfilePhotoPreview,
+    uploadProfilePhoto
 } from "../modules/profile-photo.js";
+
+import { validateProfileUpdate } from "../modules/profile-validation.js";
 
 import {
     calculateProfileCompletion
 } from "../modules/profile-completion.js";
-
-const PROFILE_ENDPOINT = "/profile";
-const PUBLIC_UPLOAD_ENDPOINT = "/uploads/public-image";
-const PHOTO_ENDPOINT = "/profile/photo";
 
 let state = {
     api: null,
@@ -30,7 +31,8 @@ let state = {
     originalProfile: null,
     editing: false,
     loading: false,
-    submitting: false
+    submitting: false,
+    authUser: null
 };
 
 const $ = (selector, root = document) =>
@@ -175,13 +177,8 @@ function renderProfile(profile) {
     );
 
     setText(
-        "[data-profile-email-verification]",
-        profile.emailVerified === true ? "Verified" : "Not verified"
-    );
-
-    setText(
         "[data-profile-phone-verification]",
-        profile.phoneVerified === true ? "Verified" : "Not verified"
+        "Managed through account verification"
     );
 
     const photoUrl = profile.photoUrl || "";
@@ -311,27 +308,18 @@ function validateForm() {
     if (!String(values.firstName || "").trim()) {
         errors.firstName = "Enter your first name.";
     }
-
     if (!String(values.lastName || "").trim()) {
         errors.lastName = "Enter your last name.";
     }
 
-    const phone = String(values.phone || "").trim();
-
-    if (phone && phone.length < 6) {
-        errors.phone = "Enter a valid phone number.";
-    }
-
-    if (values.dateOfBirth) {
-        const date = new Date(values.dateOfBirth);
-
-        if (
-            !Number.isFinite(date.getTime()) ||
-            date.getTime() > Date.now()
-        ) {
-            errors.dateOfBirth = "Enter a valid date of birth.";
-        }
-    }
+    const validation = validateProfileUpdate({
+        firstName: values.firstName,
+        lastName: values.lastName,
+        phone: values.phone,
+        dateOfBirth: values.dateOfBirth,
+        country: values.country
+    });
+    Object.assign(errors, validation.errors);
 
     Object.entries(errors).forEach(([field, message]) => {
         const target = $(
@@ -409,19 +397,23 @@ async function loadProfile() {
     clearMessages();
 
     try {
-        const response = await state.api.get(PROFILE_ENDPOINT);
+        const response = await getCustomerProfile(state.api);
 
         const record = getProfileRecord(response);
 
         state.profile = normalizeCustomerProfile(record);
+        state.profile.email = record.email || state.authUser?.email || state.profile.email;
+
+        try {
+            const verification = await state.api.get("/verification/status");
+            state.profile.identityStatus = verification?.identity || state.profile.identityStatus;
+            state.profile.drivingStatus = verification?.driving || state.profile.drivingStatus;
+        } catch (verificationError) {
+            // Profile loading remains available if verification status is temporarily unavailable.
+            if (state.api?.debug) console.warn("Verification status unavailable:", verificationError);
+        }
+
         state.originalProfile = { ...state.profile };
-
-        // Retain additional backend fields used by the page.
-        state.profile.emailVerified =
-            record.emailVerified ?? record.account?.emailVerified;
-
-        state.profile.phoneVerified =
-            record.phoneVerified ?? record.account?.phoneVerified;
 
         state.profile.photoUrl =
             record.photoUrl ||
@@ -473,7 +465,7 @@ async function saveProfile(changes) {
 
     try {
         // Backend profile route accepts PATCH.
-        await state.api.patch(PROFILE_ENDPOINT, changes);
+        await updateCustomerProfile(state.api, changes);
 
         await loadProfile();
 
@@ -494,48 +486,21 @@ async function uploadPhoto(file) {
     if (!file) return;
 
     const validation = validateProfilePhoto(file);
-
     if (!validation.valid) {
-        throw new Error(
-            validation.errors?.join(" ") ||
-            "The selected profile photo is invalid."
-        );
+        throw new Error(validation.errors?.join(" ") || "The selected profile photo is invalid.");
     }
 
     const preview = $("[data-profile-photo-preview]");
+    if (preview) previewProfilePhoto(file, preview);
 
-    if (preview) {
-        previewProfilePhoto(file, preview);
+    try {
+        await uploadProfilePhoto(state.api, file);
+        await loadProfile();
+        showSuccess("Your profile photo has been updated.");
+    } catch (error) {
+        if (preview) clearProfilePhotoPreview(preview);
+        throw error;
     }
-
-    const formData = new FormData();
-    formData.append("image", file, file.name);
-    formData.append("purpose", "profile_photo");
-
-    // Upload public profile image through the backend.
-    // The browser never receives the ImgBB API key.
-    const uploadResult = await state.api.upload(
-        PUBLIC_UPLOAD_ENDPOINT,
-        formData
-    );
-
-    const uploadId =
-        uploadResult?.uploadId ||
-        uploadResult?.id ||
-        uploadResult?.upload?.uploadId;
-
-    if (!uploadId) {
-        throw new Error(
-            "The upload service did not return an upload reference."
-        );
-    }
-
-    // The backend profile controller expects an uploadId.
-    await state.api.post(PHOTO_ENDPOINT, { uploadId });
-
-    await loadProfile();
-
-    showSuccess("Your profile photo has been updated.");
 }
 
 function bindEvents() {
@@ -612,12 +577,13 @@ function bindEvents() {
     );
 }
 
-export async function init({ api }) {
+export async function init({ api, user }) {
     if (!api) {
         throw new Error("The backend API client is unavailable.");
     }
 
     state.api = api;
+    state.authUser = user || null;
 
     bindEvents();
 

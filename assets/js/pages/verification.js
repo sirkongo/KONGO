@@ -8,11 +8,13 @@
    ========================================================= */
 
 import {
-    validateIdentityDetails
+    validateIdentityDetails,
+    IDENTITY_DOCUMENT_PURPOSE
 } from "../modules/identity-verification.js";
 
 import {
-    validateDrivingDetails
+    validateDrivingDetails,
+    DRIVING_DOCUMENT_PURPOSE
 } from "../modules/driving-verification.js";
 
 import {
@@ -87,25 +89,29 @@ function formatDate(value) {
 }
 
 function normalizeRecord(record) {
-    if (!record || typeof record !== "object") return {};
+    if (!record || typeof record !== "object") {
+        return { identity: { status: "not_submitted" }, driving: { status: "not_submitted" } };
+    }
 
-    return record.data ||
-        record.verification ||
-        record;
+    const source = record.data || record.verification || record;
+    const identity = source.identity ?? source.identityVerification ?? source.identitySubmission ?? "not_submitted";
+    const driving = source.driving ?? source.drivingVerification ?? source.drivingSubmission ?? "not_submitted";
+
+    return {
+        ...source,
+        identity: typeof identity === "string" ? { status: identity } : (identity || { status: "not_submitted" }),
+        driving: typeof driving === "string" ? { status: driving } : (driving || { status: "not_submitted" })
+    };
 }
 
 function getIdentityRecord(data) {
-    return data.identity ||
-        data.identityVerification ||
-        data.identitySubmission ||
-        {};
+    const record = data.identity || data.identityVerification || data.identitySubmission || {};
+    return typeof record === "string" ? { status: record } : record;
 }
 
 function getDrivingRecord(data) {
-    return data.driving ||
-        data.drivingVerification ||
-        data.drivingSubmission ||
-        {};
+    const record = data.driving || data.drivingVerification || data.drivingSubmission || {};
+    return typeof record === "string" ? { status: record } : record;
 }
 
 function statusLabel(status) {
@@ -297,6 +303,30 @@ async function loadVerification() {
     }
 }
 
+
+function populateIdentityDocumentTypes() {
+    const select = $("[data-identity-document-type]");
+    if (!select) return;
+
+    const currentValue = select.value;
+    const options = [
+        { value: "", label: "Select identity document type" },
+        { value: "national_id", label: "National identity card" },
+        { value: "passport", label: "Passport" }
+    ];
+
+    select.replaceChildren(...options.map(({ value, label }) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        return option;
+    }));
+
+    if (options.some(option => option.value === currentValue)) {
+        select.value = currentValue;
+    }
+}
+
 function clearFormErrors(form) {
     $$("[data-error-for]", form).forEach(element => {
         element.textContent = "";
@@ -376,14 +406,14 @@ async function uploadPrivateFile(file, purpose, type) {
     try {
         const result = await uploadDocument({
             file,
+            purpose,
             documentType: purpose,
-            fieldName: "document",
+            fieldName: "file",
             validationOptions: {
-                maxSizeBytes: 10 * 1024 * 1024
+                maxSizeBytes: 10 * 1024 * 1024,
+                allowedTypes: ["image/jpeg", "image/png", "application/pdf"]
             },
             uploader: async formData => {
-                formData.append("purpose", purpose);
-
                 return state.api.upload(
                     PRIVATE_UPLOAD_ENDPOINT,
                     formData
@@ -531,7 +561,7 @@ async function submitIdentity(event) {
     try {
         const uploadId = await uploadPrivateFile(
             result.file,
-            "identity_document",
+            IDENTITY_DOCUMENT_PURPOSE,
             "identity"
         );
 
@@ -585,7 +615,7 @@ async function submitDriving(event) {
     try {
         const uploadId = await uploadPrivateFile(
             result.file,
-            "driving_licence",
+            DRIVING_DOCUMENT_PURPOSE,
             "driving"
         );
 
@@ -645,6 +675,7 @@ export async function init({ api }) {
 
     state.api = api;
 
+    populateIdentityDocumentTypes();
     bindEvents();
 
     try {
