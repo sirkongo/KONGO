@@ -8,7 +8,8 @@
 export function initRegisterPage({ auth } = {}) {
     const form = document.getElementById("register-form");
     const error = document.getElementById("register-error");
-    const status = document.getElementById("register-form-status");
+    const status = document.getElementById("register-form-status") ||
+        document.getElementById("register-status");
     const loading = document.getElementById("register-loading");
     const submit = form?.querySelector('[data-action="register"]');
 
@@ -41,16 +42,8 @@ export function initRegisterPage({ auth } = {}) {
             return "Enter a valid email address.";
         }
 
-        if (!data.phone || data.phone.length < 6) {
-            return "Enter a valid phone number.";
-        }
-
-        if (!data.country) {
-            return "Select your country.";
-        }
-
-        if (data.password.length < 8) {
-            return "Your password must contain at least 8 characters.";
+        if (data.password.length < 12 || data.password.length > 128) {
+            return "Your password must contain between 12 and 128 characters.";
         }
 
         if (!/[A-Z]/.test(data.password) ||
@@ -109,37 +102,34 @@ export function initRegisterPage({ auth } = {}) {
                 firstName: data.firstName,
                 lastName: data.lastName,
                 email: data.email,
-                phone: data.phone,
-                country: data.country,
                 password: data.password,
-                termsAccepted: true,
-                privacyAccepted: true
+                confirmPassword: data.confirmPassword
             });
 
             if (!result || result.success === false) {
                 throw result?.error || new Error("Registration was not confirmed.");
             }
 
-            message(status, "Your account has been created. Continue to email verification.");
+            message(status, "Your account has been created. You can now sign in.");
 
-            // Do not pass passwords or tokens in the URL.
-            window.location.replace(
-                `verify-email.html?email=${encodeURIComponent(data.email)}`
-            );
+            // Registration does not create a session; continue to login.
+            const loginUrl = new URL("login.html", window.location.href);
+            loginUrl.searchParams.set("registered", "1");
+            window.location.replace(loginUrl.toString());
         } catch (err) {
             const code = err?.code || "";
 
             const known = {
-                "auth/email-already-in-use": "An account with this email already exists.",
-                "auth/invalid-email": "Enter a valid email address.",
-                "auth/weak-password": "Choose a stronger password.",
-                "auth/too-many-requests": "Too many attempts. Please wait and try again."
+                "EMAIL_ALREADY_EXISTS": "An account with this email already exists.",
+                "INVALID_EMAIL": "Enter a valid email address.",
+                "INVALID_CREDENTIALS": "Check your registration details.",
+                "TOO_MANY_REQUESTS": "Too many attempts. Please wait and try again."
             };
 
             show(error, true);
             message(
                 error,
-                known[code] ||
+                known[code] || err?.message ||
                 "We could not create your account. Please review your details and try again."
             );
         } finally {

@@ -37,7 +37,7 @@ export function initForgotPasswordPage({ auth } = {}) {
             return;
         }
 
-        if (typeof auth?.sendPasswordResetEmail !== "function") {
+        if (typeof auth?.forgotPassword !== "function") {
             show(error, true);
             setMessage(error, "Password recovery is not configured yet.");
             return;
@@ -47,7 +47,7 @@ export function initForgotPasswordPage({ auth } = {}) {
         show(loading, true);
 
         try {
-            await auth.sendPasswordResetEmail(address);
+            await auth.forgotPassword(address);
 
             // Privacy-safe response: do not reveal whether an account exists.
             show(success, true);

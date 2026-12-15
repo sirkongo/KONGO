@@ -22,7 +22,7 @@ export function initResetPasswordPage({ auth } = {}) {
     const submit = form?.querySelector('[data-action="reset-password"]');
 
     const params = new URLSearchParams(window.location.search);
-    const actionCode = params.get("oobCode") || params.get("token");
+    const actionCode = params.get("token") || params.get("oobCode");
 
     function show(element, visible) {
         if (element) element.hidden = !visible;
@@ -33,43 +33,21 @@ export function initResetPasswordPage({ auth } = {}) {
     }
 
     function validPassword(value) {
-        return value.length >= 8 &&
+        return value.length >= 12 && value.length <= 128 &&
             /[A-Z]/.test(value) &&
             /[a-z]/.test(value) &&
             /[0-9]/.test(value);
     }
 
     async function validateToken() {
-        show(tokenLoading, true);
-        show(invalid, false);
+        show(tokenLoading, false);
+        show(invalid, !actionCode);
         show(expired, false);
-
-        if (!actionCode) {
-            show(invalid, true);
-            if (submit) submit.disabled = true;
-            show(tokenLoading, false);
-            return false;
-        }
-
-        if (typeof auth?.verifyPasswordResetCode !== "function") {
-            // The provider must validate the code during submission.
-            show(tokenLoading, false);
-            return true;
-        }
-
-        try {
-            await auth.verifyPasswordResetCode(actionCode);
-            show(tokenLoading, false);
-            return true;
-        } catch (err) {
-            const isExpired =
-                err?.code === "auth/expired-action-code";
-
-            show(isExpired ? expired : invalid, true);
-            if (submit) submit.disabled = true;
-            show(tokenLoading, false);
-            return false;
-        }
+        const tokenValid = typeof actionCode === "string" &&
+            actionCode.length >= 20 && actionCode.length <= 4096;
+        show(invalid, !tokenValid);
+        if (!tokenValid && submit) submit.disabled = true;
+        return tokenValid;
     }
 
     async function handleSubmit(event) {
@@ -86,7 +64,7 @@ export function initResetPasswordPage({ auth } = {}) {
             show(error, true);
             message(
                 error,
-                "Use at least 8 characters, including uppercase and lowercase letters and a number."
+                "Use 12–128 characters, including uppercase and lowercase letters and a number."
             );
             return;
         }
@@ -97,7 +75,7 @@ export function initResetPasswordPage({ auth } = {}) {
             return;
         }
 
-        if (!actionCode || typeof auth?.confirmPasswordReset !== "function") {
+        if (!actionCode || typeof auth?.resetPassword !== "function") {
             show(error, true);
             message(error, "The password reset link is invalid or unavailable.");
             return;
@@ -107,21 +85,19 @@ export function initResetPasswordPage({ auth } = {}) {
         show(loading, true);
 
         try {
-            await auth.confirmPasswordReset(actionCode, newPassword);
+            await auth.resetPassword({ token: actionCode, newPassword, confirmPassword: confirmation });
 
             form.reset();
             show(success, true);
             message(status, "Your password has been changed.");
         } catch (err) {
-            const isExpired = err?.code === "auth/expired-action-code";
+            const isExpired = err?.code === "INVALID_RESET_TOKEN";
             show(isExpired ? expired : error, true);
 
             if (!isExpired) {
                 message(
                     error,
-                    err?.code === "auth/weak-password"
-                        ? "Choose a stronger password."
-                        : "The password could not be changed. Check the link and try again."
+                    err?.message || "The password could not be changed. Check the link and try again."
                 );
             }
         } finally {

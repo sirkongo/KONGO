@@ -103,21 +103,6 @@ export function initLoginPage({ auth } = {}) {
                 );
             }
 
-            if (result.emailVerified === false) {
-                show(accountStatus, true);
-                setMessage(
-                    accountStatus,
-                    "Please verify your email address before continuing."
-                );
-
-                if (result.email) {
-                    window.location.href =
-                        `${new URL("verify-email.html", window.location.href).pathname}?email=${encodeURIComponent(result.email)}`;
-                }
-
-                return;
-            }
-
             setMessage(status, "Login successful. Redirecting…");
 
             // Preserve the original protected-page destination.
@@ -128,6 +113,11 @@ export function initLoginPage({ auth } = {}) {
         } finally {
             setBusy(false);
         }
+    }
+
+    const query = new URLSearchParams(window.location.search);
+    if (query.get("registered") === "1") {
+        setMessage(status, "Your account has been created. Sign in to continue.");
     }
 
     form?.addEventListener("submit", handleSubmit);
