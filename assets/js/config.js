@@ -56,7 +56,7 @@ const config = {
 
   // Set this to the deployed backend origin.
   // Example: https://your-backend.up.railway.app
-  API_BASE_URL: "https://sir-kongo-backend-production.up.railway.app ",
+  API_BASE_URL: "https://sir-kongo-backend-production.up.railway.app",
 
   API_PREFIX: "/api/v1",
   API_TIMEOUT: 20000,
