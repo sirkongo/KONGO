@@ -77,6 +77,14 @@ export function initRegisterPage({ auth } = {}) {
             return "Enter a valid email address.";
         }
 
+        if (!data.phone) {
+            return "Enter your phone number.";
+        }
+
+        if (!data.country) {
+            return "Select your country.";
+        }
+
         if (data.password.length < 12 || data.password.length > 128) {
             return "Your password must contain between 12 and 128 characters.";
         }
@@ -137,8 +145,12 @@ export function initRegisterPage({ auth } = {}) {
                 firstName: data.firstName,
                 lastName: data.lastName,
                 email: data.email,
+                phone: data.phone,
+                country: data.country,
                 password: data.password,
-                confirmPassword: data.confirmPassword
+                confirmPassword: data.confirmPassword,
+                termsAccepted: data.termsAccepted,
+                privacyAccepted: data.privacyAccepted
             });
 
             if (!result || result.success === false) {
