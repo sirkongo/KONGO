@@ -1,0 +1,307 @@
+
+/* =========================================================
+   SIR KONG RIDES — GLOBAL FOOTER
+   File: assets/css/footer.css
+   ========================================================= */
+
+/* =========================================================
+   1. FOOTER FOUNDATION
+   ========================================================= */
+
+.site-footer,
+.main-footer {
+    position: relative;
+    width: 100%;
+    padding: 3rem 0 1.5rem;
+    overflow: hidden;
+    color: rgba(255, 255, 255, .78);
+    background: var(--color-navy-deep, #0b1830);
+}
+
+.site-footer *,
+.main-footer * {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   2. FOOTER INNER LAYOUT
+   ========================================================= */
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2.5rem;
+    width: min(
+        calc(100% - (var(--page-padding, 1.25rem) * 2)),
+        var(--container-width, 1200px)
+    );
+    margin-inline: auto;
+}
+
+/* =========================================================
+   3. BRAND AND LOGO
+   ========================================================= */
+
+.footer-brand-column {
+    min-width: 0;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--color-white, #ffffff);
+    font-family: var(--font-heading, inherit);
+    font-size: 1.1rem;
+    font-weight: var(--font-extrabold, 800);
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+/* Small footer logo */
+
+.footer-brand img,
+.footer-logo,
+.footer-logo img,
+.site-footer .brand__logo,
+.main-footer .brand__logo {
+    display: block;
+    width: auto;
+    max-width: 42px;
+    height: auto;
+    max-height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.footer-description {
+    max-width: 340px;
+    margin: .8rem 0 0;
+    color: rgba(255, 255, 255, .68);
+    font-size: var(--font-size-sm, .875rem);
+    line-height: 1.75;
+}
+
+/* =========================================================
+   4. FOOTER COLUMNS
+   ========================================================= */
+
+.footer-column {
+    min-width: 0;
+}
+
+.footer-column h3,
+.footer-column h4 {
+    margin: 0 0 1.1rem;
+    color: var(--color-white, #ffffff);
+    font-size: .95rem;
+    font-weight: var(--font-bold, 700);
+    line-height: 1.4;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links a {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    color: rgba(255, 255, 255, .7);
+    font-size: var(--font-size-sm, .875rem);
+    line-height: 1.5;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color .2s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-white, #ffffff);
+}
+
+/* =========================================================
+   5. FOOTER BOTTOM
+   ========================================================= */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    width: min(
+        calc(100% - (var(--page-padding, 1.25rem) * 2)),
+        var(--container-width, 1200px)
+    );
+    margin: 2.5rem auto 0;
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+    color: rgba(255, 255, 255, .62);
+    font-size: var(--font-size-xs, .75rem);
+    line-height: 1.6;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+/* =========================================================
+   6. SOCIAL LINKS
+   ========================================================= */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+}
+
+.footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    color: var(--color-white, #ffffff);
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: var(--radius-circle, 50%);
+    text-decoration: none;
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.footer-socials a:hover {
+    background: var(--color-primary, #2563eb);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   7. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .footer-inner {
+        grid-template-columns: 1.3fr 1fr;
+        gap: 2rem;
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+    }
+
+    .footer-description {
+        max-width: 480px;
+    }
+}
+
+/* =========================================================
+   8. MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .site-footer,
+    .main-footer {
+        padding: 2.25rem 0 1.25rem;
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.75rem 1rem;
+        width: calc(100% - 2rem);
+    }
+
+    .footer-brand-column {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand {
+        font-size: 1rem;
+    }
+
+    .footer-brand img,
+    .footer-logo,
+    .footer-logo img,
+    .site-footer .brand__logo,
+    .main-footer .brand__logo {
+        max-width: 36px;
+        max-height: 34px;
+    }
+
+    .footer-description {
+        max-width: 100%;
+        font-size: .82rem;
+    }
+
+    .footer-column h3,
+    .footer-column h4 {
+        margin-bottom: .85rem;
+        font-size: .9rem;
+    }
+
+    .footer-links {
+        gap: .65rem;
+    }
+
+    .footer-links a {
+        font-size: .82rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        width: calc(100% - 2rem);
+        margin-top: 2rem;
+        padding-top: 1.1rem;
+    }
+
+    .footer-socials {
+        gap: .55rem;
+    }
+}
+
+/* =========================================================
+   9. SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .footer-brand-column {
+        grid-column: auto;
+    }
+
+    .footer-column h3,
+    .footer-column h4 {
+        margin-bottom: .7rem;
+    }
+}
+
+/* =========================================================
+   10. ACCESSIBILITY
+   ========================================================= */
+
+.site-footer a:focus-visible,
+.main-footer a:focus-visible {
+    outline: 2px solid var(--color-white, #ffffff);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-footer *,
+    .main-footer * {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
