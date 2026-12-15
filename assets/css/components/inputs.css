@@ -1,0 +1,340 @@
+
+/* =========================================================
+   SIR KONG RIDES — INPUT CONTROLS
+   Clean, consistent and responsive input system
+   ========================================================= */
+
+
+/* BASE INPUT CONTROLS */
+
+.form-control,
+.form-input,
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+select,
+textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 11px 13px;
+
+    border: 1px solid #dbe3ed;
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #ffffff;
+    color: #0b1830;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* TEXTAREA */
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+
+/* PLACEHOLDERS */
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+
+/* HOVER */
+
+.form-control:hover,
+.form-input:hover,
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):hover,
+select:hover,
+textarea:hover {
+    border-color: #b8c6d8;
+}
+
+
+/* FOCUS */
+
+.form-control:focus,
+.form-input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Keyboard accessibility */
+
+.form-control:focus-visible,
+.form-input:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: none;
+}
+
+
+/* DISABLED INPUTS */
+
+input:disabled,
+select:disabled,
+textarea:disabled,
+.form-control:disabled,
+.form-input:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+
+/* INVALID INPUTS */
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"],
+.form-control.is-invalid,
+.form-input.is-invalid,
+.is-invalid {
+    border-color: #dc2626;
+    background-color: #fffafa;
+}
+
+input[aria-invalid="true"]:focus,
+select[aria-invalid="true"]:focus,
+textarea[aria-invalid="true"]:focus,
+.is-invalid:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+
+/* CHECKBOXES AND RADIO BUTTONS */
+
+input[type="checkbox"],
+input[type="radio"] {
+    flex: 0 0 auto;
+
+    width: 17px;
+    height: 17px;
+
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+    cursor: not-allowed;
+}
+
+
+/* FILE INPUT */
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px;
+
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+
+    background: #f8fafc;
+    color: #475569;
+
+    font-family: inherit;
+    font-size: 0.82rem;
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 12px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: #e8efff;
+    color: #1d4ed8;
+
+    font: inherit;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #dbeafe;
+}
+
+
+/* INPUT GROUP */
+
+.input-group {
+    display: flex;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.input-group .form-control,
+.input-group .form-input,
+.input-group input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    flex: 1;
+    min-width: 0;
+
+    border-radius: 0;
+}
+
+.input-group .form-control:first-child,
+.input-group .form-input:first-child,
+.input-group input:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.input-group .form-control:last-child,
+.input-group .form-input:last-child,
+.input-group input:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+
+/* INPUT ADDONS */
+
+.input-addon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    padding: 0 13px;
+
+    border: 1px solid #dbe3ed;
+
+    background: #f8fafc;
+    color: #64748b;
+
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.input-addon:first-child {
+    border-right: 0;
+    border-radius: 10px 0 0 10px;
+}
+
+.input-addon:last-child {
+    border-left: 0;
+    border-radius: 0 10px 10px 0;
+}
+
+
+/* PASSWORD INPUT WRAPPER */
+
+.input-password-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.input-password-wrapper input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.input-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #64748b;
+
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.input-password-toggle:hover {
+    color: #2563eb;
+    background: #f1f6ff;
+}
+
+.input-password-toggle:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .input-group {
+        flex-wrap: wrap;
+    }
+
+    .input-group .input-addon {
+        min-height: 44px;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .form-control,
+    .form-input,
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+    select,
+    textarea {
+        font-size: 0.86rem;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .form-control,
+    .form-input,
+    input,
+    select,
+    textarea,
+    .input-password-toggle,
+    input[type="file"]::file-selector-button {
+        transition: none;
+    }
+}
