@@ -107,7 +107,12 @@ export const notifications = {
     if (options.cursor) params.set("cursor", String(options.cursor));
 
     const query = params.toString();
-    return api.get(`${NOTIFICATIONS_PATH}${query ? `?${query}` : ""}`);
+    const [list, unread] = await Promise.all([
+      api.get(`${NOTIFICATIONS_PATH}${query ? `?${query}` : ""}`),
+      api.get(`${NOTIFICATIONS_PATH}/unread-count`)
+    ]);
+    const data = list && typeof list === "object" ? list : { notifications: getNotificationList(list) };
+    return { ...data, unreadCount: Number(unread?.count) || 0 };
   },
 
   async markRead(notificationId) {
