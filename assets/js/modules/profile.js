@@ -1,13 +1,12 @@
-
 /* =========================================================
-   SIR KONG RIDES — JS
-   profile.js
+   SIR KONG RIDES — Customer profile API
+   Backend routes: GET/PATCH /api/v1/profile
    ========================================================= */
 
-const PROFILE_ENDPOINT = "/customer/profile";
+export const PROFILE_ENDPOINT = "/profile";
 
 export async function getCustomerProfile(api, options = {}) {
-    if (!api?.get) {
+    if (typeof api?.get !== "function") {
         throw new Error("The profile API client is unavailable.");
     }
 
@@ -15,66 +14,57 @@ export async function getCustomerProfile(api, options = {}) {
     return response?.data ?? response;
 }
 
-export async function updateCustomerProfile(
-    api,
-    profileData,
-    options = {}
-) {
-    if (!api?.put) {
-        throw new Error("The profile API client is unavailable.");
+export async function updateCustomerProfile(api, profileData, options = {}) {
+    if (typeof api?.patch !== "function") {
+        throw new Error("The profile API client does not support PATCH requests.");
     }
 
-    if (
-        !profileData ||
-        typeof profileData !== "object" ||
-        Array.isArray(profileData)
-    ) {
+    if (!profileData || typeof profileData !== "object" || Array.isArray(profileData)) {
         throw new TypeError("Valid profile information is required.");
     }
 
-    // Do not accept client-controlled UID or verification decisions.
-    const {
-        uid,
-        userId,
-        verified,
-        identityStatus,
-        drivingStatus,
-        accountStatus,
-        ...safeProfileData
-    } = profileData;
-
-    return api.put(
-        PROFILE_ENDPOINT,
-        safeProfileData,
-        options
+    const allowedFields = [
+        "firstName", "lastName", "displayName", "phone", "dateOfBirth",
+        "gender", "country", "city", "address", "postalCode"
+    ];
+    const safeProfileData = Object.fromEntries(
+        Object.entries(profileData).filter(([key]) => allowedFields.includes(key))
     );
+
+    if (Object.keys(safeProfileData).length === 0) {
+        throw new TypeError("At least one supported editable profile field is required.");
+    }
+
+    return api.patch(PROFILE_ENDPOINT, safeProfileData, options);
 }
 
 export function normalizeCustomerProfile(response) {
-    const profile = response?.profile || response || {};
+    const envelope = response?.data ?? response ?? {};
+    const profile = envelope?.profile || envelope?.user?.profile || envelope?.user || envelope;
 
     return {
         firstName: profile.firstName || "",
         lastName: profile.lastName || "",
-        fullName: profile.fullName || [
-            profile.firstName,
-            profile.lastName
-        ].filter(Boolean).join(" "),
-        email: profile.email || "",
+        fullName: profile.fullName || [profile.firstName, profile.lastName].filter(Boolean).join(" "),
+        email: profile.email || envelope.email || envelope.user?.email || "",
         phone: profile.phone || "",
         dateOfBirth: profile.dateOfBirth || "",
         nationality: profile.nationality || "",
         country: profile.country || "",
+        city: profile.city || "",
         address: profile.address || "",
-        photoUrl: profile.photoUrl || "",
-        accountStatus: profile.accountStatus || "unknown",
-        identityStatus: profile.identityStatus || "unknown",
-        drivingStatus: profile.drivingStatus || "not_submitted"
+        postalCode: profile.postalCode || "",
+        gender: profile.gender || "",
+        photoUrl: profile.photoUrl || profile.profilePhotoUrl || "",
+        photoUploadId: profile.photoUploadId || null,
+        accountStatus: profile.accountStatus || envelope.accountStatus || "unknown",
+        identityStatus: profile.identityStatus || envelope.verification?.identity?.status || "not_submitted",
+        drivingStatus: profile.drivingStatus || envelope.verification?.driving?.status || "not_submitted"
     };
 }
 
 export function createProfileReviewPayload(original, changes) {
-    if (!changes || typeof changes !== "object") {
+    if (!changes || typeof changes !== "object" || Array.isArray(changes)) {
         throw new TypeError("Profile changes are required.");
     }
 
@@ -85,5 +75,3 @@ export function createProfileReviewPayload(original, changes) {
         submittedAt: new Date().toISOString()
     };
 }
-
-export { PROFILE_ENDPOINT };

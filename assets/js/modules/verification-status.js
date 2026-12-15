@@ -1,17 +1,11 @@
-
 /* =========================================================
-   SIR KONG RIDES — JS
-   verification-status.js
+   SIR KONG RIDES — Customer verification status
+   Backend GET /verification/status returns status strings.
    ========================================================= */
 
 const VERIFICATION_STATUSES = Object.freeze([
-    "not_submitted",
-    "pending",
-    "under_review",
-    "verified",
-    "rejected",
-    "expired",
-    "resubmission_required"
+    "not_submitted", "pending", "under_review", "verified",
+    "rejected", "expired", "resubmission_required"
 ]);
 
 const STATUS_LABELS = Object.freeze({
@@ -26,20 +20,12 @@ const STATUS_LABELS = Object.freeze({
 });
 
 export function normalizeVerificationStatus(value) {
-    const status = String(value || "")
-        .trim()
-        .toLowerCase()
-        .replace(/[\s-]+/g, "_");
-
-    return VERIFICATION_STATUSES.includes(status)
-        ? status
-        : "unknown";
+    const status = String(value || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
+    return VERIFICATION_STATUSES.includes(status) ? status : "unknown";
 }
 
 export function getVerificationStatusLabel(value) {
-    return STATUS_LABELS[
-        normalizeVerificationStatus(value)
-    ];
+    return STATUS_LABELS[normalizeVerificationStatus(value)];
 }
 
 export function isVerificationApproved(value) {
@@ -47,52 +33,32 @@ export function isVerificationApproved(value) {
 }
 
 export function canResubmitVerification(value) {
-    return [
-        "not_submitted",
-        "rejected",
-        "expired",
-        "resubmission_required"
-    ].includes(normalizeVerificationStatus(value));
+    return ["not_submitted", "rejected", "expired", "resubmission_required"].includes(normalizeVerificationStatus(value));
 }
 
 export function getVerificationStatusView(record = {}) {
-    const status = normalizeVerificationStatus(record.status);
-
+    const status = normalizeVerificationStatus(typeof record === "string" ? record : record.status);
     return {
         status,
         label: STATUS_LABELS[status],
         verified: status === "verified",
-        pending: [
-            "pending",
-            "under_review"
-        ].includes(status),
+        pending: ["pending", "under_review"].includes(status),
         canResubmit: canResubmitVerification(status),
-        rejectionReason: status === "rejected" &&
-            typeof record.rejectionReason === "string"
-                ? record.rejectionReason
-                : "",
-        reviewedAt: record.reviewedAt || null,
-        submittedAt: record.submittedAt || null
+        rejectionReason: status === "rejected" && typeof record?.rejectionReason === "string" ? record.rejectionReason : "",
+        reviewedAt: record?.reviewedAt || null,
+        submittedAt: record?.submittedAt || null
     };
 }
 
-export function getCustomerVerificationOverview({
-    identity = {},
-    driving = {}
-} = {}) {
+export function getCustomerVerificationOverview({ identity = {}, driving = {} } = {}) {
     const identityView = getVerificationStatusView(identity);
     const drivingView = getVerificationStatusView(driving);
-
     return {
         identity: identityView,
         driving: drivingView,
-
-        // Identity policy is configured by the business/backend.
-        // Driving verification remains optional for general registration.
         identityVerified: identityView.verified,
         drivingVerified: drivingView.verified,
-        drivingRequiredForSelfDrive:
-            driving.requiredForSelfDrive === true
+        drivingRequiredForSelfDrive: driving?.requiredForSelfDrive === true
     };
 }
 

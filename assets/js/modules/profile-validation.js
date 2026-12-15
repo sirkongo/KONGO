@@ -1,100 +1,64 @@
-
 /* =========================================================
-   SIR KONG RIDES — JS
-   profile-validation.js
+   SIR KONG RIDES — Profile validation
+   Matches src/validators/profile.validator.js.
    ========================================================= */
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_PATTERN = /^\+?[0-9\s().-]{7,20}$/;
+const PHONE_PATTERN = /^\+?[1-9]\d{7,14}$/;
 
-function isValidDate(value) {
-    return (
-        Boolean(value) &&
-        Number.isFinite(new Date(value).getTime())
-    );
+function normalizePhone(value) {
+    return String(value || "").replace(/[\s().-]/g, "");
 }
 
-function isFutureDate(value) {
-    return new Date(value).getTime() > Date.now();
+function validCalendarDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return false;
+    const date = new Date(`${value}T00:00:00.000Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
 export function validatePersonalProfile(data = {}) {
     const errors = {};
 
-    if (!data.firstName?.trim()) {
+    if (data.firstName !== undefined && !String(data.firstName).trim()) {
         errors.firstName = "Enter your first name.";
     }
-
-    if (!data.lastName?.trim()) {
+    if (data.lastName !== undefined && !String(data.lastName).trim()) {
         errors.lastName = "Enter your last name.";
     }
-
-    if (!data.email?.trim()) {
-        errors.email = "Enter your email address.";
-    } else if (!EMAIL_PATTERN.test(data.email.trim())) {
-        errors.email = "Enter a valid email address.";
+    if (data.phone && !PHONE_PATTERN.test(normalizePhone(data.phone))) {
+        errors.phone = "Enter a valid international phone number.";
     }
-
-    if (!data.phone?.trim()) {
-        errors.phone = "Enter your phone number.";
-    } else if (!PHONE_PATTERN.test(data.phone.trim())) {
-        errors.phone = "Enter a valid phone number.";
-    }
-
-    if (
-        data.dateOfBirth &&
-        !isValidDate(data.dateOfBirth)
-    ) {
+    if (data.dateOfBirth && !validCalendarDate(data.dateOfBirth)) {
         errors.dateOfBirth = "Enter a valid date of birth.";
-    } else if (
-        data.dateOfBirth &&
-        isFutureDate(data.dateOfBirth)
-    ) {
+    } else if (data.dateOfBirth && new Date(`${data.dateOfBirth}T00:00:00.000Z`).getTime() > Date.now()) {
         errors.dateOfBirth = "Date of birth cannot be in the future.";
     }
 
-    if (
-        data.country !== undefined &&
-        typeof data.country !== "string"
-    ) {
-        errors.country = "Select a valid country.";
+    for (const field of ["country", "city", "address", "postalCode", "nationality"]) {
+        if (data[field] !== undefined && typeof data[field] !== "string") {
+            errors[field] = `Enter a valid ${field === "postalCode" ? "postal code" : field}.`;
+        }
     }
 
-    if (
-        data.address !== undefined &&
-        typeof data.address !== "string"
-    ) {
-        errors.address = "Enter a valid address.";
+    if (data.gender && !["male", "female", "other", "prefer_not_to_say"].includes(String(data.gender).toLowerCase())) {
+        errors.gender = "Select a valid gender option.";
     }
 
-    return {
-        valid: Object.keys(errors).length === 0,
-        errors
-    };
+    return { valid: Object.keys(errors).length === 0, errors };
 }
 
 export function validateContactDetails(data = {}) {
     const errors = {};
-
-    if (!data.email?.trim() || !EMAIL_PATTERN.test(data.email.trim())) {
+    if (!String(data.email || "").trim() || !EMAIL_PATTERN.test(String(data.email).trim())) {
         errors.email = "Enter a valid email address.";
     }
-
-    if (!data.phone?.trim() || !PHONE_PATTERN.test(data.phone.trim())) {
-        errors.phone = "Enter a valid phone number.";
+    if (!String(data.phone || "").trim() || !PHONE_PATTERN.test(normalizePhone(data.phone))) {
+        errors.phone = "Enter a valid international phone number.";
     }
-
-    return {
-        valid: Object.keys(errors).length === 0,
-        errors
-    };
+    return { valid: Object.keys(errors).length === 0, errors };
 }
 
 export function validateProfileUpdate(data = {}) {
-    const personal = validatePersonalProfile(data);
-
-    return {
-        valid: personal.valid,
-        errors: personal.errors
-    };
+    const result = validatePersonalProfile(data);
+    return { valid: result.valid, errors: result.errors };
 }

@@ -1,57 +1,60 @@
+/* =========================================================
+   SIR KONG RIDES — Local document previews
+   Object URLs are temporary and must never be saved as uploads.
+   Supports image previews and PDF iframe previews.
+   ========================================================= */
 
 const activePreviews = new WeakMap();
 
-export function createDocumentPreview(file, imageElement) {
-    if (!(file instanceof File)) {
-        throw new TypeError("A valid file is required.");
+function isImageElement(element) {
+    return typeof HTMLImageElement !== "undefined" && element instanceof HTMLImageElement;
+}
+
+function isFrameElement(element) {
+    return typeof HTMLIFrameElement !== "undefined" && element instanceof HTMLIFrameElement;
+}
+
+export function createDocumentPreview(file, previewElement) {
+    if (typeof File === "undefined" || !(file instanceof File)) throw new TypeError("A valid file is required.");
+    if (!isImageElement(previewElement) && !isFrameElement(previewElement)) {
+        throw new TypeError("An image or iframe preview element is required.");
+    }
+    if (isImageElement(previewElement) && !file.type.startsWith("image/")) {
+        throw new TypeError("An image element can preview image files only.");
+    }
+    if (isFrameElement(previewElement) && file.type !== "application/pdf") {
+        throw new TypeError("An iframe preview supports PDF files only.");
     }
 
-    if (!(imageElement instanceof HTMLImageElement)) {
-        throw new TypeError("An image element is required.");
-    }
-
-    if (!file.type.startsWith("image/")) {
-        throw new TypeError("Only image previews are supported.");
-    }
-
-    revokeDocumentPreview(imageElement);
-
+    revokeDocumentPreview(previewElement);
     const objectUrl = URL.createObjectURL(file);
-
-    activePreviews.set(imageElement, objectUrl);
-    imageElement.src = objectUrl;
-    imageElement.hidden = false;
-
+    activePreviews.set(previewElement, objectUrl);
+    previewElement.src = objectUrl;
+    previewElement.hidden = false;
     return objectUrl;
 }
 
-export function revokeDocumentPreview(imageElement) {
-    const existingUrl = activePreviews.get(imageElement);
-
+export function revokeDocumentPreview(previewElement) {
+    const existingUrl = activePreviews.get(previewElement);
     if (existingUrl) {
         URL.revokeObjectURL(existingUrl);
-        activePreviews.delete(imageElement);
+        activePreviews.delete(previewElement);
     }
-
-    if (imageElement instanceof HTMLImageElement) {
-        imageElement.removeAttribute("src");
-        imageElement.hidden = true;
+    if (isImageElement(previewElement) || isFrameElement(previewElement)) {
+        previewElement.removeAttribute("src");
+        previewElement.hidden = true;
     }
 }
 
 export function clearDocumentPreviews(container) {
     if (!container?.querySelectorAll) return;
-
-    container.querySelectorAll("img").forEach(imageElement => {
-        revokeDocumentPreview(imageElement);
-    });
+    container.querySelectorAll("img, iframe").forEach(revokeDocumentPreview);
 }
 
-export function createPreviewForInput(input, imageElement) {
-    if (!(input instanceof HTMLInputElement) || !input.files?.length) {
-        revokeDocumentPreview(imageElement);
+export function createPreviewForInput(input, previewElement) {
+    if (typeof HTMLInputElement === "undefined" || !(input instanceof HTMLInputElement) || !input.files?.length) {
+        revokeDocumentPreview(previewElement);
         return null;
     }
-
-    return createDocumentPreview(input.files[0], imageElement);
+    return createDocumentPreview(input.files[0], previewElement);
 }

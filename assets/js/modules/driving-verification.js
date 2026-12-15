@@ -1,81 +1,55 @@
+/* =========================================================
+   SIR KONG RIDES — Driving licence verification
+   Backend route: /verification/driving
+   ========================================================= */
 
-const DRIVING_ENDPOINT = "/customer/driving";
+export const DRIVING_VERIFICATION_ENDPOINT = "/verification/driving";
+export const DRIVING_DOCUMENT_PURPOSE = "private_driving_licence_documents";
 
 export async function getDrivingVerification(api, options = {}) {
-    if (!api?.get) throw new Error("API client is unavailable.");
-
-    const response = await api.get(DRIVING_ENDPOINT, options);
-    return response?.data ?? response;
+    if (typeof api?.get !== "function") throw new Error("API client is unavailable.");
+    const response = await api.get("/verification/status", options);
+    const status = response?.driving ?? response?.verification?.driving ?? "not_submitted";
+    return typeof status === "string" ? { status } : status;
 }
 
 export async function submitDrivingVerification(api, payload, options = {}) {
-    if (!api?.post) throw new Error("API client is unavailable.");
-
-    validateDrivingDetails(payload);
-
-    return api.post(DRIVING_ENDPOINT, payload, options);
+    if (typeof api?.post !== "function") throw new Error("API client is unavailable.");
+    const validation = validateDrivingDetails(payload);
+    if (!validation.valid) {
+        const error = new Error("Driving licence details are invalid.");
+        error.validation = validation;
+        throw error;
+    }
+    return api.post(DRIVING_VERIFICATION_ENDPOINT, payload, options);
 }
 
 export async function updateDrivingVerification(api, payload, options = {}) {
-    if (!api?.put) throw new Error("API client is unavailable.");
-
-    validateDrivingDetails(payload);
-
-    return api.put(DRIVING_ENDPOINT, payload, options);
+    return submitDrivingVerification(api, payload, options);
 }
 
 export async function removeDrivingVerification(api, options = {}) {
-    if (!api?.delete) throw new Error("API client is unavailable.");
-
-    return api.delete(DRIVING_ENDPOINT, options);
+    if (typeof api?.delete !== "function") throw new Error("API client is unavailable.");
+    throw new Error("The backend does not expose a customer driving-verification deletion route.");
 }
 
 export function validateDrivingDetails(data = {}) {
     const errors = {};
-
-    if (!data.licenceNumber?.trim()) {
-        errors.licenceNumber = "Enter the driving licence number.";
+    if (typeof data.licenceNumber !== "string" || data.licenceNumber.trim().length < 3 || data.licenceNumber.trim().length > 100) {
+        errors.licenceNumber = "Enter a valid driving licence number.";
     }
-
-    if (!data.issuingCountry?.trim()) {
+    if (typeof data.issuingCountry !== "string" || !data.issuingCountry.trim() || data.issuingCountry.trim().length > 100) {
         errors.issuingCountry = "Select the issuing country.";
     }
-
-    if (
-        data.expiryDate &&
-        !Number.isFinite(new Date(data.expiryDate).getTime())
-    ) {
-        errors.expiryDate = "Enter a valid expiry date.";
+    const expiry = typeof data.expiryDate === "string" ? Date.parse(data.expiryDate) : NaN;
+    if (!Number.isFinite(expiry) || expiry <= Date.now()) {
+        errors.expiryDate = "Enter a valid future driving licence expiry date.";
     }
-
-    if (
-        data.expiryDate &&
-        new Date(data.expiryDate).getTime() < Date.now()
-    ) {
-        errors.expiryDate = "The driving licence has expired.";
-    }
-
-    return {
-        valid: Object.keys(errors).length === 0,
-        errors
-    };
+    return { valid: Object.keys(errors).length === 0, errors };
 }
 
 export function normalizeDrivingStatus(value) {
-    const allowed = [
-        "not_submitted",
-        "pending",
-        "under_review",
-        "verified",
-        "rejected",
-        "expired",
-        "resubmission_required"
-    ];
-
-    const status = String(value || "")
-        .trim()
-        .toLowerCase()
-        .replace(/[\s-]+/g, "_");
-
+    const allowed = ["not_submitted", "pending", "under_review", "verified", "rejected", "expired", "resubmission_required"];
+    const status = String(value || "").trim().toLowerCase().replace(/[\s-]+/g, "_");
     return allowed.includes(status) ? status : "unknown";
 }

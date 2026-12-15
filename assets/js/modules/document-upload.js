@@ -1,9 +1,12 @@
+/* =========================================================
+   SIR KONG RIDES — Private document upload preparation
+   Backend multipart field: file
+   ========================================================= */
 
 import { validateDocumentFile } from "./document-validation.js";
 
 export function prepareDocumentUpload(file, options = {}) {
     const validation = validateDocumentFile(file, options);
-
     if (!validation.valid) {
         const error = new Error("The selected document is not valid.");
         error.validation = validation;
@@ -11,62 +14,35 @@ export function prepareDocumentUpload(file, options = {}) {
     }
 
     const formData = new FormData();
-    formData.append(
-        options.fieldName || "document",
-        file,
-        file.name
-    );
-
-    if (options.documentType) {
-        formData.append("documentType", options.documentType);
-    }
-
-    if (options.side) {
-        formData.append("side", options.side);
-    }
-
+    formData.append(options.fieldName || "file", file, file.name);
+    if (options.purpose) formData.append("purpose", options.purpose);
+    if (options.documentType) formData.append("documentType", options.documentType);
+    if (options.side) formData.append("side", options.side);
+    if (options.relatedEntityId) formData.append("relatedEntityId", options.relatedEntityId);
     return formData;
 }
 
 export async function uploadDocument({
-    file,
-    uploader,
-    documentType,
-    side,
-    fieldName,
-    validationOptions = {},
-    signal,
-    onProgress
+    file, uploader, purpose, documentType, side, fieldName,
+    relatedEntityId, validationOptions = {}, signal, onProgress
 } = {}) {
     if (typeof uploader !== "function") {
-        throw new Error(
-            "A secure backend document-upload handler has not been configured."
-        );
+        throw new Error("A secure backend document-upload handler has not been configured.");
     }
+    if (!purpose) throw new Error("A private document upload purpose is required.");
 
     const formData = prepareDocumentUpload(file, {
         ...validationOptions,
+        purpose,
         documentType,
         side,
-        fieldName
+        fieldName,
+        relatedEntityId
     });
 
-    // The injected uploader must use the approved private storage flow.
-    // Do not save local preview URLs as permanent document references.
-    return uploader(formData, {
-        signal,
-        onProgress,
-        documentType,
-        side
-    });
+    return uploader(formData, { signal, onProgress, purpose, documentType, side });
 }
 
 export function removePendingDocument(fileState = {}) {
-    return {
-        ...fileState,
-        file: null,
-        upload: null,
-        status: "removed",
-        error: null
-    };
+    return { ...fileState, file: null, upload: null, status: "removed", error: null };
 }
