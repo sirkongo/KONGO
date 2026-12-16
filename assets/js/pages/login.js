@@ -1,4 +1,3 @@
-
 /* =========================================================
    SIR KONG RIDES — JS
    File: assets/js/pages/login.js
@@ -17,6 +16,10 @@ export function initLoginPage({ auth } = {}) {
     const accountStatus = document.getElementById("login-account-status");
     const submit = form?.querySelector('[data-action="login"]');
 
+    const passwordToggles = document.querySelectorAll(
+        '[data-action="toggle-password"]'
+    );
+
     function show(element, visible) {
         if (element) element.hidden = !visible;
     }
@@ -28,7 +31,10 @@ export function initLoginPage({ auth } = {}) {
     function setBusy(busy) {
         if (submit) submit.disabled = busy;
         show(loading, busy);
-        if (form) form.setAttribute("aria-busy", String(busy));
+
+        if (form) {
+            form.setAttribute("aria-busy", String(busy));
+        }
     }
 
     function friendlyError(err) {
@@ -54,6 +60,64 @@ export function initLoginPage({ auth } = {}) {
 
         return getSafeAppReturnUrl(returnTo, "dashboard.html");
     }
+
+    /* =====================================================
+       PASSWORD VISIBILITY TOGGLE
+       ===================================================== */
+
+    function handlePasswordToggle(event) {
+        const target = event.target instanceof Element
+            ? event.target
+            : event.target?.parentElement;
+
+        const toggle = target?.closest(
+            '[data-action="toggle-password"]'
+        );
+
+        if (!toggle || !password) return;
+
+        // Prevent the button from submitting the login form.
+        event.preventDefault();
+        event.stopPropagation();
+
+        const isCurrentlyHidden = password.type === "password";
+
+        password.type = isCurrentlyHidden ? "text" : "password";
+
+        toggle.type = "button";
+
+        toggle.setAttribute(
+            "aria-pressed",
+            String(isCurrentlyHidden)
+        );
+
+        toggle.setAttribute(
+            "aria-label",
+            isCurrentlyHidden ? "Hide password" : "Show password"
+        );
+
+        toggle.setAttribute(
+            "title",
+            isCurrentlyHidden ? "Hide password" : "Show password"
+        );
+
+        password.focus();
+    }
+
+    passwordToggles.forEach((toggle) => {
+        // Ensure visibility buttons never submit the form.
+        if (toggle instanceof HTMLButtonElement) {
+            toggle.type = "button";
+        }
+
+        toggle.setAttribute("aria-pressed", "false");
+    });
+
+    document.addEventListener("click", handlePasswordToggle);
+
+    /* =====================================================
+       LOGIN SUBMISSION
+       ===================================================== */
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -105,42 +169,44 @@ export function initLoginPage({ auth } = {}) {
 
             setMessage(status, "Login successful. Redirecting…");
 
-            // Preserve the original protected-page destination.
             window.location.replace(getReturnDestination());
+
         } catch (err) {
             show(error, true);
             setMessage(error, friendlyError(err));
+
         } finally {
             setBusy(false);
         }
     }
 
+    /* =====================================================
+       REGISTRATION MESSAGE
+       ===================================================== */
+
     const query = new URLSearchParams(window.location.search);
+
     if (query.get("registered") === "1") {
-        setMessage(status, "Your account has been created. Sign in to continue.");
+        setMessage(
+            status,
+            "Your account has been created. Sign in to continue."
+        );
     }
 
+    /* =====================================================
+       EVENT LISTENERS
+       ===================================================== */
+
     form?.addEventListener("submit", handleSubmit);
-
-    document.addEventListener("click", (event) => {
-        const toggle = event.target.closest(
-            '[data-action="toggle-password"]'
-        );
-
-        if (!toggle || !password) return;
-
-        const visible = password.type === "password";
-        password.type = visible ? "text" : "password";
-        toggle.setAttribute("aria-pressed", String(visible));
-        toggle.setAttribute(
-            "aria-label",
-            visible ? "Hide password" : "Show password"
-        );
-    });
 
     return {
         destroy() {
             form?.removeEventListener("submit", handleSubmit);
+
+            document.removeEventListener(
+                "click",
+                handlePasswordToggle
+            );
         }
     };
 }
