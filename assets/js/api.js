@@ -7,7 +7,17 @@
 
 import config, { getApiUrl } from "./config.js";
 
-let accessToken = null;
+const ACCESS_TOKEN_KEY = "skr_access_token";
+
+function readStoredAccessToken() {
+  try {
+    return window.sessionStorage.getItem(ACCESS_TOKEN_KEY) || null;
+  } catch {
+    return null;
+  }
+}
+
+let accessToken = readStoredAccessToken();
 let refreshPromise = null;
 
 export class ApiError extends Error {
@@ -24,6 +34,16 @@ export function setAccessToken(token) {
   accessToken = typeof token === "string" && token.trim()
     ? token.trim()
     : null;
+
+  try {
+    if (accessToken) {
+      window.sessionStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
+    } else {
+      window.sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+    }
+  } catch {
+    // Keep the in-memory token available if browser storage is unavailable.
+  }
 }
 
 export function getAccessToken() {
@@ -32,6 +52,12 @@ export function getAccessToken() {
 
 export function clearAccessToken() {
   accessToken = null;
+
+  try {
+    window.sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+  } catch {
+    // Storage may be unavailable in restricted browser contexts.
+  }
 }
 
 function getCookie(name) {

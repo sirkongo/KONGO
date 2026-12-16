@@ -116,9 +116,11 @@ async function redirectAuthenticatedAuthPage(page) {
     return false;
   }
 
-  const user = await auth.initialize();
+  // Auth pages should not trigger a cookie refresh when the visitor has no
+  // stored access token. A restored token is still verified through /auth/me.
+  const user = await auth.initialize({ refreshIfMissing: false });
 
-  if (user && auth.isAuthenticated && page === "login") {
+  if (user && auth.isAuthenticated && (page === "login" || page === "register")) {
     window.location.replace(getSafeReturnUrl());
     return true;
   }

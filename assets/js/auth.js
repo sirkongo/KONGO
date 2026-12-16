@@ -39,16 +39,23 @@ export const auth = {
     return Boolean(currentUser && getAccessToken());
   },
 
-  async initialize() {
+  async initialize({ refreshIfMissing = true } = {}) {
     if (initializationPromise) return initializationPromise;
 
     initializationPromise = (async () => {
       try {
-        const refreshed = await api.refresh();
+        // Reuse the access token restored by api.js before attempting a refresh.
+        if (!getAccessToken()) {
+          if (!refreshIfMissing) {
+            currentUser = null;
+            return null;
+          }
 
-        if (!refreshed) {
-          currentUser = null;
-          return null;
+          const refreshed = await api.refresh();
+          if (!refreshed) {
+            currentUser = null;
+            return null;
+          }
         }
 
         const data = await api.get(config.AUTH.ME_PATH);
