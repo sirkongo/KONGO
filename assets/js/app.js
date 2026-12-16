@@ -100,11 +100,10 @@ function getSafeReturnUrl() {
 
 async function enforceAuthentication(page) {
   // Public pages also need the current authentication state so their shared
-  // header can show the correct actions. Do not attempt a cookie refresh when
-  // there is no stored access token; this avoids invalid-refresh requests for
-  // visitors who are simply browsing while logged out.
+  // header can show the correct actions. Restore the session from the refresh
+  // cookie when the access token is not present, before rendering the header.
   if (!isProtectedPage(page)) {
-    await auth.initialize({ refreshIfMissing: false });
+    await auth.initialize();
     return true;
   }
 
