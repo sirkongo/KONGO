@@ -157,12 +157,21 @@ export function initRegisterPage({ auth } = {}) {
                 throw result?.error || new Error("Registration was not confirmed.");
             }
 
-            message(status, "Your account has been created. You can now sign in.");
+            // Registration creates the account; sign in immediately so the
+            // dashboard receives an authenticated session and access token.
+            await auth.login({
+                email: data.email,
+                password: data.password
+            });
 
-            // Registration does not create a session; continue to login.
-            const loginUrl = new URL("login.html", window.location.href);
-            loginUrl.searchParams.set("registered", "1");
-            window.location.replace(loginUrl.toString());
+            if (!auth.isAuthenticated) {
+                throw new Error(
+                    "Your account was created, but automatic sign-in failed. Please sign in."
+                );
+            }
+
+            message(status, "Your account has been created. Redirecting to your dashboard…");
+            window.location.replace(new URL("dashboard.html", window.location.href).toString());
         } catch (err) {
             const code = err?.code || "";
 
