@@ -87,6 +87,7 @@ const config = {
   },
 
   PROTECTED_PAGES: [
+    "fleet",
     "dashboard",
     "bookings",
     "booking-details",
