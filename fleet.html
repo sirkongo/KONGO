@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,65 +6,60 @@
     <meta name="theme-color" content="#0b1830">
 
     <title>Our Fleet | SIR KONG RIDES</title>
-<!-- ==========================================
-     4. APPLE / IOS SUPPORT
-     ========================================== -->
-<link
-    rel="apple-touch-icon"
-    sizes="180x180"
-    href="assets/icons/apple-touch-icon.png"
->
 
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SIR KONG RIDES">
+    <!-- APPLE / IOS SUPPORT -->
+    <link
+        rel="apple-touch-icon"
+        sizes="180x180"
+        href="assets/icons/apple-touch-icon.png"
+    >
 
-<!-- ==========================================
-     5. FAVICON SYSTEM
-     ========================================== -->
-<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SIR KONG RIDES">
 
-<link
-    rel="icon"
-    type="image/png"
-    sizes="16x16"
-    href="assets/icons/favicon-16x16.png"
->
+    <!-- FAVICON SYSTEM -->
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
-<link
-    rel="icon"
-    type="image/png"
-    sizes="32x32"
-    href="assets/icons/favicon-32x32.png"
->
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="16x16"
+        href="assets/icons/favicon-16x16.png"
+    >
 
-<link
-    rel="icon"
-    type="image/png"
-    sizes="192x192"
-    href="assets/icons/android-chrome-192x192.png"
->
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="32x32"
+        href="assets/icons/favicon-32x32.png"
+    >
 
-<link
-    rel="icon"
-    type="image/png"
-    sizes="512x512"
-    href="assets/icons/android-chrome-512x512.png"
->
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="192x192"
+        href="assets/icons/android-chrome-192x192.png"
+    >
 
-<link rel="shortcut icon" href="assets/icons/favicon.svg">
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="512x512"
+        href="assets/icons/android-chrome-512x512.png"
+    >
 
-<!-- ==========================================
-     6. PWA / ANDROID SUPPORT
-     ========================================== -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1830">
+    <link rel="shortcut icon" href="assets/icons/favicon.svg">
+
+    <!-- PWA / ANDROID SUPPORT -->
+    <link rel="manifest" href="manifest.json">
+
     <meta
         name="description"
         content="Browse the SIR KONG RIDES vehicle fleet and explore available rental options."
     >
 
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="noindex, nofollow">
 
     <!-- CORE CSS -->
     <link rel="stylesheet" href="assets/css/reset.css">
@@ -94,96 +88,137 @@
 
     <!-- RESPONSIVE CSS -->
     <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <!-- FOOTER: DESKTOP ONLY -->
+    <style>
+        @media (max-width: 767px) {
+            .site-footer[data-component="public-footer"] {
+                display: none !important;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .site-footer[data-component="public-footer"] {
+                display: block;
+            }
+        }
+    </style>
 </head>
 
 <body data-page="fleet">
 
     <!-- =====================================================
-         PUBLIC HEADER
+         CUSTOMER HEADER
          ===================================================== -->
 
-    <header class="site-header" data-component="public-header">
+    <header class="customer-header">
 
-        <div class="header-container">
+        <a
+            class="brand"
+            href="dashboard.html"
+            aria-label="SIR KONG RIDES dashboard"
+        >
+            <img
+                src="assets/images/logo/logo.png"
+                alt="SIR KONG RIDES"
+                class="brand__logo"
+            >
+        </a>
 
-            <a class="brand" href="index.html" aria-label="SIR KONG RIDES homepage">
+        <div class="customer-header__actions">
 
-                <img
-                    src="assets/images/logo/logo.png"
-                    alt="SIR KONG RIDES"
-                    class="brand-logo"
-                >
+            <a
+                href="notifications.html"
+                class="icon-button"
+                aria-label="Notifications"
+            >
+                <span class="icon-button__icon" aria-hidden="true">♧</span>
 
-                <span class="brand-name">SIR KONG RIDES</span>
-
+                <span
+                    class="notification-indicator"
+                    data-notification-indicator
+                    hidden
+                ></span>
             </a>
 
             <button
-                class="mobile-menu-toggle"
+                class="avatar-button"
                 type="button"
-                aria-label="Open navigation menu"
+                data-profile-menu-trigger
+                aria-label="Open account menu"
                 aria-expanded="false"
-                aria-controls="primary-navigation"
-                data-action="toggle-navigation"
             >
-                <span class="menu-icon" aria-hidden="true"></span>
+                <img
+                    src="assets/images/profiles/default-avatar.png"
+                    alt=""
+                    data-user-avatar
+                >
             </button>
-
-            <nav
-                class="primary-navigation"
-                id="primary-navigation"
-                aria-label="Main navigation"
-            >
-
-                <ul class="navigation-list">
-
-                    <li>
-                        <a href="index.html">Home</a>
-                    </li>
-
-                    <li>
-                        <a href="fleet.html" aria-current="page">Our Fleet</a>
-                    </li>
-
-                    <li>
-                        <a href="services.html">Services</a>
-                    </li>
-
-                    <li>
-                        <a href="destinations.html">Destinations</a>
-                    </li>
-
-                    <li>
-                        <a href="about.html">About Us</a>
-                    </li>
-
-                    <li>
-                        <a href="contact.html">Contact</a>
-                    </li>
-
-                </ul>
-
-            </nav>
-
-            <div class="header-actions">
-
-                <a class="button button-text" href="login.html">
-                    Login
-                </a>
-
-                <a class="button button-outline" href="register.html">
-                    Register
-                </a>
-
-                <a class="button button-primary" href="booking.html">
-                    Book Now
-                </a>
-
-            </div>
 
         </div>
 
     </header>
+
+
+    <!-- =====================================================
+         CUSTOMER SIDEBAR
+         ===================================================== -->
+
+    <aside
+        class="customer-sidebar"
+        data-customer-sidebar
+        aria-label="Customer navigation"
+    >
+
+        <nav class="customer-sidebar__nav">
+
+            <a href="dashboard.html" class="customer-nav-link">
+                <span aria-hidden="true">▦</span>
+                Dashboard
+            </a>
+
+            <a href="bookings.html" class="customer-nav-link">
+                <span aria-hidden="true">▤</span>
+                My Bookings
+            </a>
+
+            <a href="rentals.html" class="customer-nav-link">
+                <span aria-hidden="true">🚘</span>
+                My Rentals
+            </a>
+
+            <a
+                href="fleet.html"
+                class="customer-nav-link is-active"
+                aria-current="page"
+            >
+                <span aria-hidden="true">▣</span>
+                Browse Fleet
+            </a>
+
+            <a href="profile.html" class="customer-nav-link">
+                <span aria-hidden="true">♙</span>
+                My Profile
+            </a>
+
+            <a href="notifications.html" class="customer-nav-link">
+                <span aria-hidden="true">♧</span>
+                Notifications
+            </a>
+
+            <a href="support.html" class="customer-nav-link">
+                <span aria-hidden="true">ⓘ</span>
+                Support
+            </a>
+
+            <a href="settings.html" class="customer-nav-link">
+                <span aria-hidden="true">⚙</span>
+                Settings
+            </a>
+
+        </nav>
+
+    </aside>
 
 
     <!-- =====================================================
@@ -198,13 +233,11 @@
 
         <section class="page-hero fleet-page-hero">
 
-            <!-- Hero background image -->
             <div
                 class="fleet-hero-background"
                 aria-hidden="true"
             ></div>
 
-            <!-- Dark overlay -->
             <div
                 class="fleet-hero-overlay"
                 aria-hidden="true"
@@ -213,19 +246,7 @@
             <div class="container fleet-hero-container">
 
                 <nav class="breadcrumbs" aria-label="Breadcrumb">
-
-                    <ol>
-
-                        <li>
-                            <a href="index.html">Home</a>
-                        </li>
-
-                        <li aria-current="page">
-                            Our Fleet
-                        </li>
-
-                    </ol>
-
+                    <ol></ol>
                 </nav>
 
                 <div class="page-heading fleet-hero-content">
@@ -300,94 +321,70 @@
 
                 <div class="fleet-brands-grid">
 
-                    <!-- MERCEDES-BENZ -->
-
                     <div class="fleet-brand-item">
 
                         <div class="fleet-brand-logo">
-
                             <img
                                 src="assets/images/logo/benz.jpeg"
                                 alt="Mercedes-Benz logo"
                                 loading="lazy"
                             >
-
                         </div>
 
                         <h3>Mercedes-Benz</h3>
 
                     </div>
 
-
-                    <!-- TOYOTA -->
-
                     <div class="fleet-brand-item">
 
                         <div class="fleet-brand-logo">
-
                             <img
                                 src="assets/images/logo/toyota.jpeg"
                                 alt="Toyota logo"
                                 loading="lazy"
                             >
-
                         </div>
 
                         <h3>Toyota</h3>
 
                     </div>
 
-
-                    <!-- BMW -->
-
                     <div class="fleet-brand-item">
 
                         <div class="fleet-brand-logo">
-
                             <img
                                 src="assets/images/logo/bmw.jpeg"
                                 alt="BMW logo"
                                 loading="lazy"
                             >
-
                         </div>
 
                         <h3>BMW</h3>
 
                     </div>
 
-
-                    <!-- NISSAN -->
-
                     <div class="fleet-brand-item">
 
                         <div class="fleet-brand-logo">
-
                             <img
                                 src="assets/images/logo/nissan.jpeg"
                                 alt="Nissan logo"
                                 loading="lazy"
                             >
-
                         </div>
 
                         <h3>Nissan</h3>
 
                     </div>
 
-
-                    <!-- HONDA -->
-
                     <div class="fleet-brand-item">
 
                         <div class="fleet-brand-logo">
-
                             <img
                                 src="assets/images/logo/honda.jpeg"
                                 alt="Honda logo"
                                 loading="lazy"
                             >
-
                         </div>
 
                         <h3>Honda</h3>
@@ -409,10 +406,7 @@
 
             <div class="container">
 
-
-                <!-- =============================================
-                     SEARCH PANEL
-                     ============================================= -->
+                <!-- SEARCH PANEL -->
 
                 <div class="fleet-search-panel">
 
@@ -455,9 +449,7 @@
                 </div>
 
 
-                <!-- =============================================
-                     CATEGORY FILTER CHIPS
-                     ============================================= -->
+                <!-- CATEGORY FILTER CHIPS -->
 
                 <div class="fleet-category-section">
 
@@ -480,16 +472,12 @@
                             All Vehicles
                         </button>
 
-                        <!-- Additional categories come from supported API data. -->
-
                     </div>
 
                 </div>
 
 
-                <!-- =============================================
-                     FILTER AND SORT TOOLBAR
-                     ============================================= -->
+                <!-- FILTER AND SORT TOOLBAR -->
 
                 <div class="fleet-toolbar">
 
@@ -502,11 +490,8 @@
                             aria-controls="fleet-filters"
                             data-action="toggle-filters"
                         >
-
                             <span aria-hidden="true">☰</span>
-
                             Filters
-
                         </button>
 
                         <p
@@ -518,7 +503,6 @@
                         </p>
 
                     </div>
-
 
                     <div class="fleet-toolbar-right">
 
@@ -552,7 +536,6 @@
 
                         </div>
 
-
                         <div
                             class="fleet-view-toggle"
                             data-feature="grid-list-view"
@@ -584,16 +567,11 @@
                 </div>
 
 
-                <!-- =============================================
-                     FILTER AND RESULTS LAYOUT
-                     ============================================= -->
+                <!-- FILTER AND RESULTS LAYOUT -->
 
                 <div class="fleet-content-layout">
 
-
-                    <!-- =========================================
-                         FILTER SIDEBAR
-                         ========================================= -->
+                    <!-- FILTER SIDEBAR -->
 
                     <aside
                         class="fleet-filter-panel"
@@ -616,14 +594,10 @@
 
                         </div>
 
-
                         <form
                             id="fleet-filter-form"
                             data-form="fleet-filters"
                         >
-
-
-                            <!-- CATEGORY -->
 
                             <fieldset class="filter-group">
 
@@ -632,14 +606,9 @@
                                 <div
                                     class="filter-options"
                                     data-filter-options="category"
-                                >
-                                    <!-- API-supported categories are rendered here. -->
-                                </div>
+                                ></div>
 
                             </fieldset>
-
-
-                            <!-- BRAND -->
 
                             <fieldset class="filter-group">
 
@@ -648,14 +617,9 @@
                                 <div
                                     class="filter-options"
                                     data-filter-options="brand"
-                                >
-                                    <!-- API-supported brands are rendered here. -->
-                                </div>
+                                ></div>
 
                             </fieldset>
-
-
-                            <!-- PRICE RANGE -->
 
                             <fieldset class="filter-group">
 
@@ -701,9 +665,6 @@
 
                             </fieldset>
 
-
-                            <!-- TRANSMISSION -->
-
                             <fieldset class="filter-group">
 
                                 <legend>Transmission</legend>
@@ -711,14 +672,9 @@
                                 <div
                                     class="filter-options"
                                     data-filter-options="transmission"
-                                >
-                                    <!-- Inventory-supported options. -->
-                                </div>
+                                ></div>
 
                             </fieldset>
-
-
-                            <!-- FUEL -->
 
                             <fieldset class="filter-group">
 
@@ -727,14 +683,9 @@
                                 <div
                                     class="filter-options"
                                     data-filter-options="fuel"
-                                >
-                                    <!-- Inventory-supported options. -->
-                                </div>
+                                ></div>
 
                             </fieldset>
-
-
-                            <!-- PASSENGER CAPACITY -->
 
                             <fieldset class="filter-group">
 
@@ -743,14 +694,9 @@
                                 <div
                                     class="filter-options"
                                     data-filter-options="capacity"
-                                >
-                                    <!-- Supported passenger capacity options. -->
-                                </div>
+                                ></div>
 
                             </fieldset>
-
-
-                            <!-- AVAILABILITY -->
 
                             <fieldset class="filter-group">
 
@@ -759,14 +705,9 @@
                                 <div
                                     class="filter-options"
                                     data-filter-options="availability"
-                                >
-                                    <!-- Backend-supported availability options. -->
-                                </div>
+                                ></div>
 
                             </fieldset>
-
-
-                            <!-- RENTAL TYPE -->
 
                             <fieldset class="filter-group">
 
@@ -775,14 +716,9 @@
                                 <div
                                     class="filter-options"
                                     data-filter-options="rental-type"
-                                >
-                                    <!-- Supported rental types. -->
-                                </div>
+                                ></div>
 
                             </fieldset>
-
-
-                            <!-- FEATURES -->
 
                             <fieldset class="filter-group">
 
@@ -791,14 +727,9 @@
                                 <div
                                     class="filter-options"
                                     data-filter-options="features"
-                                >
-                                    <!-- Features from actual vehicle records. -->
-                                </div>
+                                ></div>
 
                             </fieldset>
-
-
-                            <!-- FILTER ACTIONS -->
 
                             <div class="filter-actions">
 
@@ -825,14 +756,9 @@
                     </aside>
 
 
-                    <!-- =========================================
-                         VEHICLE RESULTS
-                         ========================================= -->
+                    <!-- VEHICLE RESULTS -->
 
                     <div class="fleet-results-area">
-
-
-                        <!-- VEHICLE GRID -->
 
                         <div
                             class="vehicle-grid"
@@ -972,15 +898,17 @@
 
 
     <!-- =====================================================
-         PUBLIC FOOTER
+         PUBLIC FOOTER — DESKTOP ONLY
          ===================================================== -->
 
-    <footer class="site-footer" data-component="public-footer">
+    <footer
+        class="site-footer"
+        data-component="public-footer"
+    >
 
         <div class="container">
 
             <div class="footer-main">
-
 
                 <!-- FOOTER BRAND -->
 
@@ -1096,6 +1024,86 @@
         </div>
 
     </footer>
+
+
+    <!-- =====================================================
+         CUSTOMER BOTTOM NAVIGATION
+         ===================================================== -->
+
+    <nav
+        class="customer-bottom-nav"
+        aria-label="Main navigation"
+    >
+
+        <a href="dashboard.html" class="bottom-nav-link">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="8" height="8" rx="2" />
+                <rect x="13" y="3" width="8" height="5" rx="2" />
+                <rect x="13" y="10" width="8" height="11" rx="2" />
+                <rect x="3" y="13" width="8" height="8" rx="2" />
+            </svg>
+
+            <span>Home</span>
+
+        </a>
+
+
+        <a href="bookings.html" class="bottom-nav-link">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <path d="M8 7h8M8 11h8M8 15h5" />
+                <path d="M8 3V2M16 3V2" />
+            </svg>
+
+            <span>Bookings</span>
+
+        </a>
+
+
+        <a
+            href="fleet.html"
+            class="bottom-nav-link is-active"
+            aria-current="page"
+        >
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6" />
+                <path d="M3 13h18v5H3z" />
+                <path d="M6 18v2M18 18v2M7 13l1-4h8l1 4" />
+                <circle cx="7" cy="16" r="1" />
+                <circle cx="17" cy="16" r="1" />
+            </svg>
+
+            <span>Fleet</span>
+
+        </a>
+
+
+        <a href="wishlist.html" class="bottom-nav-link">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z" />
+            </svg>
+
+            <span>Wishlist</span>
+
+        </a>
+
+
+        <a href="profile.html" class="bottom-nav-link">
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+
+            <span>Account</span>
+
+        </a>
+
+    </nav>
 
 
     <!-- =====================================================
