@@ -99,7 +99,14 @@ function getSafeReturnUrl() {
 }
 
 async function enforceAuthentication(page) {
-  if (!isProtectedPage(page)) return true;
+  // Public pages also need the current authentication state so their shared
+  // header can show the correct actions. Do not attempt a cookie refresh when
+  // there is no stored access token; this avoids invalid-refresh requests for
+  // visitors who are simply browsing while logged out.
+  if (!isProtectedPage(page)) {
+    await auth.initialize({ refreshIfMissing: false });
+    return true;
+  }
 
   const user = await auth.initialize();
 
@@ -116,9 +123,9 @@ async function redirectAuthenticatedAuthPage(page) {
     return false;
   }
 
-  // Auth pages should not trigger a cookie refresh when the visitor has no
-  // stored access token. A restored token is still verified through /auth/me.
-  const user = await auth.initialize({ refreshIfMissing: false });
+  // Authentication was already initialized during bootstrap. Reuse that
+  // result instead of sending a second /auth/me request on auth pages.
+  const user = auth.user;
 
   if (user && auth.isAuthenticated && (page === "login" || page === "register")) {
     window.location.replace(getSafeReturnUrl());

@@ -61,8 +61,15 @@ export const auth = {
         const data = await api.get(config.AUTH.ME_PATH);
         currentUser = normalizeUser(data);
         return currentUser;
-      } catch {
-        clearAccessToken();
+      } catch (error) {
+        // A network error or temporary server failure does not prove that the
+        // saved access token is invalid. Keep it so the next page load can
+        // verify the session again. Clear it only after an authorization
+        // rejection from the backend.
+        if (error?.status === 401 || error?.status === 403) {
+          clearAccessToken();
+        }
+
         currentUser = null;
         return null;
       }

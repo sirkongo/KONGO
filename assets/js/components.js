@@ -88,6 +88,41 @@ function initializeCurrentYear() {
   });
 }
 
+function initializePublicAuthActions(user) {
+  const authenticated = Boolean(user);
+
+  document.querySelectorAll(".header-actions a[href]").forEach(link => {
+    let page = "";
+
+    try {
+      page = new URL(link.getAttribute("href"), document.baseURI)
+        .pathname
+        .split("/")
+        .pop()
+        .replace(/\\.html?$/i, "")
+        .toLowerCase();
+    } catch {
+      return;
+    }
+
+    if (page !== "login" && page !== "register") return;
+
+    link.hidden = authenticated;
+
+    if (authenticated) {
+      // The explicit important rule also handles button classes that define
+      // their own display value and could otherwise override the hidden state.
+      link.style.setProperty("display", "none", "important");
+      link.setAttribute("aria-hidden", "true");
+      link.setAttribute("tabindex", "-1");
+    } else {
+      link.style.removeProperty("display");
+      link.removeAttribute("aria-hidden");
+      link.removeAttribute("tabindex");
+    }
+  });
+}
+
 function initializeUserLabels(user) {
   if (!user) return;
 
@@ -120,10 +155,12 @@ export function initializeComponents(user = null) {
   initializeModals();
   initializeCurrentYear();
   initializeUserLabels(user);
+  initializePublicAuthActions(user);
 }
 
 export function updateUserComponents(user) {
   initializeUserLabels(user);
+  initializePublicAuthActions(user);
 }
 
 export default initializeComponents;
