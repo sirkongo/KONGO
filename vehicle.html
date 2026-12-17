@@ -116,69 +116,50 @@
 <body data-page="vehicle">
 
     <!-- PUBLIC HEADER -->
-    <header class="site-header" data-component="public-header">
+   <header class="customer-header">
+    <a class="brand" href="index.html" aria-label="SIR KONG RIDES home">
+        <img src="assets/images/logo/logo.png" alt="SIR KONG RIDES" class="brand__logo">
+    </a>
+    
+    <div class="customer-header__actions">
+        <a href="notifications.html" class="icon-button" aria-label="Notifications">
+            <span class="icon-button__icon" aria-hidden="true">♧</span>
+            <span class="notification-indicator" data-notification-indicator hidden></span>
+        </a>
+        <button class="avatar-button" type="button" data-profile-menu-trigger aria-label="Open account menu" aria-expanded="false">
+            <img src="assets/images/profiles/default-avatar.png" alt="" data-user-avatar>
+        </button>
+    </div>
+</header>
 
-        <div class="header-container">
-
-            <a class="brand" href="index.html" aria-label="SIR KONG RIDES homepage">
-                <img
-                    src="assets/images/logo/logo.png"
-                    alt="SIR KONG RIDES"
-                    class="brand-logo"
-                >
-                <span class="brand-name">SIR KONG RIDES</span>
-            </a>
-
-            <div class="header-quick-actions" aria-label="Account shortcuts">
-
-                <a
-                    class="header-icon-link"
-                    href="profile.html"
-                    aria-label="My profile"
-                    title="My profile"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/>
-                    </svg>
-                </a>
-
-                <a
-                    class="header-icon-link"
-                    href="wishlist.html"
-                    aria-label="My favourites"
-                    title="My favourites"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/>
-                    </svg>
-                </a>
-
-            </div>
-
-            <nav
-                class="primary-navigation"
-                id="primary-navigation"
-                aria-label="Main navigation"
-            >
-                <ul class="navigation-list">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="fleet.html" aria-current="page">Our Fleet</a></li>
-                    <li><a href="services.html">Services</a></li>
-                    <li><a href="destinations.html">Destinations</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-
-            <div class="header-actions">
-                <a class="button button-text" href="login.html">Login</a>
-                <a class="button button-outline" href="register.html">Register</a>
-                <a class="button button-primary" href="booking.html">Book Now</a>
-            </div>
-
-        </div>
-
-    </header>
+<aside class="customer-sidebar" data-customer-sidebar aria-label="Customer navigation">
+    <nav class="customer-sidebar__nav">
+        <a href="dashboard.html" class="customer-nav-link is-active" aria-current="page">
+            <span aria-hidden="true">▦</span> Dashboard
+        </a>
+        <a href="bookings.html" class="customer-nav-link">
+            <span aria-hidden="true">▤</span> My Bookings
+        </a>
+        <a href="rentals.html" class="customer-nav-link">
+            <span aria-hidden="true">🚘</span> My Rentals
+        </a>
+        <a href="fleet.html" class="customer-nav-link">
+            <span aria-hidden="true">▣</span> Browse Fleet
+        </a>
+        <a href="profile.html" class="customer-nav-link">
+            <span aria-hidden="true">♙</span> My Profile
+        </a>
+        <a href="notifications.html" class="customer-nav-link">
+            <span aria-hidden="true">♧</span> Notifications
+        </a>
+        <a href="support.html" class="customer-nav-link">
+            <span aria-hidden="true">ⓘ</span> Support
+        </a>
+        <a href="settings.html" class="customer-nav-link">
+            <span aria-hidden="true">⚙</span> Settings
+        </a>
+    </nav>
+</aside>
 
 
     <main id="main-content">
@@ -1074,7 +1055,7 @@
                         >
 
                         <span class="brand-name">SIR KONG RIDES</span>
-                    </a>
+                   </a>
 
                     <p>
                         Explore our vehicle collection and discover
