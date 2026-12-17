@@ -128,7 +128,7 @@ export function initVehiclePage({ api, wishlist } = {}) {
             else rentalTypeSelect.value = data.rentalTypes[0];
         }
         const vehicleIdField = $('[data-field="vehicle-id"]');
-        if (vehicleIdField) vehicleIdField.value = data.vehicleId || data.id || vehicleId || "";
+        if (vehicleIdField) vehicleIdField.value = data.vehicleId || data.id || data._id || vehicleId || "";
         const availability = String(data.availabilityStatus || "").toLowerCase();
         show(unavailable, ["unavailable", "reserved", "maintenance", "disabled"].includes(availability));
         show(content, true);
@@ -141,7 +141,7 @@ export function initVehiclePage({ api, wishlist } = {}) {
         try {
             const response = await api.get(`/vehicles/${encodeURIComponent(vehicleId)}`);
             const data = response?.vehicle || response?.data?.vehicle || response?.data || response;
-            if (!data || typeof data !== "object" || !(data.vehicleId || data.id)) { show(notFound, true); return; }
+            if (!data || typeof data !== "object" || !(data.vehicleId || data.id || data._id)) { show(notFound, true); return; }
             renderVehicle(data);
         } catch (err) {
             if (err?.status === 404 || err?.code === "VEHICLE_NOT_FOUND" || err?.code === "NOT_FOUND") show(notFound, true);
@@ -168,7 +168,7 @@ export function initVehiclePage({ api, wishlist } = {}) {
             case "toggle-wishlist": {
                 if (!vehicle) break;
                 try {
-                    const id = vehicle.vehicleId || vehicle.id;
+                    const id = vehicle.vehicleId || vehicle.id || vehicle._id;
                     if (wishlist?.toggle) await wishlist.toggle(id);
                     else if (api?.get && api?.post && api?.delete) {
                         const result = await api.get("/wishlist");
@@ -184,9 +184,16 @@ export function initVehiclePage({ api, wishlist } = {}) {
                 if (navigator.share) await navigator.share({ title: vehicleName(vehicle), url: window.location.href });
                 else if (navigator.clipboard) await navigator.clipboard.writeText(window.location.href);
                 break;
-            case "continue-booking":
-                if (vehicle) window.location.href = `booking.html?vehicleId=${encodeURIComponent(vehicle.vehicleId || vehicle.id)}`;
+            case "continue-booking": {
+                event.preventDefault();
+                const selectedVehicleId = vehicle?.vehicleId || vehicle?.id || vehicle?._id || vehicleId;
+                if (selectedVehicleId) {
+                    const bookingUrl = new URL("booking.html", window.location.href);
+                    bookingUrl.searchParams.set("vehicleId", String(selectedVehicleId));
+                    window.location.href = bookingUrl.toString();
+                }
                 break;
+            }
             case "check-vehicle-availability": {
                 event.preventDefault();
                 if (!vehicle || !api?.get) break;
