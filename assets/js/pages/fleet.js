@@ -24,10 +24,25 @@ export function initFleetPage({ api } = {}) {
     const show = (element, visible) => { if (element) element.hidden = !visible; };
 
     function unwrap(response) {
-        if (Array.isArray(response)) return response;
-        if (Array.isArray(response?.vehicles)) return response.vehicles;
-        if (Array.isArray(response?.data?.vehicles)) return response.data.vehicles;
-        if (Array.isArray(response?.data)) return response.data;
+        let current = response;
+
+        // The shared API client normally unwraps { data }, but accept nested
+        // envelopes too so the page works with direct API and proxy responses.
+        for (let depth = 0; depth < 4 && current && typeof current === "object"; depth += 1) {
+            if (Array.isArray(current)) return current;
+            if (Array.isArray(current.vehicles)) return current.vehicles;
+            if (Array.isArray(current.data)) return current.data;
+            if (current.data && typeof current.data === "object") {
+                current = current.data;
+                continue;
+            }
+            if (current.result && typeof current.result === "object") {
+                current = current.result;
+                continue;
+            }
+            break;
+        }
+
         return [];
     }
 
@@ -207,9 +222,28 @@ export function initFleetPage({ api } = {}) {
         try {
             const response = await api.get("/vehicles?limit=50&sort=newest");
             if (response?.success === false) throw new Error("Vehicle request failed.");
-            state.vehicles = unwrap(response).filter((vehicle) => vehicle && vehicle.publicationStatus === "published" && vehicle.availabilityStatus !== "archived");
+            const vehicles = unwrap(response);
+
+            // The public GET /vehicles endpoint already applies the backend's
+            // publication rules. Trust that response instead of requiring the
+            // publicationStatus property a second time in the browser; this
+            // also supports older public records where that field is absent.
+            state.vehicles = vehicles.filter((vehicle) =>
+                vehicle && typeof vehicle === "object" &&
+                vehicle.availabilityStatus !== "retired"
+            );
+
             renderFilterOptions();
             applyFilters();
+
+            if (resultCount && state.vehicles.length === 0) {
+                resultCount.textContent = "No published vehicles are available right now.";
+            }
+            if (state.vehicles.length === 0) {
+                console.info("SIR KONG RIDES: The public vehicles endpoint returned no vehicles.", {
+                    response
+                });
+            }
         } catch (err) {
             show(error, true); show(empty, false);
             console.error("Fleet could not be loaded:", err?.message);
