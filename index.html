@@ -865,122 +865,65 @@
     </footer>
 
 
-    <!-- ==========================================
-         MOBILE BOTTOM NAVIGATION
-    =========================================== -->
+<!-- ==========================================
+     MOBILE SUPPORT BOTTOM BAR
+=========================================== -->
 
-    <nav
-        class="mobile-bottom-nav"
-        aria-label="Mobile navigation"
-        data-component="mobile-bottom-navigation"
+<nav
+    class="mobile-bottom-nav"
+    aria-label="Customer support"
+    data-component="mobile-bottom-navigation"
+>
+
+    <!-- CALL SUPPORT -->
+    <a
+        class="bottom-nav-item bottom-nav-call"
+        href="tel:+256XXXXXXXXX"
+        aria-label="Call customer support"
     >
+        <span class="bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M5 3H9L11 8L8.5 10C9.6 12.4 11.6 14.4 14 15.5L16 13L21 15V19C21 20.1 20.1 21 19 21C9.6 20.5 3.5 14.4 3 5C3 3.9 3.9 3 5 3Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+        </span>
 
-        <a
-            class="bottom-nav-item is-active"
-            href="index.html"
-            aria-current="page"
-        >
-            <span class="bottom-nav-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <path
-                        d="M3 10.5L12 3L21 10.5V20H14.5V14H9.5V20H3V10.5Z"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                    />
-                </svg>
-            </span>
-            <span class="bottom-nav-label">Home</span>
-        </a>
+        <span class="bottom-nav-label">Call Support</span>
+    </a>
 
-        <a class="bottom-nav-item" href="fleet.html">
-            <span class="bottom-nav-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <path
-                        d="M3 14L5 8H19L21 14V19H3V14Z"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linejoin="round"
-                    />
-                    <path
-                        d="M5 14H19M7 19V21M17 19V21M7 11H17"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                    />
-                    <circle cx="7" cy="16.5" r="1" fill="currentColor"/>
-                    <circle cx="17" cy="16.5" r="1" fill="currentColor"/>
-                </svg>
-            </span>
-            <span class="bottom-nav-label">Fleet</span>
-        </a>
+    <!-- WHATSAPP SUPPORT -->
+    <a
+        class="bottom-nav-item bottom-nav-whatsapp"
+        href="https://wa.me/256XXXXXXXXX"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with customer support on WhatsApp"
+    >
+        <span class="bottom-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M20.5 11.5A8.5 8.5 0 0 1 8 19L3 21L4.8 16.2A8.5 8.5 0 1 1 20.5 11.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+                <path
+                    d="M8.5 9C9.2 11 11 12.8 13 13.5L14.5 12.5L16.5 13.5C16.5 15 15.5 16 14 16C10.5 15.5 7.5 12.5 7 9C7 7.5 8 6.5 9.5 6.5L10.5 8.5L9.5 10L8.5 9Z"
+                    fill="currentColor"
+                />
+            </svg>
+        </span>
 
-        <a class="bottom-nav-item bottom-nav-book" href="booking.html">
-            <span class="bottom-nav-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <rect
-                        x="4"
-                        y="5"
-                        width="16"
-                        height="16"
-                        rx="2"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                    />
-                    <path
-                        d="M8 3V7M16 3V7M4 10H20M8 14H11M8 17H15"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                    />
-                </svg>
-            </span>
-            <span class="bottom-nav-label">Book</span>
-        </a>
+        <span class="bottom-nav-label">WhatsApp Support</span>
+    </a>
 
-        <a class="bottom-nav-item" href="bookings.html">
-            <span class="bottom-nav-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <path
-                        d="M5 4H19V21H5V4Z"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linejoin="round"
-                    />
-                    <path
-                        d="M8 9H16M8 13H16M8 17H13"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                    />
-                </svg>
-            </span>
-            <span class="bottom-nav-label">Bookings</span>
-        </a>
-
-        <a class="bottom-nav-item" href="login.html">
-            <span class="bottom-nav-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                    <circle
-                        cx="12"
-                        cy="8"
-                        r="4"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                    />
-                    <path
-                        d="M4 21C4 16.8 7.6 14 12 14C16.4 14 20 16.8 20 21"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                    />
-                </svg>
-            </span>
-            <span class="bottom-nav-label">Account</span>
-        </a>
-
-    </nav>
+</nav>
 
 
     <!-- APPLICATION ENTRY POINT -->
