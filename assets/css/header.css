@@ -89,6 +89,42 @@
     border: 1px solid #1769ed;
 }
 
+
+/* PROFILE AND FAVOURITES SHORTCUTS */
+.site-header .header-quick-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+}
+.site-header .header-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    color: #14213d;
+    background: #f4f7fc;
+    border: 1px solid #e5eaf2;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+.site-header .header-icon-link:hover {
+    color: #1769ed;
+    background: #edf4ff;
+    border-color: #c9dcff;
+}
+.site-header .header-icon-link svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 /* MOBILE MENU BUTTON */
 
 .site-header .mobile-menu-toggle {
@@ -192,9 +228,19 @@
         font-size: 0.95rem;
     }
 
+    .site-header .header-quick-actions {
+        margin-left: auto;
+        gap: 6px;
+    }
+
+    .site-header .header-icon-link {
+        width: 38px;
+        height: 38px;
+    }
+
     .site-header .mobile-menu-toggle {
         display: inline-flex;
-        margin-left: auto;
+        margin-left: 8px;
     }
 
     .site-header .header-container {

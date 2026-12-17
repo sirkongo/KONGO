@@ -117,3 +117,11 @@ iframe {
 .card-grid > * {
     min-width: 0;
 }
+
+
+/* Vehicle details: keep the mobile page focused on the vehicle and booking. */
+@media (max-width: 767px) {
+    body[data-page="vehicle"] .site-footer {
+        display: none !important;
+    }
+}
