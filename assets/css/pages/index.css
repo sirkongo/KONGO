@@ -5,10 +5,11 @@
    File: assets/css/pages/index.css
 
    Updated:
-   - Removed vehicle search styling.
-   - Featured vehicles support four cards.
-   - Transparent vehicle images with contain sizing.
-   - Preserved all other homepage sections.
+   - Preserved existing homepage styling.
+   - Preserved horizontal featured vehicle carousel.
+   - Preserved transparent vehicle image support.
+   - Preserved requirements for hire styling.
+   - Added matching mobile bottom navigation CSS.
    ========================================================== */
 
 
@@ -219,16 +220,12 @@ body[data-page="home"] .featured-vehicles-section {
     background: var(--home-background);
 }
 
-/* Four vehicle cards on desktop */
-
 body[data-page="home"] .vehicle-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: stretch;
     gap: 22px;
 }
-
-/* Vehicle card */
 
 body[data-page="home"] .vehicle-card {
     display: flex;
@@ -248,8 +245,6 @@ body[data-page="home"] .vehicle-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--home-shadow-hover);
 }
-
-/* Transparent vehicle image area */
 
 body[data-page="home"] .vehicle-card-image-link {
     position: relative;
@@ -276,8 +271,6 @@ body[data-page="home"] .vehicle-card-image-link img {
 body[data-page="home"] .vehicle-card:hover .vehicle-card-image-link img {
     transform: scale(1.045);
 }
-
-/* Vehicle information */
 
 body[data-page="home"] .vehicle-card-content {
     display: flex;
@@ -307,8 +300,6 @@ body[data-page="home"] .vehicle-card-heading h3 {
     line-height: 1.4;
 }
 
-/* Vehicle specifications */
-
 body[data-page="home"] .vehicle-card-specifications {
     display: flex;
     flex-wrap: wrap;
@@ -322,8 +313,6 @@ body[data-page="home"] .vehicle-card-specifications > * {
     color: var(--home-muted);
     font-size: 0.8rem;
 }
-
-/* Price and details button */
 
 body[data-page="home"] .vehicle-card-footer {
     display: flex;
@@ -346,8 +335,6 @@ body[data-page="home"] .vehicle-card-footer .button {
     font-size: 0.8rem;
     white-space: nowrap;
 }
-
-/* Vehicle loading skeletons */
 
 body[data-page="home"] .vehicle-skeleton {
     min-width: 0;
@@ -1059,8 +1046,7 @@ body[data-page="home"] #featured-vehicles-list.vehicle-grid::-webkit-scrollbar-t
 
 
 /* ==========================================================
-   20. REQUIREMENTS FOR HIRE — STYLES FOR PAGE MARKUP
-   These selectors are ready for the corresponding HTML section.
+   20. REQUIREMENTS FOR HIRE
    ========================================================== */
 
 body[data-page="home"] .requirements-for-hire-section {
@@ -1132,85 +1118,168 @@ body[data-page="home"] .requirements-terms li {
 
 
 /* ==========================================================
-   21. HOMEPAGE BOTTOM BOOKING BAR
-   Styles apply when the matching navigation markup is present.
+   21. MOBILE BOTTOM NAVIGATION
+   Matches:
+   .mobile-bottom-nav
+   .bottom-nav-item
+   .bottom-nav-icon
+   .bottom-nav-label
+   .bottom-nav-book
    ========================================================== */
 
-body[data-page="home"] .home-bottom-nav,
-body[data-page="home"] .home-booking-bar {
-    position: fixed;
-    z-index: 1200;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 14px;
-    align-items: center;
-    width: 100%;
-    padding: 12px max(18px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left));
-    background: rgba(255, 255, 255, 0.97);
-    border-top: 1px solid #e1e7ef;
-    box-shadow: 0 -8px 28px rgba(15, 35, 70, 0.09);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+/* Hidden on desktop */
+
+body[data-page="home"] .mobile-bottom-nav {
+    display: none;
 }
 
-body[data-page="home"] .home-bottom-nav a,
-body[data-page="home"] .home-booking-bar a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 70px;
-    border-radius: 24px;
-    text-decoration: none;
-}
+/* Mobile navigation */
 
-body[data-page="home"] .home-bottom-nav .home-call-button,
-body[data-page="home"] .home-booking-bar .home-call-button {
-    color: #0b1830;
-    background: #ffffff;
-    border: 2px solid #d5dce7;
-}
+@media (max-width: 767px) {
 
-body[data-page="home"] .home-bottom-nav .home-whatsapp-button,
-body[data-page="home"] .home-booking-bar .home-whatsapp-button {
-    gap: 13px;
-    color: #ffffff;
-    background: #20cf68;
-    border: 1px solid #18bd5d;
-    box-shadow: 0 12px 24px rgba(32, 207, 104, 0.2);
-    font-size: clamp(1rem, 3vw, 1.35rem);
-    font-weight: 800;
-}
+    body[data-page="home"] .mobile-bottom-nav {
+        position: fixed;
+        z-index: 1200;
+        right: 0;
+        bottom: 0;
+        left: 0;
 
-body[data-page="home"] .home-bottom-nav svg,
-body[data-page="home"] .home-booking-bar svg {
-    width: 30px;
-    height: 30px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: center;
 
-body[data-page="home"] main {
-    padding-bottom: 112px;
-}
+        width: 100%;
+        min-height: 76px;
 
-@media (min-width: 768px) {
-    body[data-page="home"] .home-bottom-nav,
-    body[data-page="home"] .home-booking-bar {
-        display: none;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+
+        background: rgba(255, 255, 255, 0.97);
+        border-top: 1px solid #e1e7ef;
+        box-shadow: 0 -8px 28px rgba(15, 35, 70, 0.09);
+
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
     }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        gap: 5px;
+        min-width: 0;
+        min-height: 58px;
+
+        padding: 6px 2px;
+
+        color: #778398;
+        background: transparent;
+        border: 0;
+        border-radius: 14px;
+
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+
+        transition:
+            color 0.2s ease,
+            background 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item:active {
+        transform: scale(0.94);
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 25px;
+        height: 25px;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon svg {
+        display: block;
+        width: 23px;
+        height: 23px;
+
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-label {
+        display: block;
+        max-width: 100%;
+
+        overflow: hidden;
+        color: inherit;
+
+        font-size: 0.68rem;
+        font-weight: 700;
+        line-height: 1.2;
+
+        text-align: center;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Active navigation item */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item.is-active {
+        color: var(--home-primary);
+        background: #edf4ff;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item.is-active .bottom-nav-icon {
+        transform: translateY(-1px);
+    }
+
+    /* Highlighted booking button */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-book {
+        color: #ffffff;
+        background: var(--home-primary);
+        border-radius: 17px;
+        box-shadow: 0 5px 15px rgba(23, 105, 237, 0.24);
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-book .bottom-nav-icon {
+        color: #ffffff;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-book .bottom-nav-label {
+        color: #ffffff;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-book:active {
+        background: var(--home-primary-dark);
+    }
+
+    /* Keep page content above the fixed navigation */
 
     body[data-page="home"] main {
-        padding-bottom: 0;
+        padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body[data-page="home"] footer {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     }
 }
 
+
+/* ==========================================================
+   22. MOBILE HORIZONTAL VEHICLE CAROUSEL
+   ========================================================== */
+
 @media (max-width: 600px) {
+
     body[data-page="home"] .container {
         width: min(100% - 28px, 1200px);
     }
@@ -1218,13 +1287,25 @@ body[data-page="home"] main {
     body[data-page="home"] #featured-vehicles-list.vehicle-grid {
         grid-auto-columns: 82%;
         gap: 16px;
+
         margin-right: -14px;
         padding-right: 14px;
+
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 4px;
+
+        scrollbar-width: none;
+    }
+
+    body[data-page="home"] #featured-vehicles-list.vehicle-grid::-webkit-scrollbar {
+        display: none;
     }
 
     body[data-page="home"] #featured-vehicles-list.vehicle-grid > .vehicle-card,
     body[data-page="home"] #featured-vehicles-list.vehicle-grid > .vehicle-skeleton {
         width: 100%;
+        min-width: 0;
+        scroll-snap-align: start;
     }
 
     body[data-page="home"] #featured-vehicles-list .vehicle-card-image-link {
@@ -1253,23 +1334,346 @@ body[data-page="home"] main {
     body[data-page="home"] .requirements-terms {
         padding: 22px;
     }
+}
 
-    body[data-page="home"] .home-bottom-nav,
-    body[data-page="home"] .home-booking-bar {
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 10px;
-        padding-top: 10px;
+
+/* ==========================================================
+   23. VERY SMALL MOBILE SCREENS
+   ========================================================== */
+
+@media (max-width: 380px) {
+
+    body[data-page="home"] #featured-vehicles-list.vehicle-grid {
+        grid-auto-columns: 88%;
     }
 
-    body[data-page="home"] .home-bottom-nav a,
-    body[data-page="home"] .home-booking-bar a {
-        min-height: 64px;
-        border-radius: 20px;
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-label {
+        font-size: 0.63rem;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon svg {
+        width: 21px;
+        height: 21px;
     }
 }
 
-@media (max-width: 380px) {
-    body[data-page="home"] #featured-vehicles-list.vehicle-grid {
-        grid-auto-columns: 88%;
+/* ==========================================================
+   24. REQUIREMENTS FOR HIRE — PREMIUM DESIGN
+   ========================================================== */
+
+body[data-page="home"] .requirements-for-hire-section {
+    padding-block: clamp(60px, 8vw, 100px);
+    background:
+        radial-gradient(circle at 5% 5%, rgba(23, 105, 237, 0.07), transparent 32%),
+        #f4f7fc;
+}
+
+body[data-page="home"] .requirements-for-hire-section .section-heading {
+    margin-bottom: 38px;
+}
+
+body[data-page="home"] .requirements-for-hire-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+body[data-page="home"] .requirement-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    padding: 28px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e3eaf4;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(15, 35, 70, 0.055);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+body[data-page="home"] .requirement-card::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    bottom: -45px;
+    width: 120px;
+    height: 120px;
+    background: rgba(23, 105, 237, 0.055);
+    border-radius: 50%;
+}
+
+body[data-page="home"] .requirement-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(23, 105, 237, 0.3);
+    box-shadow: 0 18px 38px rgba(15, 35, 70, 0.10);
+}
+
+body[data-page="home"] .requirement-card-icon {
+    position: relative;
+    z-index: 1;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    color: var(--home-primary);
+    background: #edf4ff;
+    border-radius: 16px;
+}
+
+body[data-page="home"] .requirement-card-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="home"] .requirement-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+body[data-page="home"] .requirement-card h3 {
+    margin: 0 0 10px;
+    color: var(--home-navy);
+    font-size: 1.18rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+body[data-page="home"] .requirement-card p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 0.96rem;
+    line-height: 1.75;
+}
+
+body[data-page="home"] .requirement-card--highlight {
+    background: linear-gradient(145deg, #edf9f2, #ffffff);
+    border-color: #ccebd8;
+}
+
+body[data-page="home"] .requirement-card--highlight .requirement-card-icon {
+    color: #159653;
+    background: #dff5e8;
+}
+
+
+/* ==========================================================
+   25. REQUIREMENTS AND TERMS TABS
+   Requires matching HTML tab buttons and panels.
+   ========================================================== */
+
+body[data-page="home"] .requirements-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 7px;
+    width: fit-content;
+    max-width: 100%;
+    background: #e9eef7;
+    border: 1px solid #dfe6f0;
+    border-radius: 16px;
+}
+
+body[data-page="home"] .requirements-tab {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 20px;
+    color: #66738a;
+    background: transparent;
+    border: 0;
+    border-radius: 11px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+body[data-page="home"] .requirements-tab:hover {
+    color: var(--home-primary);
+}
+
+body[data-page="home"] .requirements-tab.is-active,
+body[data-page="home"] .requirements-tab[aria-selected="true"] {
+    color: var(--home-primary);
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 35, 70, 0.08);
+}
+
+body[data-page="home"] .requirements-tab svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="home"] .requirements-tab-panel[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================================
+   26. TERMS AND CONDITIONS PANEL
+   ========================================================== */
+
+body[data-page="home"] .requirements-terms {
+    margin-top: 0;
+    padding: clamp(24px, 4vw, 38px);
+    background: #ffffff;
+    border: 1px solid #e2e9f3;
+    border-radius: 24px;
+    box-shadow: 0 12px 32px rgba(15, 35, 70, 0.06);
+}
+
+body[data-page="home"] .requirements-terms-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+body[data-page="home"] .requirements-terms-heading-icon {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    color: var(--home-primary);
+    background: #edf4ff;
+    border-radius: 15px;
+}
+
+body[data-page="home"] .requirements-terms-heading-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+body[data-page="home"] .requirements-terms-heading h3 {
+    margin: 0 0 7px;
+    color: var(--home-navy);
+    font-size: 1.3rem;
+    font-weight: 850;
+}
+
+body[data-page="home"] .requirements-terms-heading p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+body[data-page="home"] .requirements-terms ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body[data-page="home"] .requirements-terms li {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 17px;
+    color: var(--home-muted);
+    background: #f7f9fd;
+    border: 1px solid #e9eef6;
+    border-radius: 14px;
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+body[data-page="home"] .requirements-terms li::before {
+    content: "✓";
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    color: #16884c;
+    background: #e2f6e9;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 900;
+}
+
+
+/* ==========================================================
+   27. RESPONSIVE REQUIREMENTS AND TERMS
+   ========================================================== */
+
+@media (max-width: 900px) {
+    body[data-page="home"] .requirements-for-hire-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body[data-page="home"] .requirements-for-hire-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    body[data-page="home"] .requirement-card {
+        min-height: 0;
+        padding: 23px;
+    }
+
+    body[data-page="home"] .requirement-card-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 17px;
+    }
+
+    body[data-page="home"] .requirements-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 6px;
+    }
+
+    body[data-page="home"] .requirements-tab {
+        padding-inline: 9px;
+        font-size: 0.82rem;
+    }
+
+    body[data-page="home"] .requirements-terms {
+        padding: 21px;
+    }
+
+    body[data-page="home"] .requirements-terms-heading {
+        gap: 12px;
+    }
+
+    body[data-page="home"] .requirements-terms ul {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
     }
 }
