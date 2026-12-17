@@ -10,7 +10,7 @@ export default async function initBooking(context = {}) {
     const form = $('[data-booking-form]');
     if (!form) return;
     const params = new URLSearchParams(location.search);
-    const vehicleId = params.get("vehicleId") || params.get("id");
+    const vehicleId = params.get("vehicleId") || params.get("id") || params.get("vehicle");
     const fields = {
         pickupDate: $('[data-pickup-date]'), pickupTime: $('[data-pickup-time]'),
         returnDate: $('[data-return-date]'), returnTime: $('[data-return-time]'),
@@ -127,7 +127,7 @@ export default async function initBooking(context = {}) {
         try {
             const response = await request("get", `/vehicles/${encodeURIComponent(vehicleId)}`);
             const data = response?.vehicle || response?.data?.vehicle || response?.data || response;
-            if (!data || !(data.vehicleId || data.id)) throw new Error("The selected vehicle could not be found.");
+            if (!data || !(data.vehicleId || data.id || data._id)) throw new Error("The selected vehicle could not be found.");
             renderVehicle(data);
         } catch (error) {
             const box = $("[data-vehicle-error]");
@@ -146,7 +146,7 @@ export default async function initBooking(context = {}) {
         try { pickupAt = dateTime(fields.pickupDate.value, fields.pickupTime.value); returnAt = dateTime(fields.returnDate.value, fields.returnTime.value); }
         catch { showError("Enter valid pickup and return dates and times."); return; }
         const payload = {
-            vehicleId: vehicle.vehicleId || vehicleId,
+            vehicleId: vehicle.vehicleId || vehicle.id || vehicle._id || vehicleId,
             rentalType: rentalType(), pickupAt, returnAt,
             pickupLocation: fields.pickupLocation.value,
             returnLocation: fields.returnLocation.value,
