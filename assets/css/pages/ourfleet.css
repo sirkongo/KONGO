@@ -2,7 +2,7 @@
 /* ==========================================================
    SIR KONG RIDES
    FEATURED VEHICLES + MOBILE SUPPORT NAVIGATION
-   Compact two-column card design
+   Compact cards with readable vehicle prices
 ========================================================== */
 
 
@@ -40,7 +40,13 @@ body[data-page="home"] #featured-vehicles-list > .vehicle-card {
     border: 1px solid #d7e2f0;
     border-radius: 22px;
 
-    box-shadow: 0 8px 22px rgba(15, 35, 70, 0.09);
+    box-shadow: 0 8px 22px rgba(15, 35, 70, 0.10);
+
+    transition: box-shadow 0.25s ease;
+}
+
+body[data-page="home"] #featured-vehicles-list > .vehicle-card:hover {
+    box-shadow: 0 14px 30px rgba(15, 35, 70, 0.16);
 }
 
 
@@ -99,7 +105,9 @@ body[data-page="home"] #featured-vehicles-list .vehicle-card-content {
 }
 
 
-/* Category badge */
+/* ==========================================================
+   5. CATEGORY BADGE
+========================================================== */
 
 body[data-page="home"] #featured-vehicles-list
 .vehicle-card-heading p {
@@ -122,7 +130,9 @@ body[data-page="home"] #featured-vehicles-list
 }
 
 
-/* Vehicle name */
+/* ==========================================================
+   6. VEHICLE NAME
+========================================================== */
 
 body[data-page="home"] #featured-vehicles-list
 .vehicle-card-heading h3 {
@@ -135,12 +145,13 @@ body[data-page="home"] #featured-vehicles-list
     line-height: 1.2;
     letter-spacing: -0.025em;
 
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 
 /* ==========================================================
-   5. VEHICLE SPECIFICATIONS
+   7. VEHICLE SPECIFICATIONS
 ========================================================== */
 
 body[data-page="home"] #featured-vehicles-list
@@ -170,7 +181,7 @@ body[data-page="home"] #featured-vehicles-list
 
 
 /* ==========================================================
-   6. PRICE AND DETAILS BUTTON
+   8. PRICE AND DETAILS BUTTON
 ========================================================== */
 
 body[data-page="home"] #featured-vehicles-list
@@ -179,25 +190,41 @@ body[data-page="home"] #featured-vehicles-list
     align-items: center;
     justify-content: space-between;
 
-    gap: 8px;
+    gap: 6px;
+
+    width: 100%;
+    min-width: 0;
 
     margin-top: auto;
     padding-top: 10px;
 }
 
+
+/* Price */
+
 body[data-page="home"] #featured-vehicles-list
 .vehicle-card-footer p {
+    flex: 1 1 auto;
+
     min-width: 0;
     margin: 0;
 
     color: #0b1830;
 
-    font-size: 1.05rem;
+    font-size: 0.9rem;
     font-weight: 850;
-    line-height: 1.35;
+    line-height: 1.3;
 
-    overflow-wrap: anywhere;
+    letter-spacing: -0.025em;
+
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    hyphens: none;
 }
+
+
+/* Details button */
 
 body[data-page="home"] #featured-vehicles-list
 .vehicle-card-footer .button {
@@ -205,10 +232,10 @@ body[data-page="home"] #featured-vehicles-list
     align-items: center;
     justify-content: center;
 
-    flex-shrink: 0;
+    flex: 0 0 auto;
 
     min-height: 42px;
-    padding: 8px 11px;
+    padding: 8px 10px;
 
     color: #0b1830;
     background: #ffffff;
@@ -216,7 +243,7 @@ body[data-page="home"] #featured-vehicles-list
     border: 1.5px solid #8bb8ff;
     border-radius: 14px;
 
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 800;
     text-decoration: none;
     white-space: nowrap;
@@ -233,7 +260,7 @@ body[data-page="home"] #featured-vehicles-list
 
 
 /* ==========================================================
-   7. TABLET
+   9. TABLET
 ========================================================== */
 
 @media (max-width: 1000px) {
@@ -245,10 +272,11 @@ body[data-page="home"] #featured-vehicles-list
 
 
 /* ==========================================================
-   8. MOBILE - TWO COLUMNS
+   10. MOBILE - TWO COLUMN CARDS
 ========================================================== */
 
 @media (max-width: 600px) {
+
     body[data-page="home"] #featured-vehicles-list.vehicle-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-auto-columns: auto;
@@ -294,6 +322,9 @@ body[data-page="home"] #featured-vehicles-list
         font-size: 0.76rem;
     }
 
+
+    /* Smaller price to prevent number splitting */
+
     body[data-page="home"] #featured-vehicles-list
     .vehicle-card-footer {
         align-items: center;
@@ -303,25 +334,34 @@ body[data-page="home"] #featured-vehicles-list
 
     body[data-page="home"] #featured-vehicles-list
     .vehicle-card-footer p {
-        font-size: 0.9rem;
+        flex: 1 1 0;
+        min-width: 0;
+
+        font-size: clamp(0.66rem, 2.5vw, 0.82rem);
         line-height: 1.3;
+        letter-spacing: -0.035em;
+
+        word-break: normal;
+        overflow-wrap: normal;
     }
 
     body[data-page="home"] #featured-vehicles-list
     .vehicle-card-footer .button {
         min-height: 38px;
         padding: 7px 8px;
+
+        font-size: 0.68rem;
         border-radius: 12px;
-        font-size: 0.7rem;
     }
 }
 
 
 /* ==========================================================
-   9. VERY SMALL PHONES
+   11. VERY SMALL PHONES
 ========================================================== */
 
 @media (max-width: 380px) {
+
     body[data-page="home"] #featured-vehicles-list.vehicle-grid {
         gap: 10px;
     }
@@ -342,22 +382,31 @@ body[data-page="home"] #featured-vehicles-list
 
     body[data-page="home"] #featured-vehicles-list
     .vehicle-card-footer {
-        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-footer p {
+        font-size: 0.64rem;
+        letter-spacing: -0.04em;
     }
 
     body[data-page="home"] #featured-vehicles-list
     .vehicle-card-footer .button {
-        font-size: 0.67rem;
-        padding-inline: 7px;
+        min-height: 35px;
+        padding: 6px;
+
+        font-size: 0.62rem;
     }
 }
 
 
 /* ==========================================================
-   10. MOBILE SUPPORT NAVIGATION
+   12. MOBILE SUPPORT NAVIGATION
 ========================================================== */
 
 @media (max-width: 600px) {
+
     body[data-page="home"] .mobile-bottom-nav {
         position: fixed;
         right: 0;
@@ -440,10 +489,11 @@ body[data-page="home"] #featured-vehicles-list
 
 
 /* ==========================================================
-   11. SMALL SCREEN SUPPORT NAVIGATION
+   13. SMALL SCREEN SUPPORT NAVIGATION
 ========================================================== */
 
 @media (max-width: 380px) {
+
     body[data-page="home"] .mobile-bottom-nav {
         gap: 8px;
         padding-right: 10px;
@@ -475,25 +525,14 @@ body[data-page="home"] #featured-vehicles-list
 
 
 /* ==========================================================
-   12. REDUCED MOTION
+   14. REDUCED MOTION
 ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     body[data-page="home"] #featured-vehicles-list *,
     body[data-page="home"] .mobile-bottom-nav * {
         transition: none !important;
         animation: none !important;
     }
-}
-/* ==========================================================
-   VEHICLE CARD SHADOWS ONLY
-========================================================== */
-
-.vehicle-card {
-    box-shadow: 0 8px 22px rgba(15, 35, 70, 0.10);
-    transition: box-shadow 0.25s ease;
-}
-
-.vehicle-card:hover {
-    box-shadow: 0 14px 30px rgba(15, 35, 70, 0.16);
 }
