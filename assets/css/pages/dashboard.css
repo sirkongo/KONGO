@@ -809,28 +809,50 @@ body[data-page="dashboard"] .customer-app {
     }
 }
 
+
 /* ==========================================================
    SIR KONG RIDES — DASHBOARD DESKTOP OPTIMIZATION
-   Append at the bottom of dashboard.css
-   Mobile layout remains untouched.
+   Sidebar overlap fix + compact desktop layout
+   Mobile and tablet styling remain untouched.
    ========================================================== */
 
 
 /* ==========================================================
-   1. DESKTOP FOUNDATION
+   1. DESKTOP LAYOUT FOUNDATION
    ========================================================== */
 
 @media (min-width: 1024px) {
 
-    body[data-page="dashboard"] .dashboard-page {
-        width: 100%;
-        max-width: 1440px;
-        margin-inline: auto;
-        padding: 20px 24px;
+    body[data-page="dashboard"] {
+        overflow-x: hidden;
     }
 
-    body[data-page="dashboard"] .dashboard-page * {
+    body[data-page="dashboard"] .dashboard-page {
+        box-sizing: border-box;
+
+        /* Sidebar spacing */
+        width: calc(100% - 280px);
+        max-width: none;
+
+        margin-left: 280px;
+        margin-right: 0;
+
+        /* Dashboard spacing */
+        padding: 20px 24px;
+
         min-width: 0;
+        overflow-x: hidden;
+    }
+
+    body[data-page="dashboard"] .dashboard-page *,
+    body[data-page="dashboard"] .dashboard-page *::before,
+    body[data-page="dashboard"] .dashboard-page *::after {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    body[data-page="dashboard"] .dashboard-page > * {
+        max-width: 100%;
     }
 
 
@@ -839,6 +861,7 @@ body[data-page="dashboard"] .customer-app {
        ====================================================== */
 
     body[data-page="dashboard"] .page-heading {
+        width: 100%;
         padding: 19px 23px;
         margin-bottom: 17px;
         gap: 18px;
@@ -867,12 +890,15 @@ body[data-page="dashboard"] .customer-app {
        ====================================================== */
 
     body[data-page="dashboard"] .dashboard-summary {
+        display: grid;
+        width: 100%;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 13px;
         margin-bottom: 17px;
     }
 
     body[data-page="dashboard"] .summary-card {
+        width: 100%;
         min-height: 120px;
         padding: 15px 17px;
         border-radius: 13px;
@@ -890,6 +916,7 @@ body[data-page="dashboard"] .customer-app {
     body[data-page="dashboard"] .summary-card__icon {
         width: 36px;
         height: 36px;
+        flex-shrink: 0;
         border-radius: 10px;
         font-size: 1rem;
     }
@@ -910,6 +937,7 @@ body[data-page="dashboard"] .customer-app {
        ====================================================== */
 
     body[data-page="dashboard"] .dashboard-section {
+        width: 100%;
         padding: 19px;
         margin-bottom: 16px;
         border-radius: 13px;
@@ -932,6 +960,7 @@ body[data-page="dashboard"] .customer-app {
 
     body[data-page="dashboard"] .dashboard-section .text-link {
         font-size: 0.79rem;
+        flex-shrink: 0;
     }
 
 
@@ -939,8 +968,15 @@ body[data-page="dashboard"] .customer-app {
        5. BOOKING CARDS
        ====================================================== */
 
+    body[data-page="dashboard"] .dashboard-booking-list {
+        width: 100%;
+        min-width: 0;
+    }
+
     body[data-page="dashboard"] .dashboard-booking-list > .booking-card,
     body[data-page="dashboard"] .dashboard-booking-list > .dashboard-booking-card {
+        width: 100%;
+        min-width: 0;
         gap: 13px;
         padding: 13px;
         margin-bottom: 9px;
@@ -950,12 +986,14 @@ body[data-page="dashboard"] .customer-app {
     body[data-page="dashboard"] .dashboard-booking-list .booking-card h3,
     body[data-page="dashboard"] .dashboard-booking-list .dashboard-booking-card h3 {
         font-size: 0.85rem;
+        overflow-wrap: anywhere;
     }
 
     body[data-page="dashboard"] .dashboard-booking-list .booking-card p,
     body[data-page="dashboard"] .dashboard-booking-list .dashboard-booking-card p {
         margin-top: 4px;
         font-size: 0.75rem;
+        overflow-wrap: anywhere;
     }
 
 
@@ -963,8 +1001,14 @@ body[data-page="dashboard"] .customer-app {
        6. ACTIVITY LIST
        ====================================================== */
 
+    body[data-page="dashboard"] .activity-list {
+        width: 100%;
+        min-width: 0;
+    }
+
     body[data-page="dashboard"] .activity-list .activity-item,
     body[data-page="dashboard"] .activity-list .activity-card {
+        width: 100%;
         gap: 11px;
         padding: 12px 0;
     }
@@ -973,13 +1017,14 @@ body[data-page="dashboard"] .customer-app {
     body[data-page="dashboard"] .activity-list .activity-card__icon {
         width: 34px;
         height: 34px;
-        flex-basis: 34px;
+        flex: 0 0 34px;
         border-radius: 9px;
     }
 
     body[data-page="dashboard"] .activity-list .activity-item h3,
     body[data-page="dashboard"] .activity-list .activity-card h3 {
         font-size: 0.82rem;
+        overflow-wrap: anywhere;
     }
 
     body[data-page="dashboard"] .activity-list .activity-item p,
@@ -994,12 +1039,15 @@ body[data-page="dashboard"] .customer-app {
        ====================================================== */
 
     body[data-page="dashboard"] .dashboard-shortcuts {
+        display: grid;
+        width: 100%;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 12px;
         margin-top: 17px;
     }
 
     body[data-page="dashboard"] .shortcut-card {
+        min-width: 0;
         gap: 10px;
         padding: 14px;
         border-radius: 12px;
@@ -1008,13 +1056,14 @@ body[data-page="dashboard"] .customer-app {
     body[data-page="dashboard"] .shortcut-card__icon {
         width: 36px;
         height: 36px;
-        flex-basis: 36px;
+        flex: 0 0 36px;
         border-radius: 9px;
         font-size: 1rem;
     }
 
     body[data-page="dashboard"] .shortcut-card strong {
         font-size: 0.79rem;
+        overflow-wrap: anywhere;
     }
 
     body[data-page="dashboard"] .shortcut-card small {
@@ -1063,7 +1112,6 @@ body[data-page="dashboard"] .customer-app {
         font-size: 0.77rem;
         margin: 6px 0 13px;
     }
-
 }
 
 
@@ -1075,7 +1123,9 @@ body[data-page="dashboard"] .customer-app {
 @media (min-width: 1024px) and (max-width: 1199px) {
 
     body[data-page="dashboard"] .dashboard-page {
-        padding: 17px;
+        width: calc(100% - 250px);
+        margin-left: 250px;
+        padding: 17px 16px;
     }
 
     body[data-page="dashboard"] .dashboard-summary {
@@ -1093,7 +1143,6 @@ body[data-page="dashboard"] .customer-app {
     body[data-page="dashboard"] .dashboard-shortcuts {
         gap: 9px;
     }
-
 }
 
 
@@ -1105,7 +1154,8 @@ body[data-page="dashboard"] .customer-app {
 @media (min-width: 1440px) {
 
     body[data-page="dashboard"] .dashboard-page {
-        max-width: 1500px;
+        width: calc(100% - 280px);
+        margin-left: 280px;
         padding: 23px 30px;
     }
 
@@ -1116,11 +1166,9 @@ body[data-page="dashboard"] .customer-app {
     body[data-page="dashboard"] .dashboard-section {
         padding: 21px;
     }
-
 }
 
 
 /* ==========================================================
-   END DESKTOP DASHBOARD OPTIMIZATION
+   END DASHBOARD DESKTOP OPTIMIZATION
    ========================================================== */
-
