@@ -696,3 +696,106 @@
         transition-duration: 0.01ms !important;
     }
 }
+/* ==========================================================
+   SIR KONG RIDES — DESKTOP LAYOUT FOUNDATION
+   Fixed header + fixed sidebar + independent page content
+   ========================================================== */
+
+@media (min-width: 1024px) {
+
+    :root {
+        --desktop-header-height: 76px;
+        --desktop-sidebar-width: 250px;
+    }
+
+    html,
+    body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+    }
+
+    /* FIXED HEADER */
+
+    body[data-page] header,
+    body[data-page] .header,
+    body[data-page] .main-header,
+    body[data-page] .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: var(--desktop-header-height);
+        z-index: 2000;
+    }
+
+    /* FIXED SIDEBAR */
+
+    body[data-page] .sidebar,
+    body[data-page] .app-sidebar,
+    body[data-page] #sidebar {
+        position: fixed;
+        top: var(--desktop-header-height);
+        left: 0;
+        bottom: 0;
+        width: var(--desktop-sidebar-width);
+        height: calc(100vh - var(--desktop-header-height));
+        overflow-y: auto;
+        z-index: 1500;
+    }
+
+    /* MAIN CONTENT */
+
+    body[data-page] #main-content,
+    body[data-page] main,
+    body[data-page] .main-content {
+        box-sizing: border-box;
+        width: calc(100% - var(--desktop-sidebar-width));
+        max-width: none;
+        min-width: 0;
+        margin-left: var(--desktop-sidebar-width);
+        margin-top: var(--desktop-header-height);
+        padding: 0;
+        overflow-x: clip;
+    }
+
+    /* PREVENT CONTENT OVERFLOW */
+
+    body[data-page] #main-content > *,
+    body[data-page] main > *,
+    body[data-page] .main-content > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* FLEET HERO */
+
+    body[data-page="fleet"] .fleet-page-hero {
+        width: 100%;
+        min-height: 430px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    body[data-page="fleet"] .fleet-hero-container {
+        width: min(100% - 48px, 1200px);
+        max-width: 1200px;
+        margin-inline: auto;
+    }
+
+    body[data-page="fleet"] .fleet-hero-background,
+    body[data-page="fleet"] .fleet-hero-overlay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* FOOTER */
+
+    body[data-page] .site-footer {
+        width: 100%;
+        max-width: 100%;
+    }
+}
