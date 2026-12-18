@@ -1,0 +1,16 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "sites": {
+      "$siteId": {
+        "events": {
+          "$eventId": {
+            ".write": "auth != null && !data.exists() && newData.hasChildren(['eventId', 'siteId', 'visitorId', 'sessionId', 'type', 'timestamp', 'page', 'context']) && newData.child('siteId').val() == $siteId && newData.child('eventId').isString() && newData.child('visitorId').isString() && newData.child('sessionId').isString() && newData.child('type').isString() && newData.child('timestamp').isNumber() && newData.child('page').isString() && newData.child('context').exists() && newData.toString().length < 12000",
+            ".validate": "newData.hasChildren(['eventId', 'siteId', 'visitorId', 'sessionId', 'type', 'timestamp', 'page', 'context'])"
+          }
+        }
+      }
+    }
+  }
+}
