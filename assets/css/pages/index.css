@@ -2084,3 +2084,656 @@ body[data-page="home"] #featured-vehicles-list
         height: 19px;
     }
 }
+/* ==========================================================
+   21. UPDATED HOMEPAGE SECTIONS
+   Supports the revised index.html structure.
+========================================================== */
+
+/* Hero contact details: inserted below the existing description. */
+body[data-page="home"] .hero-contact-information {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin: -8px 0 30px;
+}
+
+body[data-page="home"] .hero-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    color: #fff;
+    text-decoration: none;
+}
+
+body[data-page="home"] .hero-contact-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 13px;
+}
+
+body[data-page="home"] .hero-contact-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+body[data-page="home"] .hero-contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+body[data-page="home"] .hero-contact-text strong {
+    color: #fff;
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+body[data-page="home"] .hero-contact-text > span {
+    color: rgba(255,255,255,.84);
+    font-size: .88rem;
+    line-height: 1.4;
+}
+
+body[data-page="home"] .hero-contact-item[href]:hover .hero-contact-text > span {
+    text-decoration: underline;
+}
+
+/* Medium horizontal vehicle cards. */
+body[data-page="home"] #featured-vehicles-list.vehicle-grid {
+    grid-auto-columns: clamp(270px, 31vw, 350px);
+    gap: 20px;
+    padding: 8px 4px 24px;
+}
+
+body[data-page="home"] #featured-vehicles-list.vehicle-grid > .vehicle-card {
+    border-width: 1px;
+    border-radius: 23px;
+    box-shadow: 0 8px 24px rgba(15,35,70,.075);
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-image-link {
+    height: clamp(175px, 20vw, 220px);
+    min-height: 0;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-content {
+    min-height: 0;
+    padding: 19px;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-heading {
+    margin-bottom: 12px;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-heading h3 {
+    font-size: 1.18rem;
+    line-height: 1.32;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-heading p {
+    margin-bottom: 6px;
+    font-size: .72rem;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-specifications {
+    gap: 8px 11px;
+    padding-block: 12px;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-specifications > * {
+    font-size: .82rem;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-footer {
+    gap: 8px;
+    padding-top: 14px;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-footer p {
+    font-size: .91rem;
+    line-height: 1.45;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-footer .button {
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: .78rem;
+}
+
+/* Shared table styling: hire requirements and rental terms. */
+body[data-page="home"] .requirements-table-wrapper,
+body[data-page="home"] .terms-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--home-border);
+    border-radius: 18px;
+    box-shadow: var(--home-shadow);
+    -webkit-overflow-scrolling: touch;
+}
+
+body[data-page="home"] .requirements-table,
+body[data-page="home"] .terms-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+body[data-page="home"] .requirements-table th,
+body[data-page="home"] .requirements-table td,
+body[data-page="home"] .terms-table th,
+body[data-page="home"] .terms-table td {
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--home-border);
+    vertical-align: top;
+    line-height: 1.65;
+}
+
+body[data-page="home"] .requirements-table thead th,
+body[data-page="home"] .terms-table thead th {
+    color: #fff;
+    background: var(--home-navy);
+    font-size: .86rem;
+    font-weight: 800;
+}
+
+body[data-page="home"] .requirements-table tbody th,
+body[data-page="home"] .terms-table tbody th {
+    width: 28%;
+    color: var(--home-navy);
+    font-weight: 800;
+}
+
+body[data-page="home"] .requirements-table tbody td,
+body[data-page="home"] .terms-table tbody td {
+    color: var(--home-muted);
+    font-size: .94rem;
+}
+
+body[data-page="home"] .requirements-table tbody tr:last-child > *,
+body[data-page="home"] .terms-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+body[data-page="home"] .requirements-table tbody tr:nth-child(even),
+body[data-page="home"] .terms-table tbody tr:nth-child(even) {
+    background: #f8faff;
+}
+
+body[data-page="home"] .requirements-section {
+    background: #fff;
+}
+
+body[data-page="home"] .requirements-section .section-heading {
+    margin-bottom: 28px;
+}
+
+/* Terms and conditions section. */
+body[data-page="home"] .home-terms-section {
+    background: var(--home-background);
+}
+
+body[data-page="home"] .terms-card {
+    overflow: hidden;
+    padding: 26px;
+    background: #fff;
+    border: 1px solid var(--home-border);
+    border-radius: 22px;
+    box-shadow: var(--home-shadow);
+}
+
+body[data-page="home"] .terms-card-heading {
+    margin-bottom: 22px;
+}
+
+body[data-page="home"] .terms-card-heading h3 {
+    margin: 0 0 8px;
+    color: var(--home-navy);
+    font-size: 1.25rem;
+}
+
+body[data-page="home"] .terms-card-heading p,
+body[data-page="home"] .terms-card-footer p {
+    color: var(--home-muted);
+    line-height: 1.7;
+}
+
+body[data-page="home"] .terms-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 20px;
+}
+
+body[data-page="home"] .terms-card-footer p {
+    flex: 1 1 380px;
+    margin: 0;
+    font-size: .9rem;
+}
+
+/* Wedding and special occasion services. */
+body[data-page="home"] .wedding-services-section {
+    background: #fff;
+}
+
+body[data-page="home"] .wedding-services-content {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 5vw, 58px);
+    background: linear-gradient(135deg, #fff 0%, #f2f6fc 100%);
+    border: 1px solid var(--home-border);
+    border-radius: 26px;
+    box-shadow: var(--home-shadow);
+}
+
+body[data-page="home"] .wedding-services-information {
+    max-width: 850px;
+}
+
+body[data-page="home"] .wedding-services-information h2 {
+    margin: 8px 0 12px;
+    color: var(--home-navy);
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -.045em;
+}
+
+body[data-page="home"] .wedding-services-tagline {
+    margin: 0 0 18px;
+    color: var(--home-primary);
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+
+body[data-page="home"] .wedding-services-information > p:not(.section-eyebrow):not(.wedding-services-tagline) {
+    max-width: 760px;
+    color: var(--home-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+body[data-page="home"] .wedding-service-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+}
+
+body[data-page="home"] .wedding-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid var(--home-border);
+    border-radius: 15px;
+}
+
+body[data-page="home"] .wedding-benefit > span {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--home-primary);
+    border-radius: 50%;
+    font-weight: 900;
+}
+
+body[data-page="home"] .wedding-benefit h3 {
+    margin: 2px 0 6px;
+    color: var(--home-navy);
+    font-size: .98rem;
+}
+
+body[data-page="home"] .wedding-benefit p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: .86rem;
+    line-height: 1.6;
+}
+
+body[data-page="home"] .wedding-services-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Footer layout and social links. */
+body[data-page="home"] .site-footer {
+    padding: 66px 0 24px;
+    color: rgba(255,255,255,.78);
+    background: #08152b;
+}
+
+body[data-page="home"] .footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(2, minmax(0, .8fr));
+    gap: 38px 30px;
+    padding-bottom: 42px;
+}
+
+body[data-page="home"] .footer-brand {
+    max-width: 390px;
+}
+
+body[data-page="home"] .footer-brand .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+}
+
+body[data-page="home"] .footer-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+body[data-page="home"] .footer-brand .brand-name {
+    color: #fff;
+    font-weight: 850;
+}
+
+body[data-page="home"] .footer-brand > p,
+body[data-page="home"] .footer-social-column > p {
+    color: rgba(255,255,255,.68);
+    font-size: .92rem;
+    line-height: 1.8;
+}
+
+body[data-page="home"] .footer-contact-details p {
+    margin: 10px 0;
+    color: rgba(255,255,255,.78);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+body[data-page="home"] .footer-contact-details a {
+    color: #fff;
+    text-decoration: none;
+}
+
+body[data-page="home"] .footer-column h2 {
+    margin: 0 0 18px;
+    color: #fff;
+    font-size: 1rem;
+}
+
+body[data-page="home"] .footer-column ul {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+body[data-page="home"] .footer-column a {
+    color: rgba(255,255,255,.7);
+    font-size: .9rem;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+body[data-page="home"] .footer-column a:hover {
+    color: #fff;
+}
+
+body[data-page="home"] .footer-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+body[data-page="home"] .footer-social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 62px;
+    min-height: 38px;
+    padding: 8px 12px;
+    color: #fff;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    font-size: .82rem;
+    font-weight: 750;
+}
+
+body[data-page="home"] .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.14);
+}
+
+body[data-page="home"] .footer-bottom p {
+    margin: 0;
+    color: rgba(255,255,255,.58);
+    font-size: .82rem;
+}
+
+/* Mobile contact bar. */
+body[data-page="home"] .mobile-bottom-nav {
+    display: none;
+}
+
+/* Ensure hidden attributes are respected even if other CSS sets display. */
+body[data-page="home"] [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    body[data-page="home"] .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body[data-page="home"] .footer-brand {
+        grid-column: 1 / -1;
+        max-width: 650px;
+    }
+
+    body[data-page="home"] .wedding-service-benefits {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    body[data-page="home"] .container {
+        width: min(100% - 36px, 1200px);
+    }
+
+    body[data-page="home"] .hero-contact-information {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        margin-top: -5px;
+        margin-bottom: 25px;
+    }
+
+    body[data-page="home"] .hero-contact-icon {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list.vehicle-grid {
+        grid-auto-columns: min(82vw, 330px);
+        gap: 16px;
+        padding-bottom: 20px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list .vehicle-card-image-link {
+        height: 185px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list .vehicle-card-content {
+        padding: 17px;
+    }
+
+    body[data-page="home"] .requirements-section,
+    body[data-page="home"] .home-terms-section,
+    body[data-page="home"] .wedding-services-section {
+        padding-block: 58px;
+    }
+
+    body[data-page="home"] .terms-card {
+        padding: 18px;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,.96);
+        border-top: 1px solid #e6ebf3;
+        box-shadow: 0 -8px 28px rgba(15,35,70,.10);
+        backdrop-filter: blur(14px);
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item {
+        min-width: 0;
+        min-height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 9px 12px;
+        color: #fff;
+        border-radius: 15px;
+        text-decoration: none;
+        font-size: .88rem;
+        font-weight: 800;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-call {
+        background: #111d3d;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-whatsapp {
+        background: #159d55;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: rgba(255,255,255,.16);
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 11px;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    body[data-page="home"] {
+        padding-bottom: 86px;
+    }
+}
+
+@media (max-width: 600px) {
+    body[data-page="home"] .section-spacing {
+        padding-block: 54px;
+    }
+
+    body[data-page="home"] .section-heading-between {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    body[data-page="home"] .requirements-table,
+    body[data-page="home"] .terms-table {
+        min-width: 510px;
+    }
+
+    body[data-page="home"] .requirements-table th,
+    body[data-page="home"] .requirements-table td,
+    body[data-page="home"] .terms-table th,
+    body[data-page="home"] .terms-table td {
+        padding: 13px 14px;
+        font-size: .86rem;
+    }
+
+    body[data-page="home"] .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 18px;
+    }
+
+    body[data-page="home"] .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    body[data-page="home"] .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body[data-page="home"] .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body[data-page="home"] .hero-actions .button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    body[data-page="home"] #featured-vehicles-list.vehicle-grid {
+        grid-auto-columns: 86%;
+    }
+
+    body[data-page="home"] #featured-vehicles-list .vehicle-card-image-link {
+        height: 165px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list .vehicle-card-content {
+        padding: 15px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list .vehicle-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    body[data-page="home"] #featured-vehicles-list .vehicle-card-footer .button {
+        width: 100%;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item {
+        gap: 7px;
+        padding-inline: 7px;
+        font-size: .76rem;
+    }
+}
