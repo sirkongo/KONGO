@@ -812,32 +812,39 @@ body[data-page="dashboard"] .customer-app {
 
 /* ==========================================================
    SIR KONG RIDES — DASHBOARD DESKTOP OPTIMIZATION
-   Sidebar overlap fix + compact desktop layout
-   Mobile and tablet styling remain untouched.
+   - Fix sidebar overlap
+   - Compact dashboard content
+   - Keep desktop header and navbar fixed
+   - Prevent horizontal overflow
+   - Preserve mobile and tablet styling
    ========================================================== */
 
 
 /* ==========================================================
-   1. DESKTOP LAYOUT FOUNDATION
+   1. DESKTOP FOUNDATION
    ========================================================== */
 
 @media (min-width: 1024px) {
+
+    html {
+        scroll-behavior: smooth;
+    }
 
     body[data-page="dashboard"] {
         overflow-x: hidden;
     }
 
     body[data-page="dashboard"] .dashboard-page {
-        box-sizing: border-box;
+        position: relative;
+        display: block;
 
-        /* Sidebar spacing */
+        box-sizing: border-box;
         width: calc(100% - 280px);
         max-width: none;
 
         margin-left: 280px;
         margin-right: 0;
 
-        /* Dashboard spacing */
         padding: 20px 24px;
 
         min-width: 0;
@@ -857,7 +864,36 @@ body[data-page="dashboard"] .customer-app {
 
 
     /* ======================================================
-       2. PAGE HEADING
+       2. FIXED DESKTOP HEADER
+       ====================================================== */
+
+    body[data-page="dashboard"] .header,
+    body[data-page="dashboard"] header,
+    body[data-page="dashboard"] .main-header,
+    body[data-page="dashboard"] .top-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+    }
+
+
+    /* ======================================================
+       3. FIXED DESKTOP NAVBAR
+       ====================================================== */
+
+    body[data-page="dashboard"] .navbar,
+    body[data-page="dashboard"] .main-navbar,
+    body[data-page="dashboard"] .desktop-navbar {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        width: 100%;
+    }
+
+
+    /* ======================================================
+       4. PAGE HEADING
        ====================================================== */
 
     body[data-page="dashboard"] .page-heading {
@@ -886,7 +922,7 @@ body[data-page="dashboard"] .customer-app {
 
 
     /* ======================================================
-       3. SUMMARY STATISTICS
+       5. SUMMARY STATISTICS
        ====================================================== */
 
     body[data-page="dashboard"] .dashboard-summary {
@@ -933,7 +969,7 @@ body[data-page="dashboard"] .customer-app {
 
 
     /* ======================================================
-       4. DASHBOARD SECTIONS
+       6. DASHBOARD SECTIONS
        ====================================================== */
 
     body[data-page="dashboard"] .dashboard-section {
@@ -965,7 +1001,7 @@ body[data-page="dashboard"] .customer-app {
 
 
     /* ======================================================
-       5. BOOKING CARDS
+       7. BOOKING CARDS
        ====================================================== */
 
     body[data-page="dashboard"] .dashboard-booking-list {
@@ -998,7 +1034,7 @@ body[data-page="dashboard"] .customer-app {
 
 
     /* ======================================================
-       6. ACTIVITY LIST
+       8. ACTIVITY LIST
        ====================================================== */
 
     body[data-page="dashboard"] .activity-list {
@@ -1035,7 +1071,7 @@ body[data-page="dashboard"] .customer-app {
 
 
     /* ======================================================
-       7. QUICK LINKS
+       9. QUICK LINKS
        ====================================================== */
 
     body[data-page="dashboard"] .dashboard-shortcuts {
@@ -1073,7 +1109,7 @@ body[data-page="dashboard"] .customer-app {
 
 
     /* ======================================================
-       8. BUTTONS
+       10. BUTTONS
        ====================================================== */
 
     body[data-page="dashboard"] .dashboard-page .button {
@@ -1085,7 +1121,7 @@ body[data-page="dashboard"] .customer-app {
 
 
     /* ======================================================
-       9. LOADING AND EMPTY STATES
+       11. LOADING AND EMPTY STATES
        ====================================================== */
 
     body[data-page="dashboard"] .content-loading {
@@ -1112,11 +1148,12 @@ body[data-page="dashboard"] .customer-app {
         font-size: 0.77rem;
         margin: 6px 0 13px;
     }
+
 }
 
 
 /* ==========================================================
-   10. COMPACT DESKTOP
+   12. COMPACT DESKTOP
    1024px – 1199px
    ========================================================== */
 
@@ -1143,11 +1180,12 @@ body[data-page="dashboard"] .customer-app {
     body[data-page="dashboard"] .dashboard-shortcuts {
         gap: 9px;
     }
+
 }
 
 
 /* ==========================================================
-   11. LARGE DESKTOP
+   13. LARGE DESKTOP
    1440px AND ABOVE
    ========================================================== */
 
@@ -1166,9 +1204,11 @@ body[data-page="dashboard"] .customer-app {
     body[data-page="dashboard"] .dashboard-section {
         padding: 21px;
     }
+
 }
 
 
 /* ==========================================================
    END DASHBOARD DESKTOP OPTIMIZATION
    ========================================================== */
+
