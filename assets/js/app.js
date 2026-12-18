@@ -198,6 +198,35 @@ async function bootstrap() {
     const redirected = await redirectAuthenticatedAuthPage(page);
     if (redirected) return;
 
+    // Load the canonical customer profile once during app startup so the
+    // saved profile photo and customer details are shared by every page.
+    if (auth.user && auth.isAuthenticated) {
+      try {
+        const profileResponse = await api.get('/profile');
+        const profile = profileResponse?.profile ||
+          profileResponse?.user?.profile ||
+          profileResponse?.user ||
+          profileResponse?.data?.profile ||
+          profileResponse?.data?.user?.profile ||
+          profileResponse?.data ||
+          profileResponse;
+
+        if (profile && typeof profile === 'object') {
+          auth.updateUser({
+            ...auth.user,
+            ...profile,
+            profile,
+            photoUrl: profile.photoUrl || profile.profilePhotoUrl || auth.user.photoUrl,
+            profilePhotoUrl: profile.profilePhotoUrl || profile.photoUrl || auth.user.profilePhotoUrl
+          });
+        }
+      } catch (profileError) {
+        // A profile endpoint outage must not sign the customer out or block
+        // navigation; /auth/me remains the authentication authority.
+        if (config.DEBUG) console.warn('Shared customer profile unavailable:', profileError);
+      }
+    }
+
     initializeComponents(auth.user);
     initializeNavigation();
 

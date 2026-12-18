@@ -90,63 +90,68 @@ function initializeCurrentYear() {
 
 function initializePublicAuthActions(user) {
   const authenticated = Boolean(user);
+  document.querySelectorAll('a[href], button[data-auth-action]').forEach(control => {
+      const href = control.getAttribute('href') || '';
+      const explicitAction = (control.dataset.authAction || '').toLowerCase();
+      let page = '';
 
-  document.querySelectorAll(".header-actions a[href]").forEach(link => {
-    let page = "";
+      if (href) {
+        try {
+          page = new URL(href, document.baseURI).pathname
+            .split('/').pop().replace(/\.html?$/i, '').toLowerCase();
+        } catch {
+          page = '';
+        }
+      }
 
-    try {
-      page = new URL(link.getAttribute("href"), document.baseURI)
-        .pathname
-        .split("/")
-        .pop()
-        .replace(/\\.html?$/i, "")
-        .toLowerCase();
-    } catch {
-      return;
-    }
+      const action = explicitAction || page;
+      const isLoginOrRegister = action === 'login' || action === 'register';
+      if (!isLoginOrRegister) return;
 
-    if (page !== "login" && page !== "register") return;
-
-    link.hidden = authenticated;
-
-    if (authenticated) {
-      // The explicit important rule also handles button classes that define
-      // their own display value and could otherwise override the hidden state.
-      link.style.setProperty("display", "none", "important");
-      link.setAttribute("aria-hidden", "true");
-      link.setAttribute("tabindex", "-1");
-    } else {
-      link.style.removeProperty("display");
-      link.removeAttribute("aria-hidden");
-      link.removeAttribute("tabindex");
-    }
-  });
+      control.hidden = authenticated;
+      if (authenticated) {
+        control.style.setProperty('display', 'none', 'important');
+        control.setAttribute('aria-hidden', 'true');
+        control.setAttribute('tabindex', '-1');
+      } else {
+        control.style.removeProperty('display');
+        control.removeAttribute('aria-hidden');
+        control.removeAttribute('tabindex');
+      }
+    });
 }
 
 function initializeUserLabels(user) {
   if (!user) return;
 
+  const profile = user.profile || user.customerProfile || user;
   const fullName = [
-    user.firstName || user.first_name,
-    user.lastName || user.last_name
-  ].filter(Boolean).join(" ");
+    profile.firstName || profile.first_name || user.firstName || user.first_name,
+    profile.lastName || profile.last_name || user.lastName || user.last_name
+  ].filter(Boolean).join(' ');
 
-  document.querySelectorAll("[data-user-name]").forEach(element => {
-    setText(element, fullName || user.name || user.email || "Customer");
+  document.querySelectorAll('[data-user-name]').forEach(element => {
+    setText(element, fullName || profile.fullName || user.name || user.email || 'Customer');
   });
 
-  document.querySelectorAll("[data-user-email]").forEach(element => {
-    setText(element, user.email);
+  document.querySelectorAll('[data-user-email]').forEach(element => {
+    setText(element, profile.email || user.email || '');
   });
 
-  document.querySelectorAll("[data-user-avatar]").forEach(element => {
-    const image = user.profilePhoto || user.profilePhotoUrl || user.avatar;
+  const photo = profile.photoUrl || profile.profilePhotoUrl || profile.avatarUrl ||
+    user.photoUrl || user.profilePhotoUrl || user.profilePhoto || user.avatarUrl || user.avatar;
 
-    if (image && element.tagName === "IMG") {
-      element.src = image;
-      element.alt = fullName || "Customer profile";
-    }
-  });
+  if (photo) {
+    document.querySelectorAll('[data-user-avatar]').forEach(element => {
+      if (element.tagName === 'IMG') {
+        element.src = photo;
+        element.alt = fullName || 'Customer profile';
+        element.dataset.profilePhotoLoaded = 'true';
+      } else {
+        element.style.backgroundImage = `url("${String(photo).replace(/["\\]/g, '')}")`;
+      }
+    });
+  }
 }
 
 export function initializeComponents(user = null) {

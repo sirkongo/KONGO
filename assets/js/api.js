@@ -10,10 +10,17 @@ import config, { getApiUrl } from "./config.js";
 const ACCESS_TOKEN_KEY = "skr_access_token";
 
 function readStoredAccessToken() {
+  // Keep the short-lived access token across same-origin page changes,
+  // browser tabs and app restarts. The refresh token remains HttpOnly.
   try {
-    return window.sessionStorage.getItem(ACCESS_TOKEN_KEY) || null;
+    return window.localStorage.getItem(ACCESS_TOKEN_KEY) ||
+      window.sessionStorage.getItem(ACCESS_TOKEN_KEY) || null;
   } catch {
-    return null;
+    try {
+      return window.sessionStorage.getItem(ACCESS_TOKEN_KEY) || null;
+    } catch {
+      return null;
+    }
   }
 }
 
@@ -37,12 +44,20 @@ export function setAccessToken(token) {
 
   try {
     if (accessToken) {
-      window.sessionStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
+      window.localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
+      window.sessionStorage.removeItem(ACCESS_TOKEN_KEY);
     } else {
+      window.localStorage.removeItem(ACCESS_TOKEN_KEY);
       window.sessionStorage.removeItem(ACCESS_TOKEN_KEY);
     }
   } catch {
-    // Keep the in-memory token available if browser storage is unavailable.
+    // Fall back to tab storage if persistent storage is unavailable.
+    try {
+      if (accessToken) window.sessionStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
+      else window.sessionStorage.removeItem(ACCESS_TOKEN_KEY);
+    } catch {
+      // Keep the in-memory token available if browser storage is unavailable.
+    }
   }
 }
 
@@ -53,11 +68,9 @@ export function getAccessToken() {
 export function clearAccessToken() {
   accessToken = null;
 
-  try {
-    window.sessionStorage.removeItem(ACCESS_TOKEN_KEY);
-  } catch {
-    // Storage may be unavailable in restricted browser contexts.
-  }
+  try { window.localStorage.removeItem(ACCESS_TOKEN_KEY); } catch {}
+  try { window.sessionStorage.removeItem(ACCESS_TOKEN_KEY); } catch {}
+
 }
 
 function getCookie(name) {
