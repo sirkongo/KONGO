@@ -85,8 +85,8 @@ export function initRegisterPage({ auth } = {}) {
             return "Select your country.";
         }
 
-        if (data.password.length < 12 || data.password.length > 128) {
-            return "Your password must contain between 12 and 128 characters.";
+        if (data.password.length < 6 || data.password.length > 12) {
+            return "Your password must contain between 6 and 12 characters.";
         }
 
         if (!/[A-Z]/.test(data.password) ||
