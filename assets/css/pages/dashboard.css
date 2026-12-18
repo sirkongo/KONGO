@@ -808,3 +808,319 @@ body[data-page="dashboard"] .customer-app {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==========================================================
+   SIR KONG RIDES — DASHBOARD DESKTOP OPTIMIZATION
+   Append at the bottom of dashboard.css
+   Mobile layout remains untouched.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. DESKTOP FOUNDATION
+   ========================================================== */
+
+@media (min-width: 1024px) {
+
+    body[data-page="dashboard"] .dashboard-page {
+        width: 100%;
+        max-width: 1440px;
+        margin-inline: auto;
+        padding: 20px 24px;
+    }
+
+    body[data-page="dashboard"] .dashboard-page * {
+        min-width: 0;
+    }
+
+
+    /* ======================================================
+       2. PAGE HEADING
+       ====================================================== */
+
+    body[data-page="dashboard"] .page-heading {
+        padding: 19px 23px;
+        margin-bottom: 17px;
+        gap: 18px;
+        border-radius: 13px;
+    }
+
+    body[data-page="dashboard"] .page-eyebrow {
+        margin-bottom: 5px;
+        font-size: 0.68rem;
+    }
+
+    body[data-page="dashboard"] .page-heading h1 {
+        font-size: 1.65rem;
+        line-height: 1.25;
+    }
+
+    body[data-page="dashboard"] .page-subtitle {
+        margin-top: 5px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+    }
+
+
+    /* ======================================================
+       3. SUMMARY STATISTICS
+       ====================================================== */
+
+    body[data-page="dashboard"] .dashboard-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+        margin-bottom: 17px;
+    }
+
+    body[data-page="dashboard"] .summary-card {
+        min-height: 120px;
+        padding: 15px 17px;
+        border-radius: 13px;
+    }
+
+    body[data-page="dashboard"] .summary-card__top {
+        margin-bottom: 12px;
+        gap: 9px;
+    }
+
+    body[data-page="dashboard"] .summary-card__label {
+        font-size: 0.77rem;
+    }
+
+    body[data-page="dashboard"] .summary-card__icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+
+    body[data-page="dashboard"] .summary-card__value {
+        min-height: 27px;
+        font-size: 1.55rem;
+    }
+
+    body[data-page="dashboard"] .summary-card__note {
+        margin-top: 4px;
+        font-size: 0.72rem;
+    }
+
+
+    /* ======================================================
+       4. DASHBOARD SECTIONS
+       ====================================================== */
+
+    body[data-page="dashboard"] .dashboard-section {
+        padding: 19px;
+        margin-bottom: 16px;
+        border-radius: 13px;
+    }
+
+    body[data-page="dashboard"] .dashboard-section > .section-heading {
+        padding-bottom: 12px;
+        margin-bottom: 13px;
+        gap: 13px;
+    }
+
+    body[data-page="dashboard"] .dashboard-section .section-heading h2 {
+        font-size: 1.02rem;
+    }
+
+    body[data-page="dashboard"] .dashboard-section .section-heading p {
+        margin-top: 4px;
+        font-size: 0.77rem;
+    }
+
+    body[data-page="dashboard"] .dashboard-section .text-link {
+        font-size: 0.79rem;
+    }
+
+
+    /* ======================================================
+       5. BOOKING CARDS
+       ====================================================== */
+
+    body[data-page="dashboard"] .dashboard-booking-list > .booking-card,
+    body[data-page="dashboard"] .dashboard-booking-list > .dashboard-booking-card {
+        gap: 13px;
+        padding: 13px;
+        margin-bottom: 9px;
+        border-radius: 10px;
+    }
+
+    body[data-page="dashboard"] .dashboard-booking-list .booking-card h3,
+    body[data-page="dashboard"] .dashboard-booking-list .dashboard-booking-card h3 {
+        font-size: 0.85rem;
+    }
+
+    body[data-page="dashboard"] .dashboard-booking-list .booking-card p,
+    body[data-page="dashboard"] .dashboard-booking-list .dashboard-booking-card p {
+        margin-top: 4px;
+        font-size: 0.75rem;
+    }
+
+
+    /* ======================================================
+       6. ACTIVITY LIST
+       ====================================================== */
+
+    body[data-page="dashboard"] .activity-list .activity-item,
+    body[data-page="dashboard"] .activity-list .activity-card {
+        gap: 11px;
+        padding: 12px 0;
+    }
+
+    body[data-page="dashboard"] .activity-list .activity-item__icon,
+    body[data-page="dashboard"] .activity-list .activity-card__icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        border-radius: 9px;
+    }
+
+    body[data-page="dashboard"] .activity-list .activity-item h3,
+    body[data-page="dashboard"] .activity-list .activity-card h3 {
+        font-size: 0.82rem;
+    }
+
+    body[data-page="dashboard"] .activity-list .activity-item p,
+    body[data-page="dashboard"] .activity-list .activity-card p {
+        margin-top: 3px;
+        font-size: 0.75rem;
+    }
+
+
+    /* ======================================================
+       7. QUICK LINKS
+       ====================================================== */
+
+    body[data-page="dashboard"] .dashboard-shortcuts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 17px;
+    }
+
+    body[data-page="dashboard"] .shortcut-card {
+        gap: 10px;
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    body[data-page="dashboard"] .shortcut-card__icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        border-radius: 9px;
+        font-size: 1rem;
+    }
+
+    body[data-page="dashboard"] .shortcut-card strong {
+        font-size: 0.79rem;
+    }
+
+    body[data-page="dashboard"] .shortcut-card small {
+        margin-top: 3px;
+        font-size: 0.7rem;
+    }
+
+
+    /* ======================================================
+       8. BUTTONS
+       ====================================================== */
+
+    body[data-page="dashboard"] .dashboard-page .button {
+        min-height: 37px;
+        padding: 8px 13px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+    }
+
+
+    /* ======================================================
+       9. LOADING AND EMPTY STATES
+       ====================================================== */
+
+    body[data-page="dashboard"] .content-loading {
+        min-height: 70px;
+        padding: 14px;
+    }
+
+    body[data-page="dashboard"] .empty-state {
+        padding: 25px 16px;
+    }
+
+    body[data-page="dashboard"] .empty-state__icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+    }
+
+    body[data-page="dashboard"] .empty-state h3 {
+        font-size: 0.92rem;
+    }
+
+    body[data-page="dashboard"] .empty-state p {
+        font-size: 0.77rem;
+        margin: 6px 0 13px;
+    }
+
+}
+
+
+/* ==========================================================
+   10. COMPACT DESKTOP
+   1024px – 1199px
+   ========================================================== */
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+    body[data-page="dashboard"] .dashboard-page {
+        padding: 17px;
+    }
+
+    body[data-page="dashboard"] .dashboard-summary {
+        gap: 10px;
+    }
+
+    body[data-page="dashboard"] .summary-card {
+        padding: 13px;
+    }
+
+    body[data-page="dashboard"] .dashboard-section {
+        padding: 16px;
+    }
+
+    body[data-page="dashboard"] .dashboard-shortcuts {
+        gap: 9px;
+    }
+
+}
+
+
+/* ==========================================================
+   11. LARGE DESKTOP
+   1440px AND ABOVE
+   ========================================================== */
+
+@media (min-width: 1440px) {
+
+    body[data-page="dashboard"] .dashboard-page {
+        max-width: 1500px;
+        padding: 23px 30px;
+    }
+
+    body[data-page="dashboard"] .dashboard-summary {
+        gap: 16px;
+    }
+
+    body[data-page="dashboard"] .dashboard-section {
+        padding: 21px;
+    }
+
+}
+
+
+/* ==========================================================
+   END DESKTOP DASHBOARD OPTIMIZATION
+   ========================================================== */
+
