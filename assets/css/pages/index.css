@@ -1727,3 +1727,575 @@ body[data-page="home"] [hidden] {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==========================================================
+   SIR KONG RIDES
+   FEATURED VEHICLES + MOBILE SUPPORT UI
+   DESIGN UPDATE
+   Only affects vehicle cards and mobile support buttons.
+   Existing IDs, classes and HTML structure are preserved.
+========================================================== */
+
+
+/* ==========================================================
+   1. FEATURED VEHICLE CARDS
+========================================================== */
+
+body[data-page="home"] #featured-vehicles-list.vehicle-grid {
+    grid-auto-columns: clamp(300px, 34vw, 380px);
+    gap: 22px;
+    align-items: stretch;
+}
+
+body[data-page="home"] #featured-vehicles-list.vehicle-grid > .vehicle-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    overflow: hidden;
+
+    background: #ffffff;
+    border: 2px solid #d7e2f0;
+    border-radius: 26px;
+
+    box-shadow: 0 14px 35px rgba(15, 35, 70, 0.09);
+}
+
+/* Full-bleed vehicle images */
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-image-link {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 285px;
+    min-height: 285px;
+
+    padding: 0 !important;
+    margin: 0;
+
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-image-link img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+
+    transition: transform 0.4s ease;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card:hover
+.vehicle-card-image-link img {
+    transform: scale(1.04);
+}
+
+
+/* ==========================================================
+   2. VEHICLE CARD CONTENT
+========================================================== */
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    padding: 25px 24px 26px;
+
+    background: #ffffff;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-heading {
+    margin-bottom: 20px;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-heading p {
+    margin-bottom: 10px;
+
+    color: #1769ed;
+
+    font-size: 0.85rem;
+    font-weight: 850;
+
+    letter-spacing: 0.1em;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-heading h3 {
+    margin: 0;
+
+    color: #0b1830;
+
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 850;
+
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+}
+
+
+/* Vehicle specifications */
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-specifications {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding-block: 19px;
+
+    border-top: 1px solid #e5eaf2;
+    border-bottom: 1px solid #e5eaf2;
+}
+
+body[data-page="home"] #featured-vehicles-list
+.vehicle-card-specifications > * {
+    color: #52617a;
+
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   3. VEHICLE CARD PRICE AND DETAILS BUTTON
+========================================================== */
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+body[data-page="home"] #featured-vehicles-list .vehicle-card-footer p {
+    margin: 0;
+
+    color: #0b1830;
+
+    font-size: 1.15rem;
+    font-weight: 850;
+
+    line-height: 1.5;
+}
+
+body[data-page="home"] #featured-vehicles-list
+.vehicle-card-footer .button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 50px;
+
+    padding: 12px 17px;
+
+    color: #14213d;
+    background: #ffffff;
+
+    border: 1.5px solid #d5dfed;
+    border-radius: 15px;
+
+    font-size: 0.9rem;
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+body[data-page="home"] #featured-vehicles-list
+.vehicle-card-footer .button:hover {
+    color: #1769ed;
+
+    background: #f2f6ff;
+    border-color: #1769ed;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================
+   4. MOBILE VEHICLE CARDS
+========================================================== */
+
+@media (max-width: 600px) {
+
+    body[data-page="home"] #featured-vehicles-list.vehicle-grid {
+        grid-auto-columns: 76%;
+        gap: 16px;
+
+        align-items: stretch;
+
+        padding: 8px 4px 30px;
+
+        scroll-snap-type: x mandatory;
+    }
+
+    body[data-page="home"] #featured-vehicles-list.vehicle-grid
+    > .vehicle-card {
+        min-height: 100%;
+        height: auto;
+
+        border-radius: 25px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-image-link {
+        height: clamp(235px, 65vw, 275px);
+        min-height: clamp(235px, 65vw, 275px);
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-content {
+        min-height: 300px;
+
+        padding: 23px 20px 24px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-heading {
+        margin-bottom: 20px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-heading h3 {
+        font-size: 1.3rem;
+        line-height: 1.4;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-specifications {
+        gap: 11px;
+        padding-block: 19px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-specifications > * {
+        font-size: 0.9rem;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-footer {
+        gap: 9px;
+        padding-top: 24px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-footer p {
+        font-size: 1.05rem;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-footer .button {
+        min-height: 46px;
+        padding: 11px 13px;
+        font-size: 0.82rem;
+    }
+}
+
+
+/* ==========================================================
+   5. VERY SMALL MOBILE VEHICLE CARDS
+========================================================== */
+
+@media (max-width: 380px) {
+
+    body[data-page="home"] #featured-vehicles-list.vehicle-grid {
+        grid-auto-columns: 84%;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-image-link {
+        height: 235px;
+        min-height: 235px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-content {
+        min-height: 300px;
+        padding: 21px 17px 23px;
+    }
+
+    body[data-page="home"] #featured-vehicles-list
+    .vehicle-card-heading h3 {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* ==========================================================
+   6. MOBILE CALL SUPPORT + WHATSAPP SUPPORT
+========================================================== */
+
+@media (max-width: 768px) {
+
+    body[data-page="home"] .mobile-bottom-nav {
+        position: fixed;
+
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        z-index: 9999;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        align-items: stretch;
+        gap: 12px;
+
+        width: 100%;
+
+        box-sizing: border-box;
+
+        padding: 12px 15px;
+        padding-bottom: calc(
+            12px + env(safe-area-inset-bottom, 0px)
+        );
+
+        background: rgba(255, 255, 255, 0.97);
+
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+
+        box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.09);
+
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+    }
+
+
+    /* Shared support button design */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item {
+        position: relative;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-direction: row;
+        gap: 11px;
+
+        width: 100%;
+        min-width: 0;
+        min-height: 64px;
+
+        box-sizing: border-box;
+
+        padding: 11px 9px;
+
+        color: #ffffff;
+
+        border: 0;
+        border-radius: 21px;
+
+        text-decoration: none;
+        text-align: center;
+
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 800;
+
+        letter-spacing: 0.1px;
+
+        overflow: hidden;
+
+        -webkit-tap-highlight-color: transparent;
+
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease,
+            filter 0.2s ease;
+    }
+
+
+    /* Call Support */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-call {
+        color: #ffffff;
+
+        background: linear-gradient(
+            135deg,
+            #192750 0%,
+            #0f172a 100%
+        );
+
+        box-shadow:
+            0 9px 22px rgba(15, 23, 42, 0.17),
+            inset 0 1px 0 rgba(255, 255, 255, 0.13);
+    }
+
+
+    /* WhatsApp Support */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-whatsapp {
+        color: #ffffff;
+
+        background: linear-gradient(
+            135deg,
+            #22c55e 0%,
+            #128442 100%
+        );
+
+        box-shadow:
+            0 9px 22px rgba(22, 163, 74, 0.20),
+            inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+
+
+    /* Support button icon containers */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        width: 39px;
+        height: 39px;
+
+        flex: 0 0 39px;
+
+        color: #ffffff;
+
+        border-radius: 13px;
+
+        background: rgba(255, 255, 255, 0.17);
+
+        border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+
+    /* Support icons */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon svg {
+        display: block;
+
+        width: 22px;
+        height: 22px;
+
+        fill: none;
+
+        stroke: currentColor;
+
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+
+    /* Support button labels */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-label {
+        display: block;
+
+        color: #ffffff;
+
+        white-space: nowrap;
+        line-height: 1.2;
+    }
+
+
+    /* Button interaction */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item:active {
+        transform: scale(0.97);
+        filter: brightness(0.94);
+    }
+
+
+    /* Keyboard accessibility */
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item:focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+    }
+}
+
+
+/* ==========================================================
+   7. SMALL SCREEN SUPPORT BUTTON ADJUSTMENTS
+========================================================== */
+
+@media (max-width: 380px) {
+
+    body[data-page="home"] .mobile-bottom-nav {
+        gap: 8px;
+
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item {
+        gap: 7px;
+
+        min-height: 58px;
+
+        padding: 9px 6px;
+
+        font-size: 12px;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon {
+        width: 33px;
+        height: 33px;
+
+        flex-basis: 33px;
+
+        border-radius: 11px;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+}
+
+
+/* ==========================================================
+   8. EXTRA SMALL SUPPORT BUTTON ADJUSTMENTS
+========================================================== */
+
+@media (max-width: 340px) {
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-item {
+        gap: 5px;
+        font-size: 11px;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon {
+        width: 29px;
+        height: 29px;
+
+        flex-basis: 29px;
+    }
+
+    body[data-page="home"] .mobile-bottom-nav .bottom-nav-icon svg {
+        width: 17px;
+        height: 17px;
+    }
+}
+
