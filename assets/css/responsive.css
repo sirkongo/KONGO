@@ -1,9 +1,15 @@
 
 /* =========================================================
    SIR KONG RIDES — RESPONSIVE FOUNDATION
+   VERSION: DESKTOP OPTIMIZED
+   MOBILE LAYOUT: PRESERVED
    ========================================================= */
 
-/* Prevent layout overflow */
+
+/* =========================================================
+   1. GLOBAL RESPONSIVE FOUNDATION
+========================================================= */
+
 html,
 body {
     max-width: 100%;
@@ -23,26 +29,491 @@ img,
 video,
 iframe {
     max-width: 100%;
+    height: auto;
 }
 
-/* Narrow phones */
-@media (max-width: 360px) {
+.grid,
+.vehicle-grid,
+.card-grid {
+    min-width: 0;
+}
+
+.grid > *,
+.vehicle-grid > *,
+.card-grid > * {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   2. SHARED ELEMENT SAFETY
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+table {
+    max-width: 100%;
+}
+
+.page-content,
+.main-content,
+.content-wrapper,
+.section-container {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   3. DESKTOP OPTIMIZATION
+   1024px AND ABOVE
+========================================================= */
+
+@media (min-width: 1024px) {
+
     :root {
-        --page-padding: 0.875rem;
+        --page-padding: 1.5rem;
+        --container-width: 1240px;
+    }
+
+    /* Main containers */
+
+    .container,
+    .page-container {
+        width: min(
+            calc(100% - 3rem),
+            1240px
+        );
+
+        max-width: 1240px;
+        margin-inline: auto;
+    }
+
+    .main-content,
+    .page-content,
+    .content-wrapper {
+        min-width: 0;
+        padding: 1.5rem;
+    }
+
+    /* General typography */
+
+    body {
+        font-size: 0.9375rem;
+        line-height: 1.55;
     }
 
     h1 {
-        font-size: 1.65rem;
+        font-size: clamp(1.75rem, 2.2vw, 2rem);
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: clamp(1.4rem, 1.8vw, 1.65rem);
+        line-height: 1.3;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+        line-height: 1.35;
+    }
+
+    h4 {
+        font-size: 1.05rem;
+        line-height: 1.4;
+    }
+
+    p {
+        line-height: 1.6;
+    }
+
+    /* Page headings */
+
+    .page-header,
+    .page-heading {
+        margin-bottom: 1.5rem;
+    }
+
+    .page-title {
+        font-size: 1.85rem;
+        line-height: 1.25;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-subtitle {
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .section-header {
+        margin-bottom: 1.25rem;
+    }
+
+    .section-title {
+        font-size: 1.35rem;
+        line-height: 1.3;
+    }
+
+    /* Section spacing */
+
+    section {
+        scroll-margin-top: 90px;
+    }
+
+    .content-section,
+    .page-section {
+        margin-bottom: 2rem;
+    }
+
+    /* General card sizing */
+
+    .card,
+    .content-card,
+    .stat-card,
+    .dashboard-card,
+    .booking-card,
+    .rental-card,
+    .notification-card,
+    .profile-card,
+    .wishlist-card {
+        min-width: 0;
+        padding: 1rem;
+        border-radius: 12px;
+    }
+
+    .card-header,
+    .card-heading {
+        margin-bottom: 0.875rem;
+    }
+
+    .card-title {
+        font-size: 1.05rem;
+        line-height: 1.35;
+    }
+
+    .card-description {
+        font-size: 0.8125rem;
+        line-height: 1.5;
+    }
+
+    /* Card images */
+
+    .card-image,
+    .vehicle-card-image,
+    .booking-card-image {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .card-image img,
+    .vehicle-card-image img,
+    .booking-card-image img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        object-fit: cover;
+    }
+
+    /* General grids */
+
+    .grid,
+    .card-grid {
+        min-width: 0;
+        gap: 1.25rem;
+    }
+
+    .vehicle-grid {
+        gap: 1.25rem;
+    }
+
+    .dashboard-grid,
+    .stats-grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(190px, 1fr));
+
+        gap: 1rem;
+    }
+
+    /* Buttons */
+
+    button,
+    .btn {
+        font-size: 0.875rem;
+    }
+
+    .btn,
+    .button,
+    .primary-button,
+    .secondary-button {
+        min-height: 40px;
+        padding: 0.65rem 1rem;
+        border-radius: 8px;
+    }
+
+    /* Forms */
+
+    input,
+    select,
+    textarea {
+        font-size: 0.875rem;
+        max-width: 100%;
+    }
+
+    input,
+    select {
+        min-height: 42px;
+        padding: 0.625rem 0.75rem;
+    }
+
+    textarea {
+        min-height: 100px;
+        padding: 0.75rem;
+    }
+
+    label {
+        font-size: 0.8125rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-row {
+        gap: 1rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 1rem;
+    }
+
+    /* Tables */
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8125rem;
+    }
+
+    th,
+    td {
+        padding: 0.75rem 0.875rem;
+        vertical-align: middle;
+    }
+
+    th {
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .table-wrapper,
+    .table-responsive {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Badges and status labels */
+
+    .badge,
+    .status-badge,
+    .status-label {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.55rem;
+        border-radius: 6px;
+    }
+
+    /* Images */
+
+    .profile-image,
+    .avatar {
+        max-width: 100%;
+        object-fit: cover;
+    }
+
+    /* Modals */
+
+    .modal,
+    .modal-content,
+    .dialog {
+        max-width: min(600px, calc(100vw - 48px));
+    }
+
+    /* Dropdowns */
+
+    .dropdown-menu,
+    .popover,
+    .menu-dropdown {
+        max-width: min(320px, calc(100vw - 32px));
+    }
+
+    /* Navigation */
+
+    .site-header,
+    .main-header,
+    .top-header {
+        max-width: 100%;
+    }
+
+    .desktop-only {
+        display: block;
+    }
+
+    .mobile-only {
+        display: none !important;
+    }
+
+    /* Prevent oversized content */
+
+    .main-content > *,
+    .page-content > *,
+    .content-wrapper > * {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   4. STANDARD DESKTOP
+   1024px – 1279px
+========================================================= */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+
+    .container,
+    .page-container {
+        width: calc(100% - 3rem);
+    }
+
+    .main-content,
+    .page-content {
+        padding: 1.25rem;
+    }
+
+    .dashboard-grid,
+    .stats-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .vehicle-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   5. LARGE DESKTOP
+   1280px – 1439px
+========================================================= */
+
+@media (min-width: 1280px) and (max-width: 1439px) {
+
+    .container,
+    .page-container {
+        width: min(
+            calc(100% - 4rem),
+            1240px
+        );
+    }
+
+    .main-content,
+    .page-content {
+        padding: 1.5rem;
+    }
+
+}
+
+
+/* =========================================================
+   6. EXTRA LARGE DESKTOP
+   1440px AND ABOVE
+========================================================= */
+
+@media (min-width: 1440px) {
+
+    .container,
+    .page-container {
+        max-width: 1280px;
+    }
+
+    .main-content,
+    .page-content {
+        padding: 1.75rem;
+    }
+
+}
+
+
+/* =========================================================
+   7. TABLET
+   768px – 1023px
+========================================================= */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    .mobile-only {
+        display: none !important;
     }
 
     .container,
     .page-container {
-        width: calc(100% - 1.75rem);
+        width: min(
+            calc(100% - 3rem),
+            var(--container-width)
+        );
     }
+
+    .main-content,
+    .page-content {
+        padding: 1.25rem;
+    }
+
+    .dashboard-grid,
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .table-wrapper,
+    .table-responsive {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
 }
 
-/* Standard mobile */
+
+/* =========================================================
+   8. STANDARD MOBILE
+   PRESERVED FROM ORIGINAL FILE
+========================================================= */
+
 @media (max-width: 767px) {
+
     .desktop-only {
         display: none !important;
     }
@@ -62,66 +533,111 @@ iframe {
     .btn {
         touch-action: manipulation;
     }
+
 }
 
-/* Tablet */
-@media (min-width: 768px) {
-    .mobile-only {
-        display: none !important;
+
+/* =========================================================
+   9. NARROW PHONES
+   PRESERVED FROM ORIGINAL FILE
+========================================================= */
+
+@media (max-width: 360px) {
+
+    :root {
+        --page-padding: 0.875rem;
+    }
+
+    h1 {
+        font-size: 1.65rem;
     }
 
     .container,
     .page-container {
-        width: min(
-            calc(100% - 4rem),
-            var(--container-width)
-        );
+        width: calc(100% - 1.75rem);
     }
+
 }
 
-/* Desktop */
-@media (min-width: 1024px) {
-    .container,
-    .page-container {
-        width: min(
-            calc(100% - 5rem),
-            var(--container-width)
-        );
-    }
-}
 
-/* Large screens */
-@media (min-width: 1440px) {
-    .container,
-    .page-container {
-        max-width: 1280px;
-    }
-}
+/* =========================================================
+   10. LANDSCAPE PHONES
+   PRESERVED FROM ORIGINAL FILE
+========================================================= */
 
-/* Landscape phones */
 @media (max-height: 500px) and (orientation: landscape) {
+
     .mobile-bottom-nav {
         position: relative;
     }
-}
 
-/* Avoid unwanted horizontal scrolling in grids */
-.grid,
-.vehicle-grid,
-.card-grid {
-    min-width: 0;
-}
-
-.grid > *,
-.vehicle-grid > *,
-.card-grid > * {
-    min-width: 0;
 }
 
 
-/* Vehicle details: keep the mobile page focused on the vehicle and booking. */
+/* =========================================================
+   11. VEHICLE PAGE — MOBILE PROTECTION
+   PRESERVED FROM ORIGINAL FILE
+========================================================= */
+
 @media (max-width: 767px) {
+
     body[data-page="vehicle"] .site-footer {
         display: none !important;
     }
+
+}
+
+
+/* =========================================================
+   12. GLOBAL ACCESSIBILITY AND OVERFLOW
+========================================================= */
+
+/* Prevent long text from breaking desktop layouts */
+
+@media (min-width: 768px) {
+
+    .page-title,
+    .section-title,
+    .card-title {
+        overflow-wrap: anywhere;
+    }
+
+    pre,
+    code {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .table-wrapper,
+    .table-responsive {
+        scrollbar-width: thin;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html:focus-within {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
 }
