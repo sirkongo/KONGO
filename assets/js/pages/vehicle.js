@@ -1,4 +1,9 @@
 
+import {
+    checkVehicleAvailability,
+    normalizeAvailability
+} from "../modules/vehicle-availability.js";
+
 /* ==========================================================
    SIR KONG RIDES — Public vehicle details controller
    Backend contract: GET /vehicles/:vehicleId
@@ -77,6 +82,51 @@ export function initVehiclePage({ api, wishlist } = {}) {
         /^(https?:\/\/|\/)/i.test(value.trim())
             ? value.trim()
             : "";
+
+    const APPROVED_RENTAL_LOCATION =
+        "Stella, Entebbe Road, Uganda Head office.";
+
+    function setAvailabilityStatus(message, state = "info") {
+        const status =
+            $("#vehicle-availability-status") ||
+            $("[data-vehicle-availability-status]");
+
+        if (!status) return;
+
+        status.textContent = message;
+        status.dataset.state = state;
+
+        status.setAttribute(
+            "role",
+            state === "error" ? "alert" : "status"
+        );
+
+        status.style.color =
+            state === "success" ? "#15803d" :
+            state === "error" ? "#b91c1c" :
+            state === "loading" ? "#1d4ed8" : "";
+
+        status.style.fontWeight =
+            state === "success" ? "600" : "";
+
+        status.classList.remove(
+            "is-success",
+            "is-error",
+            "is-loading",
+            "is-info"
+        );
+
+        status.classList.add(`is-${state}`);
+    }
+
+    function getAvailabilityMessage(result) {
+        return normalizeAvailability(
+            result?.data?.availability ||
+            result?.data ||
+            result?.availability ||
+            result
+        );
+    }
 
     const vehicleName = (data) =>
         data.displayName ||
@@ -411,34 +461,14 @@ export function initVehiclePage({ api, wishlist } = {}) {
 
         const rentalTypeSelect = $("#vehicle-rental-type");
 
+        // Keep the two approved HTML options and their exact values:
+        // "self_drive" and "with_driver". Do not replace them with
+        // backend labels or values that may not match the booking form.
         if (
             rentalTypeSelect &&
-            Array.isArray(data.rentalTypes) &&
-            data.rentalTypes.length
+            !["self_drive", "with_driver"].includes(rentalTypeSelect.value)
         ) {
-            const selected = rentalTypeSelect.value;
-
-            rentalTypeSelect.replaceChildren(
-                new Option("Select rental type", "")
-            );
-
-            data.rentalTypes.forEach((type) => {
-                rentalTypeSelect.add(
-                    new Option(
-                        String(type).replace(/[_-]/g, " "),
-                        type
-                    )
-                );
-            });
-
-            if (
-                selected &&
-                data.rentalTypes.includes(selected)
-            ) {
-                rentalTypeSelect.value = selected;
-            } else {
-                rentalTypeSelect.value = data.rentalTypes[0];
-            }
+            rentalTypeSelect.value = "";
         }
 
         /* Vehicle ID field */
@@ -726,22 +756,62 @@ export function initVehiclePage({ api, wishlist } = {}) {
             case "check-vehicle-availability": {
                 event.preventDefault();
 
-                if (!vehicle || !api?.get) break;
+                if (!vehicle || !api?.get) {
+                    setAvailabilityStatus(
+                        "Vehicle details are not ready. Please refresh and try again.",
+                        "error"
+                    );
+                    break;
+                }
+
+                const form = $("#vehicle-booking-form");
+
+                if (!form) {
+                    setAvailabilityStatus(
+                        "The availability form could not be found.",
+                        "error"
+                    );
+                    break;
+                }
 
                 control.disabled = true;
+                control.setAttribute("aria-busy", "true");
+
+                setAvailabilityStatus(
+                    "Checking vehicle availability. Please wait...",
+                    "loading"
+                );
 
                 try {
-                    const form = $("#vehicle-booking-form");
-
                     const data = new FormData(form);
 
-                    const pickupDate = data.get("pickupDate");
-                    const pickupTime = data.get("pickupTime");
+                    const pickupDate = String(
+                        data.get("pickupDate") || ""
+                    ).trim();
 
-                    const returnDate = data.get("returnDate");
-                    const returnTime = data.get("returnTime");
+                    const pickupTime = String(
+                        data.get("pickupTime") || ""
+                    ).trim();
 
-                    const rentalType = data.get("rentalType");
+                    const returnDate = String(
+                        data.get("returnDate") || ""
+                    ).trim();
+
+                    const returnTime = String(
+                        data.get("returnTime") || ""
+                    ).trim();
+
+                    const rentalType = String(
+                        data.get("rentalType") || ""
+                    ).trim();
+
+                    const pickupLocation = String(
+                        data.get("pickupLocation") || ""
+                    ).trim();
+
+                    const returnLocation = String(
+                        data.get("returnLocation") || ""
+                    ).trim();
 
                     if (
                         !pickupDate ||
@@ -750,72 +820,139 @@ export function initVehiclePage({ api, wishlist } = {}) {
                         !returnTime
                     ) {
                         throw new Error(
-                            "Enter pickup and return dates and times."
+                            "Please enter both pickup and return dates and times."
                         );
                     }
-
-                    if (!rentalType) {
-                        throw new Error(
-                            "Select a rental type."
-                        );
-                    }
-
-                    const pickupAt = new Date(
-                        `${pickupDate}T${pickupTime}`
-                    ).toISOString();
-
-                    const returnAt = new Date(
-                        `${returnDate}T${returnTime}`
-                    ).toISOString();
 
                     if (
-                        new Date(returnAt) <=
-                        new Date(pickupAt)
+                        !["self_drive", "with_driver"].includes(rentalType)
                     ) {
                         throw new Error(
-                            "Return must be after pickup."
+                            "Please select Self Drive or Car with Driver."
                         );
                     }
 
-                    const query = new URLSearchParams({
-                        pickupAt,
-                        returnAt,
-                        rentalType
-                    });
+                    if (
+                        pickupLocation !== APPROVED_RENTAL_LOCATION
+                    ) {
+                        throw new Error(
+                            "Please select Stella, Entebbe Road, Uganda Head office as your pickup location."
+                        );
+                    }
 
-                    const selectedVehicleId =
-                        vehicle.vehicleId || vehicle.id;
+                    if (
+                        returnLocation !== APPROVED_RENTAL_LOCATION
+                    ) {
+                        throw new Error(
+                            "Please select Stella, Entebbe Road, Uganda Head office as your return location."
+                        );
+                    }
 
-                    const result = await api.get(
-                        `/vehicles/${encodeURIComponent(
-                            selectedVehicleId
-                        )}/availability?${query}`
+                    const pickupDateTime = new Date(
+                        `${pickupDate}T${pickupTime}`
                     );
 
-                    const status =
-                        $("#vehicle-availability-status") ||
-                        $("[data-vehicle-availability-status]");
+                    const returnDateTime = new Date(
+                        `${returnDate}T${returnTime}`
+                    );
 
-                    if (status) {
-                        status.textContent =
-                            result?.available === true
-                                ? "This vehicle is available for the selected dates."
-                                : "This vehicle is not available for the selected dates.";
+                    if (
+                        !Number.isFinite(pickupDateTime.getTime()) ||
+                        !Number.isFinite(returnDateTime.getTime())
+                    ) {
+                        throw new Error(
+                            "Please enter valid pickup and return dates and times."
+                        );
+                    }
+
+                    if (returnDateTime <= pickupDateTime) {
+                        throw new Error(
+                            "Return date and time must be after pickup."
+                        );
+                    }
+
+                    const selectedVehicleId =
+                        vehicle.vehicleId ||
+                        vehicle.id ||
+                        vehicle._id ||
+                        vehicleId;
+
+                    if (!selectedVehicleId) {
+                        throw new Error(
+                            "The vehicle ID is missing. Please reload this page."
+                        );
+                    }
+
+                    const result = await checkVehicleAvailability(
+                        api,
+                        {
+                            vehicleId: selectedVehicleId,
+                            pickupAt: pickupDateTime.toISOString(),
+                            returnAt: returnDateTime.toISOString(),
+                            rentalType
+                        }
+                    );
+
+                    const availability =
+                        getAvailabilityMessage(result);
+
+                    if (availability.available) {
+                        setAvailabilityStatus(
+                            "✓ This vehicle is available for renting on your selected dates. You can proceed with your booking.",
+                            "success"
+                        );
+
+                        // Store the checked criteria on the form for
+                        // the next booking step to read if required.
+                        form.dataset.availabilityChecked = "true";
+
+                        form.dataset.availableVehicleId =
+                            String(selectedVehicleId);
+
+                        form.dataset.pickupAt =
+                            pickupDateTime.toISOString();
+
+                        form.dataset.returnAt =
+                            returnDateTime.toISOString();
+
+                        form.dataset.rentalType = rentalType;
+
+                    } else {
+                        setAvailabilityStatus(
+                            availability.reason ||
+                            "This vehicle is not available for the selected dates. Please choose different dates.",
+                            "error"
+                        );
+
+                        delete form.dataset.availabilityChecked;
+                        delete form.dataset.availableVehicleId;
+                        delete form.dataset.pickupAt;
+                        delete form.dataset.returnAt;
+                        delete form.dataset.rentalType;
                     }
 
                 } catch (err) {
-                    const status =
-                        $("#vehicle-availability-status") ||
-                        $("[data-vehicle-availability-status]");
+                    const validationMessage =
+                        err?.validation &&
+                        Object.values(
+                            err.validation.errors || {}
+                        )[0];
 
-                    if (status) {
-                        status.textContent =
-                            err.message ||
-                            "Availability could not be checked.";
-                    }
+                    setAvailabilityStatus(
+                        validationMessage ||
+                        err?.message ||
+                        "Availability could not be checked. Please try again.",
+                        "error"
+                    );
+
+                    console.error(
+                        "Vehicle availability check failed:",
+                        err?.message || err
+                    );
 
                 } finally {
                     control.disabled = false;
+                    control.removeAttribute("aria-busy");
                 }
 
                 break;
