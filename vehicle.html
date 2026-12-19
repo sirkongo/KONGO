@@ -688,14 +688,17 @@
                                             Pickup Location
                                         </label>
 
-                                        <input
-                                            type="text"
+                                        <select
                                             id="vehicle-pickup-location"
                                             name="pickupLocation"
-                                            placeholder="Choose pickup location"
                                             data-field="pickup-location"
                                             required
                                         >
+                                            <option value="">Select pickup location</option>
+                                            <option value="Stella, Entebbe Road, Uganda Head office.">
+                                                Stella, Entebbe Road, Uganda Head office
+                                            </option>
+                                        </select>
 
                                     </div>
 
@@ -706,14 +709,17 @@
                                             Return Location
                                         </label>
 
-                                        <input
-                                            type="text"
+                                        <select
                                             id="vehicle-return-location"
                                             name="returnLocation"
-                                            placeholder="Choose return location"
                                             data-field="return-location"
                                             required
                                         >
+                                            <option value="">Select return location</option>
+                                            <option value="Stella, Entebbe Road, Uganda Head office.">
+                                                Stella, Entebbe Road, Uganda Head office
+                                            </option>
+                                        </select>
 
                                     </div>
 
@@ -796,10 +802,13 @@
                                             id="vehicle-rental-type"
                                             name="rentalType"
                                             data-field="rental-type"
+                                            required
                                         >
                                             <option value="">
                                                 Select rental type
                                             </option>
+                                            <option value="self_drive">Self Drive</option>
+                                            <option value="with_driver">Car with Driver</option>
                                         </select>
 
                                     </div>
@@ -832,6 +841,16 @@
                                         Check Availability
                                     </button>
 
+                                    <div
+                                        id="vehicle-availability-status"
+                                        class="vehicle-availability-status"
+                                        data-vehicle-availability-status
+                                        role="status"
+                                        aria-live="polite"
+                                        aria-atomic="true"
+                                    >
+                                        Select your rental details and check availability.
+                                    </div>
 
                                     <p
                                         class="form-error"
