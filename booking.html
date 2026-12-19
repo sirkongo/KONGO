@@ -225,7 +225,7 @@
                                 <span class="step-number" aria-hidden="true">3</span>
                                 <div>
                                     <h2 id="locations-heading">Pickup and return locations</h2>
-                                    <p>Select from locations supported by the booking service.</p>
+                                    <p>Pickup and return are handled at our approved head office.</p>
                                 </div>
                             </div>
 
@@ -234,7 +234,7 @@
                                     <label for="pickup-location">Pickup location <span aria-hidden="true">*</span></label>
                                     <select id="pickup-location" name="pickupLocation"
                                         required data-pickup-location>
-                                        <option value="">Loading supported locations...</option>
+                                        <option value="Stella, Entebbe Road, Uganda Head office." selected>Stella, Entebbe Road, Uganda Head office.</option>
                                     </select>
                                     <small class="field-error" data-error-for="pickupLocation"></small>
                                 </div>
@@ -243,7 +243,7 @@
                                     <label for="return-location">Return location <span aria-hidden="true">*</span></label>
                                     <select id="return-location" name="returnLocation"
                                         required data-return-location>
-                                        <option value="">Loading supported locations...</option>
+                                        <option value="Stella, Entebbe Road, Uganda Head office." selected>Stella, Entebbe Road, Uganda Head office.</option>
                                     </select>
                                     <small class="field-error" data-error-for="returnLocation"></small>
                                 </div>
@@ -259,14 +259,20 @@
                                 <span class="step-number" aria-hidden="true">4</span>
                                 <div>
                                     <h2 id="options-heading">Additional options</h2>
-                                    <p>Choose only options currently supported for this vehicle.</p>
+                                    <p>Select how you would like to rent the vehicle.</p>
                                 </div>
                             </div>
 
                             <div class="booking-options" data-booking-options>
-                                <p class="form-help">
-                                    Available options will appear here if the booking service provides them.
-                                </p>
+                                <div class="form-field">
+                                    <label for="booking-rental-type">Rental type <span aria-hidden="true">*</span></label>
+                                    <select id="booking-rental-type" name="rentalType" data-rental-type required>
+                                        <option value="">Select rental type</option>
+                                        <option value="self_drive">Self Drive</option>
+                                        <option value="with_driver">Car with Driver</option>
+                                    </select>
+                                    <small class="field-error" data-error-for="rentalType"></small>
+                                </div>
                             </div>
                         </section>
 
@@ -308,6 +314,11 @@
                                 <span>Return</span>
                                 <strong data-summary-return>Not selected</strong>
                             </div>
+                        </div>
+
+                        <div class="booking-summary__rental-type">
+                            <span>Rental type</span>
+                            <strong data-summary-rental-type>Not selected</strong>
                         </div>
 
                         <div class="booking-summary__estimate">
