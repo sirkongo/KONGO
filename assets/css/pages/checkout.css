@@ -890,9 +890,8 @@
 }
 
 /* ---------------------------------------------------------
-   MOBILE MONEY PAYMENT OPTIONS
+   MTN / AIRTEL MOBILE MONEY CHECKOUT OPTIONS
    --------------------------------------------------------- */
-
 .payment-methods [data-payment-methods] .payment-method {
     display: flex;
     align-items: center;
@@ -900,31 +899,26 @@
     width: 100%;
     box-sizing: border-box;
 }
-
 .payment-methods .payment-method__content {
     display: grid;
     gap: 0.2rem;
     min-width: 0;
 }
-
 .payment-methods .payment-method__content strong {
     color: var(--checkout-heading);
     font-size: 0.9rem;
     font-weight: 750;
 }
-
 .payment-methods .payment-method__content small {
     color: var(--checkout-muted);
     font-size: 0.78rem;
     line-height: 1.45;
 }
-
 .payment-methods [data-payment-methods] .payment-method:has(input[type="radio"]:checked) {
     border-color: var(--checkout-primary);
     background: #f3f7ff;
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08);
 }
-
 .checkout-page .mobile-money-number-field {
     padding: 1rem;
     margin: 0 0 1.25rem;
@@ -932,11 +926,7 @@
     border-radius: 10px;
     background: #f8fafc;
 }
-
-.checkout-page .mobile-money-number-field[hidden] {
-    display: none !important;
-}
-
+.checkout-page .mobile-money-number-field[hidden] { display: none !important; }
 .checkout-page .mobile-money-number-field input {
     display: block;
     width: 100%;
@@ -944,7 +934,7 @@
     box-sizing: border-box;
     padding: 0.8rem 0.95rem;
     color: var(--checkout-heading);
-    background: #ffffff;
+    background: #fff;
     border: 1px solid #dce3ec;
     border-radius: 9px;
     outline: none;
@@ -952,7 +942,6 @@
     font-size: 0.9rem;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 .checkout-page .mobile-money-number-field input:focus {
     border-color: var(--checkout-primary);
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
