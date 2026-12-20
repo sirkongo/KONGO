@@ -1,6 +1,6 @@
 /* =========================================================
    SIR KONG RIDES — Public destinations page controller
-   Uses the public GET /destinations backend route.
+   Uses published backend destinations and their saved coordinates.
    ========================================================= */
 
 export function initDestinationsPage({ api } = {}) {
@@ -14,8 +14,12 @@ export function initDestinationsPage({ api } = {}) {
     const template = $("#destination-card-template");
     const loading = document.querySelector('[data-state="loading"]');
     const count = document.querySelector('[data-content="destination-count"]');
+    const mapElement = $("#destinationsMap");
+    const mapNote = $("#destinationsMapNote");
 
     let destinations = [];
+    let map = null;
+    let markerLayer = null;
 
     function show(element, visible) {
         if (element) element.hidden = !visible;
@@ -26,9 +30,44 @@ export function initDestinationsPage({ api } = {}) {
             return String(value);
         }
         if (value && typeof value === "object") {
-            return String(value.name || value.label || value.address || value.city || "");
+            return String(
+                value.name || value.label || value.address ||
+                value.city || value.region || value.country || ""
+            );
         }
         return "";
+    }
+
+    function getLocation(destination) {
+        if (destination?.location && typeof destination.location === "object") {
+            return destination.location;
+        }
+        return {
+            address: typeof destination?.location === "string"
+                ? destination.location
+                : ""
+        };
+    }
+
+    function getCoordinates(destination) {
+        const location = getLocation(destination);
+        const rawLatitude = location.latitude ?? destination.latitude;
+        const rawLongitude = location.longitude ?? destination.longitude;
+        if (rawLatitude === null || rawLatitude === undefined || rawLatitude === "" ||
+            rawLongitude === null || rawLongitude === undefined || rawLongitude === "") {
+            return null;
+        }
+        const latitude = Number(rawLatitude);
+        const longitude = Number(rawLongitude);
+
+        if (
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude) ||
+            latitude < -90 || latitude > 90 ||
+            longitude < -180 || longitude > 180
+        ) return null;
+
+        return { latitude, longitude };
     }
 
     function getItems(response) {
@@ -50,10 +89,92 @@ export function initDestinationsPage({ api } = {}) {
         )].sort((a, b) => a.localeCompare(b));
 
         type.replaceChildren(new Option("All supported types", ""));
-        categories.forEach((category) => {
-            type.add(new Option(category, category));
-        });
+        categories.forEach((category) => type.add(new Option(category, category)));
         if (categories.includes(selected)) type.value = selected;
+    }
+
+    function initializeMap() {
+        if (!mapElement) return;
+
+        if (!window.L) {
+            if (mapNote) mapNote.textContent =
+                "The interactive map could not load. The destination list is still available below.";
+            return;
+        }
+
+        if (!map) {
+            map = window.L.map(mapElement, {
+                scrollWheelZoom: false
+            }).setView([0.3476, 32.5825], 7);
+
+            window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+            }).addTo(map);
+
+            markerLayer = window.L.layerGroup().addTo(map);
+        }
+
+        requestAnimationFrame(() => map?.invalidateSize());
+    }
+
+    function updateMap(items) {
+        if (!mapElement) return;
+        initializeMap();
+        if (!map || !markerLayer) return;
+
+        markerLayer.clearLayers();
+        const located = [];
+
+        items.forEach((destination) => {
+            const coordinates = getCoordinates(destination);
+            if (!coordinates) return;
+
+            const { latitude, longitude } = coordinates;
+            located.push([latitude, longitude]);
+
+            const marker = window.L.marker([latitude, longitude]);
+            const popup = document.createElement("div");
+            popup.className = "destination-map-popup";
+
+            const heading = document.createElement("strong");
+            heading.textContent = textValue(destination.name) || "Supported destination";
+            popup.appendChild(heading);
+
+            const locationText = [
+                getLocation(destination).address,
+                getLocation(destination).region,
+                getLocation(destination).country
+            ].filter(Boolean).join(", ");
+
+            if (locationText) {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = locationText;
+                popup.appendChild(paragraph);
+            }
+
+            const link = document.createElement("a");
+            link.href = "booking.html";
+            link.textContent = "Book a vehicle";
+            popup.appendChild(link);
+
+            marker.bindPopup(popup);
+            marker.addTo(markerLayer);
+        });
+
+        if (located.length === 1) {
+            map.setView(located[0], 11);
+        } else if (located.length > 1) {
+            map.fitBounds(window.L.latLngBounds(located), { padding: [28, 28], maxZoom: 11 });
+        } else {
+            map.setView([0.3476, 32.5825], 7);
+        }
+
+        if (mapNote) {
+            mapNote.textContent = located.length
+                ? `${located.length} mapped destination${located.length === 1 ? "" : "s"} shown.`
+                : "No published destinations have map coordinates yet. Please check again later.";
+        }
     }
 
     function render() {
@@ -64,10 +185,13 @@ export function initDestinationsPage({ api } = {}) {
         const selectedType = type?.value || "";
 
         const filtered = destinations.filter((item) => {
+            const location = getLocation(item);
             const searchable = [
                 item.name,
                 item.description,
-                textValue(item.location),
+                location.address,
+                location.region,
+                location.country,
                 item.category
             ].map(textValue).join(" ").toLowerCase();
 
@@ -83,16 +207,24 @@ export function initDestinationsPage({ api } = {}) {
                 if (element) element.textContent = textValue(value);
             };
 
+            const location = getLocation(destination);
             setText("destination-type", destination.category);
             setText("destination-name", destination.name);
-            setText("destination-location", destination.location);
+            setText("destination-location", [
+                location.address,
+                location.region,
+                location.country
+            ].filter(Boolean).join(", ") || location);
+
             setText("destination-description", destination.description);
 
             const image = fragment.querySelector('[data-field="destination-image"]');
             const imageUrl = typeof destination.image === "string"
                 ? destination.image
                 : destination.image?.url;
-            if (image && typeof imageUrl === "string" && /^(https?:\/\/|\/)/i.test(imageUrl)) {
+
+            if (image && typeof imageUrl === "string" &&
+                /^(https?:\/\/|\/)/i.test(imageUrl)) {
                 image.src = imageUrl;
                 image.alt = textValue(destination.name) || "Destination";
             } else if (image) {
@@ -103,6 +235,7 @@ export function initDestinationsPage({ api } = {}) {
             fragment.querySelectorAll('[data-field="destination-details-link"]').forEach((link) => {
                 link.href = detailsUrl;
             });
+
             const bookingLink = fragment.querySelector('[data-field="destination-booking-link"]');
             if (bookingLink) bookingLink.href = "booking.html";
 
@@ -124,7 +257,10 @@ export function initDestinationsPage({ api } = {}) {
         });
 
         show(empty, filtered.length === 0);
-        if (count) count.textContent = `${filtered.length} destination${filtered.length === 1 ? "" : "s"} found`;
+        if (count) count.textContent =
+            `${filtered.length} destination${filtered.length === 1 ? "" : "s"} found`;
+
+        updateMap(filtered);
     }
 
     async function load() {
@@ -141,12 +277,13 @@ export function initDestinationsPage({ api } = {}) {
         try {
             const response = await api.get("/destinations?limit=100");
             destinations = getItems(response).filter((item) =>
-                item && item.status === "published"
+                item && (item.status || item.publicationStatus) === "published"
             );
             populateTypes();
             render();
         } catch (err) {
             show(error, true);
+            if (mapNote) mapNote.textContent = "Destination map is temporarily unavailable.";
             console.error("Destinations are unavailable:", err?.message);
         } finally {
             show(loading, false);
