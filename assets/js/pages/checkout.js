@@ -104,18 +104,104 @@ export default async function initCheckout({ api, auth } = {}) {
     }
 
     async function loadPaymentMethods() {
+        const container = $('[data-payment-methods]');
         const loading = $('[data-payment-methods-loading]');
         const empty = $('[data-payment-methods-empty]');
         const error = $('[data-payment-methods-error]');
+        if (!container) return;
+
         if (loading) loading.hidden = true;
+        if (empty) empty.hidden = true;
         if (error) error.hidden = true;
-        // The current backend has no public payment-method catalogue endpoint.
-        // Do not invent or display payment methods that are not configured.
-        if (empty) {
-            empty.hidden = false;
-            empty.textContent = 'Online payment is not enabled yet. The booking has been saved, but payment cannot be started until a payment provider and its supported methods are configured.';
-        }
-        updateSubmitState();
+
+        // PesaJet checkout currently starts with the two requested Uganda
+        // Mobile Money choices. The backend must enable these provider codes.
+        container.querySelectorAll('[data-rendered-payment-option], [data-mobile-money-number-field]')
+            .forEach((node) => node.remove());
+
+        const methods = [
+            { value: 'mtn', title: 'MTN Mobile Money', description: 'Pay using your MTN MoMo number.' },
+            { value: 'airtel', title: 'Airtel Money', description: 'Pay using your Airtel Money number.' }
+        ];
+
+        methods.forEach((method) => {
+            const label = document.createElement('label');
+            label.className = 'payment-method';
+            label.dataset.renderedPaymentOption = 'true';
+
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = 'paymentMethod';
+            radio.value = method.value;
+            radio.autocomplete = 'off';
+
+            const content = document.createElement('span');
+            content.className = 'payment-method__content';
+
+            const title = document.createElement('strong');
+            title.textContent = method.title;
+
+            const description = document.createElement('small');
+            description.textContent = method.description;
+
+            content.append(title, description);
+            label.append(radio, content);
+            container.append(label);
+        });
+
+        const numberField = document.createElement('div');
+        numberField.className = 'form-field mobile-money-number-field';
+        numberField.dataset.mobileMoneyNumberField = 'true';
+        numberField.hidden = true;
+
+        const numberLabel = document.createElement('label');
+        numberLabel.htmlFor = 'checkout-mobile-money-number';
+        numberLabel.textContent = 'Mobile Money phone number';
+
+        const numberInput = document.createElement('input');
+        numberInput.type = 'tel';
+        numberInput.id = 'checkout-mobile-money-number';
+        numberInput.name = 'mobileMoneyNumber';
+        numberInput.inputMode = 'tel';
+        numberInput.autocomplete = 'tel';
+        numberInput.placeholder = 'e.g. 0772 123 456';
+        numberInput.maxLength = 16;
+        numberInput.setAttribute('aria-describedby', 'checkout-mobile-money-help');
+
+        const help = document.createElement('p');
+        help.id = 'checkout-mobile-money-help';
+        help.className = 'form-help';
+        help.textContent = 'Enter the number registered to the selected Mobile Money account.';
+
+        numberField.append(numberLabel, numberInput, help);
+        container.append(numberField);
+
+        const updateNumberField = () => {
+            const method = selectedPaymentMethod()?.value || '';
+            const requiresNumber = method === 'mtn' || method === 'airtel';
+            numberField.hidden = !requiresNumber;
+            numberInput.required = requiresNumber;
+            numberLabel.textContent = method === 'mtn'
+                ? 'MTN Mobile Money number'
+                : 'Airtel Money number';
+            numberInput.placeholder = method === 'mtn'
+                ? 'Enter your MTN number'
+                : 'Enter your Airtel number';
+            if (!requiresNumber) numberInput.value = '';
+            updateSubmitState();
+        };
+
+        container.addEventListener('change', (event) => {
+            if (event.target?.name === 'paymentMethod') updateNumberField();
+        });
+        updateNumberField();
+    }
+
+    function normalizeUgandaMobileNumber(value) {
+        const digits = String(value || '').replace(/\D/g, '');
+        if (/^0[37]\d{8}$/.test(digits)) return `256${digits.slice(1)}`;
+        if (/^256[37]\d{8}$/.test(digits)) return digits;
+        return null;
     }
 
     form?.addEventListener('change', (event) => {
@@ -131,7 +217,14 @@ export default async function initCheckout({ api, auth } = {}) {
         }
         const selectedMethod = selectedPaymentMethod();
         if (!selectedMethod) {
-            showError('No supported payment method is currently configured.');
+            showError('Please select MTN Mobile Money or Airtel Money.');
+            return;
+        }
+        const mobileMoneyInput = $('[name="mobileMoneyNumber"]');
+        const mobileMoneyNumber = normalizeUgandaMobileNumber(mobileMoneyInput?.value);
+        if (!mobileMoneyNumber) {
+            showError('Enter a valid Uganda Mobile Money number, for example 0772 123 456 or 256772123456.');
+            mobileMoneyInput?.focus();
             return;
         }
         try {
@@ -150,6 +243,7 @@ export default async function initCheckout({ api, auth } = {}) {
 
             const payment = await request('post', `/checkouts/${encodeURIComponent(checkoutId)}/payment`, {
                 paymentMethod: selectedMethod.value,
+                phoneNumber: mobileMoneyNumber,
                 returnUrl: `${location.origin}/booking-success.html?bookingId=${encodeURIComponent(bookingId)}`
             }, { headers: { 'Idempotency-Key': key('payment') } });
             const handoffUrl = payment?.handoffUrl || payment?.redirectUrl || payment?.checkoutUrl;
