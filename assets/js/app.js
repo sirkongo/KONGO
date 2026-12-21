@@ -52,6 +52,41 @@ const pageRegistry = {
   settings: () => import("./pages/settings.js")
 };
 
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+
+  const register = async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "/service-worker.js",
+        {
+          scope: "/",
+          updateViaCache: "none"
+        }
+      );
+
+      if (config.DEBUG) {
+        console.info("SIR KONG RIDES service worker registered:", registration.scope);
+      }
+
+      // Check for a new service-worker version when the app is opened.
+      registration.update().catch(error => {
+        if (config.DEBUG) {
+          console.warn("Service worker update check failed:", error);
+        }
+      });
+    } catch (error) {
+      console.error("SIR KONG RIDES service worker registration failed:", error);
+    }
+  };
+
+  if (document.readyState === "complete") {
+    void register();
+  } else {
+    window.addEventListener("load", () => void register(), { once: true });
+  }
+}
+
 function getCurrentPage() {
   return document.body?.dataset.page || "home";
 }
@@ -252,6 +287,8 @@ async function bootstrap() {
     );
   }
 }
+
+registerServiceWorker();
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", bootstrap, { once: true });
