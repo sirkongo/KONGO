@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "site.markmellon.sir.twa",
+        "sha256_cert_fingerprints": ["F3:C1:99:27:88:F9:59:B7:B4:0E:84:3F:38:5B:9A:F5:A7:02:B9:F8:85:FD:F6:5D:91:C7:F2:73:C6:A6:D4:70"]
+      }
+    }]
