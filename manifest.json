@@ -45,6 +45,46 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    
+{
+  "screenshots": [
+    {
+      "src": "/assets/screenshots/home-screen.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "SIR KONG RIDES homepage"
+    },
+    {
+      "src": "/assets/screenshots/vehicle-fleet.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Explore our vehicle fleet"
+    },
+    {
+      "src": "/assets/screenshots/vehicle-details.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "View vehicle details"
+    },
+    {
+      "src": "/assets/screenshots/booking.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Book your vehicle"
+    },
+    {
+      "src": "/assets/screenshots/customer-dashboard.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Manage your bookings"
     }
   ]
 }
+
+  
