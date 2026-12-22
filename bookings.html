@@ -136,7 +136,14 @@
                     <label for="booking-status-filter">Booking status</label>
                     <select id="booking-status-filter" name="status" data-booking-status-filter>
                         <option value="">All statuses</option>
-                        <!-- Status options should be populated from supported backend statuses. -->
+                        <option value="pending">Pending</option>
+                        <option value="awaiting_payment">Awaiting payment</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="expired">Expired</option>
                     </select>
                 </div>
 
