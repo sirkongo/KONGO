@@ -32,7 +32,11 @@ export default async function initNotifications({ api } = {}) {
         const selectedRead = readFilter?.value || '';
 
         const filtered = notifications.filter((item) => {
-            const categoryMatch = !selectedCategory || (item.type || item.category) === selectedCategory;
+            const rawType = String(item.type || item.category || 'general').toLowerCase();
+            const normalizedType = rawType === 'verification'
+                ? (item.relatedEntity?.type === 'driving_verification' ? 'driving' : 'identity')
+                : rawType;
+            const categoryMatch = !selectedCategory || normalizedType === selectedCategory;
             const isRead = Boolean(item.read === true);
             const readMatch = !selectedRead ||
                 (selectedRead === 'read' && isRead) ||
@@ -106,7 +110,9 @@ export default async function initNotifications({ api } = {}) {
             !(item.read === true)
         ).length;
         const badge = $('[data-unread-count]');
-        if (badge) badge.textContent = String(unread);
+        if (badge) badge.textContent = `${unread} unread`;
+        const markAll = $('[data-mark-all-notifications-read]');
+        if (markAll) markAll.disabled = unread === 0;
     }
 
     function showError(message) {

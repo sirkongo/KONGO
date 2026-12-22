@@ -68,7 +68,8 @@ export default async function initBookings({ api } = {}) {
             details.textContent = [
                 booking.reference || booking.bookingReference || booking.id || '',
                 booking.pickupAt || booking.pickupDate || booking.startDate || '',
-                booking.status || 'Status unavailable'
+                String(booking.status || 'Status unavailable').replaceAll('_', ' ').replace(/^\\w/, c => c.toUpperCase()),
+                booking.status === 'expired' ? 'Expired' : (booking.holdExpiresAt ? `Expires ${new Date(Number(booking.holdExpiresAt) || booking.holdExpiresAt).toLocaleString()}` : '')
             ].filter(Boolean).join(' · ');
 
             const link = document.createElement('a');

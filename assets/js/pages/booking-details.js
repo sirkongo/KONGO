@@ -16,7 +16,7 @@ export default async function initBookingDetails({ api } = {}) {
     const notFound = $("[data-not-found-state]");
     const unauthorized = $("[data-unauthorized-state]");
     const content = $("[data-booking-details-content]");
-    const cancelButton = $("[data-cancel-booking]");
+    const cancelButton = $("[data-cancel-booking]");\n    const continueButton = $("[data-continue-booking]");
     const detailsGrid = $(".details-grid");
     const priceBreakdown = $("[data-booking-price-breakdown]");
 
@@ -132,7 +132,7 @@ export default async function initBookingDetails({ api } = {}) {
             booking.vehicleName, [mergedVehicle.brand || mergedVehicle.make, mergedVehicle.model].filter(Boolean).join(" "));
 
         set("[data-booking-reference]", firstValue(booking.bookingReference, booking.reference, booking.bookingId, booking.id));
-        set("[data-booking-status]", booking.status);
+        set("[data-booking-status]", String(booking.status || "unknown").replaceAll("_", " ").replace(/^\w/, character => character.toUpperCase()));
         set("[data-booking-vehicle-name]", vehicleName, "Vehicle");
         set("[data-booking-vehicle-category]", firstValue(mergedVehicle.categoryName, mergedVehicle.category?.name,
             mergedVehicle.category, mergedVehicle.categoryId, booking.category));
@@ -213,10 +213,25 @@ export default async function initBookingDetails({ api } = {}) {
             addDetailRow("Refund status", booking.cancellation.refundStatus, "refund-status");
         }
 
+        const status = String(booking.status || "").toLowerCase();
+        const holdExpiry = Number(booking.holdExpiresAt) ||
+            (Date.parse(booking.createdAt || "") + 60000);
+        const canContinue = ["pending", "awaiting_payment"].includes(status) &&
+            Number.isFinite(holdExpiry) && holdExpiry > Date.now();
         if (cancelButton) {
-            const status = String(booking.status || "").toLowerCase();
             cancelButton.hidden = !["draft", "pending", "awaiting_payment"].includes(status);
             cancelButton.disabled = false;
+        }
+        if (continueButton) {
+            continueButton.hidden = !canContinue;
+            continueButton.disabled = !canContinue;
+            continueButton.onclick = () => {
+                const bookingId = booking.bookingId || booking.id || id;
+                location.href = `checkout.html?bookingId=${encodeURIComponent(bookingId)}`;
+            };
+        }
+        if (status === "expired") {
+            set("[data-booking-action-guidance]", "This booking has expired. Please create a new booking to continue.");
         }
         if (loading) loading.hidden = true;
         if (content) content.hidden = false;
