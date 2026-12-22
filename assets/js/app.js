@@ -170,27 +170,27 @@ async function redirectAuthenticatedAuthPage(page) {
 }
 
 async function initializeNotificationBadges(page) {
-  // Do not call the notification endpoint on every public page.
   if (!isProtectedPage(page)) return;
-
   try {
-    const response = await notifications.list({ limit: 1 });
-
-    const count =
-      Number(response?.unreadCount) ||
-      Number(response?.meta?.unreadCount) ||
-      0;
-
-    document.querySelectorAll(
-      "[data-notification-count], [data-unread-count]"
-    ).forEach(element => {
-      element.textContent = String(count);
-      element.hidden = count === 0;
-    });
+    const response = await notifications.list({ limit: 100 });
+    const items = Array.isArray(response?.notifications) ? response.notifications :
+      Array.isArray(response?.items) ? response.items : [];
+    const unreadFromItems = items.filter(item => !(
+      item?.read === true || item?.isRead === true || item?.status === "read" ||
+      item?.readAt != null || item?.read_at != null
+    )).length;
+    const rawCount = Number(response?.unreadCount ?? response?.unread_count);
+    const count = Number.isFinite(rawCount) && rawCount >= 0 ? rawCount : unreadFromItems;
+    document.querySelectorAll("[data-notification-count], [data-unread-count]")
+      .forEach(element => {
+        element.textContent = String(count);
+        element.hidden = count === 0;
+        element.setAttribute("aria-label", `${count} unread notifications`);
+      });
+    document.querySelectorAll("[data-notification-indicator]")
+      .forEach(element => { element.hidden = count === 0; });
   } catch (error) {
-    if (config.DEBUG) {
-      console.warn("Notification badge unavailable:", error);
-    }
+    if (config.DEBUG) console.warn("Notification badge unavailable:", error);
   }
 }
 
