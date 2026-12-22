@@ -78,7 +78,9 @@ export default async function initNotifications({ api } = {}) {
                 mark.textContent = 'Mark as read';
                 mark.addEventListener('click', async () => {
                     try {
-                        await request('patch', `/notifications/${encodeURIComponent(item.notificationId || item.id)}/read`, {});
+                        const notificationId = item.notificationId || item.id;
+                        if (!notificationId) throw new Error("Notification ID is missing.");
+                        await request('patch', `/notifications/${encodeURIComponent(notificationId)}/read`, {});
                         item.read = true;
                         render();
                         updateUnreadCount();
@@ -129,7 +131,19 @@ export default async function initNotifications({ api } = {}) {
 
         try {
             const result = await request('get', '/notifications?limit=100');
-            notifications = Array.isArray(result) ? result : result.items || result.notifications || [];
+            const payload = result?.data ?? result;
+            notifications = Array.isArray(payload)
+                ? payload
+                : Array.isArray(payload?.notifications)
+                    ? payload.notifications
+                    : Array.isArray(payload?.items)
+                        ? payload.items
+                        : [];
+            notifications = notifications.map(item => ({
+                ...item,
+                notificationId: item.notificationId || item.id,
+                read: item.read === true || item.isRead === true || item.status === "read"
+            }));
             page = 1;
             updateUnreadCount();
             render();

@@ -682,13 +682,14 @@ export default async function initBookingDetails({ api } = {}) {
         const canContinue = canContinueBooking(booking);
 
         if (cancelButton) {
-            cancelButton.hidden = ![
-                "draft",
-                "pending",
-                "awaiting_payment"
-            ].includes(status);
-
-            cancelButton.disabled = false;
+            const cancellableStatus = ["draft", "pending", "awaiting_payment"].includes(status);
+            const expiry = getBookingExpiryTimestamp(booking);
+            const expired = status === "expired" || (Number.isFinite(expiry) && expiry <= Date.now());
+            const alreadyRequested = Boolean(booking.cancellation?.requestedAt && booking.cancellation?.decision !== "rejected");
+            cancelButton.hidden = !cancellableStatus && !expired;
+            cancelButton.disabled = !cancellableStatus || expired || alreadyRequested;
+            cancelButton.title = expired ? "This booking has expired." : alreadyRequested ? "A cancellation request has already been submitted." : "";
+            if (alreadyRequested) cancelButton.textContent = "Cancellation requested";
         }
 
         if (continueButton) {
@@ -743,6 +744,17 @@ export default async function initBookingDetails({ api } = {}) {
                         return;
                     }
 
+                    const extensionResponse = await request(
+                        "post",
+                        `/bookings/${encodeURIComponent(bookingId)}/extend-hold`,
+                        {}
+                    );
+                    const extendedBooking = extensionResponse?.booking || extensionResponse;
+                    if (!extendedBooking || !canContinueBooking(extendedBooking)) {
+                        await load();
+                        set("[data-booking-action-guidance]", "The booking hold could not be extended. Please create a new booking if it has expired.");
+                        return;
+                    }
                     location.href =
                         `checkout.html?bookingId=${encodeURIComponent(bookingId)}`;
 
@@ -921,11 +933,8 @@ export default async function initBookingDetails({ api } = {}) {
             await request(
                 "post",
                 `/bookings/${encodeURIComponent(id)}/cancel`,
-                {
-                    reason: "Customer requested cancellation."
-                }
+                { reason: "Customer requested cancellation." }
             );
-
             await load();
 
         } catch (error) {
